@@ -63,7 +63,8 @@ kaitzlab/              # npm workspaces, un único package-lock.json (como gesti
 | Ruta | Contenido |
 |---|---|
 | `/` | Portada: presentación, proyectos destacados, últimos posts, llamada a contactar |
-| `/sobre-mi` | Quién soy, trayectoria, stack, formación y botón **Descargar CV (PDF)** |
+| `/sobre-mi` | Texto personal (aficiones, servidor casero, qué busco) y tecnologías. Se edita en el panel |
+| `/cv` | Experiencia, habilidades, formación, certificaciones, idiomas y botón **Descargar CV (PDF)** |
 | `/proyectos` | Listado de proyectos (tarjetas) |
 | `/proyectos/:slug` | Detalle: descripción, capturas, tecnologías, enlaces a GitHub y demo |
 | `/blog` | Listado de posts, filtrable por etiqueta |

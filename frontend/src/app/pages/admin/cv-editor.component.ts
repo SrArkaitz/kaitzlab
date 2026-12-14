@@ -1,7 +1,10 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { firstValueFrom } from 'rxjs';
 import { CvService } from '../../core/cv.service';
+import { ProjectsService } from '../../core/projects.service';
+import { resizeImage } from '../../core/resize-image';
 import { Draft, fromDraft, toDraft } from './cv-draft';
 import { PERFIL_FIELDS, SECTIONS } from './cv-fields';
 import { errorText } from './error-text';
@@ -14,6 +17,7 @@ import { errorText } from './error-text';
 })
 export class CvEditorComponent {
   private readonly service = inject(CvService);
+  private readonly images = inject(ProjectsService);
   /** La sesión ha caducado al guardar. */
   readonly expired = output<void>();
 
@@ -50,10 +54,27 @@ export class CvEditorComponent {
     input.value = '';
     if (!file) return;
     try {
-      this.draft.set(toDraft(JSON.parse(await file.text())));
+      const next = toDraft(JSON.parse(await file.text()));
+      next.perfil['sobreMi'] ||= this.draft()?.perfil['sobreMi'] ?? '';
+      this.draft.set(next);
       this.show('Archivo cargado. Revísalo y pulsa "Guardar CV".');
     } catch {
       this.show('Ese archivo no es un JSON de CV válido.', true);
+    }
+  }
+
+  /** Sube una foto y la añade al final del texto de "Sobre mí". */
+  async addPhoto(input: HTMLInputElement) {
+    const file = input.files?.[0];
+    input.value = '';
+    const draft = this.draft();
+    if (!draft || !file) return;
+    try {
+      const { archivo } = await firstValueFrom(this.images.upload(await resizeImage(file)));
+      draft.perfil['sobreMi'] = `${draft.perfil['sobreMi']}\n\n![Describe la foto](/api/imagenes/${archivo})`.trim();
+      this.show('Foto añadida al final del texto. Pulsa "Guardar CV" para conservarla.');
+    } catch {
+      this.show('No se ha podido subir la foto.', true);
     }
   }
 

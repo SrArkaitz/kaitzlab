@@ -4,11 +4,19 @@
     <p>Desarrollador frontend. Construyo aplicaciones web con Angular.</p>
     <div class="actions">
       <app-cv-button />
-      <a class="btn" routerLink="/sobre-mi">Sobre mí</a>
+      <a class="btn" routerLink="/cv">Ver mi CV</a>
     </div>
   </div>
   <app-avatar />
 </section>
+
+@if (summary()) {
+  <section aria-labelledby="h-about">
+    <h2 id="h-about">Sobre mí</h2>
+    <p class="summary">{{ summary() }}</p>
+    <a routerLink="/sobre-mi">Más sobre mí</a>
+  </section>
+}
 
 @if (featured().length) {
   <section aria-labelledby="h-projects">

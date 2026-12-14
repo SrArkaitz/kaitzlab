@@ -26,6 +26,7 @@ export function readCv(body: unknown): Cv {
       nombre: requiredText(p['nombre'], 'Nombre', 100),
       titular: requiredText(p['titular'], 'Titular', 150),
       resumen: requiredText(p['resumen'], 'Resumen', 2000),
+      sobreMi: optionalText(p['sobreMi'], 'Sobre mí', 20_000) ?? '',
       ubicacion: requiredText(p['ubicacion'], 'Ubicación', 100),
       email: requiredText(p['email'], 'Email', 200),
       enlaces: items(p['enlaces'], 'Enlace', (e, at) => ({

@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
-import { AboutComponent } from './pages/about/about.component';
 import { BlogComponent } from './pages/blog/blog.component';
+import { CvComponent } from './pages/cv/cv.component';
 import { ContactComponent } from './pages/contact/contact.component';
 import { HomeComponent } from './pages/home/home.component';
 import { NotFoundComponent } from './pages/not-found/not-found.component';
@@ -8,7 +8,14 @@ import { ProjectsComponent } from './pages/projects/projects.component';
 
 export const routes: Routes = [
   { path: '', component: HomeComponent, title: 'Arkaitz Galisteo · kaitzlab' },
-  { path: 'sobre-mi', component: AboutComponent, title: 'Sobre mí · kaitzlab', data: { description: 'Trayectoria profesional de Arkaitz Galisteo, desarrollador frontend: experiencia, tecnologías, formación e idiomas.' } },
+  {
+    path: 'sobre-mi',
+    // Se carga aparte porque pinta Markdown.
+    loadComponent: () => import('./pages/about/about.component').then((m) => m.AboutComponent),
+    title: 'Sobre mí · kaitzlab',
+    data: { description: 'Quién es Arkaitz Galisteo: aficiones, el servidor casero donde despliega sus proyectos y qué está buscando.' },
+  },
+  { path: 'cv', component: CvComponent, title: 'CV · kaitzlab', data: { description: 'Currículum de Arkaitz Galisteo, desarrollador frontend: experiencia, tecnologías, formación e idiomas.' } },
   { path: 'proyectos', component: ProjectsComponent, title: 'Proyectos · kaitzlab', data: { description: 'Proyectos de Arkaitz Galisteo: aplicaciones web hechas con Angular, NestJS y otras tecnologías, con su código y demo.' } },
   {
     path: 'proyectos/:slug',

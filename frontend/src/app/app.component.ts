@@ -10,6 +10,7 @@ import { ThemeToggleComponent } from './layout/theme-toggle.component';
       <a class="brand" routerLink="/">kaitzlab</a>
       <nav>
         <a routerLink="/sobre-mi" routerLinkActive="active" ariaCurrentWhenActive="page">Sobre mí</a>
+        <a routerLink="/cv" routerLinkActive="active" ariaCurrentWhenActive="page">CV</a>
         <a routerLink="/proyectos" routerLinkActive="active" ariaCurrentWhenActive="page">Proyectos</a>
         <a routerLink="/blog" routerLinkActive="active" ariaCurrentWhenActive="page">Blog</a>
         <a routerLink="/contacto" routerLinkActive="active" ariaCurrentWhenActive="page">Contacto</a>
@@ -64,6 +65,9 @@ import { ThemeToggleComponent } from './layout/theme-toggle.component';
       nav {
         order: 1;
         width: 100%;
+        justify-content: space-between;
+        gap: 0.5rem;
+        font-size: 0.9rem;
       }
       app-theme-toggle {
         margin-left: auto;

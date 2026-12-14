@@ -12,6 +12,8 @@ export interface Perfil {
   nombre: string;
   titular: string;
   resumen: string;
+  /** Markdown de la página "Sobre mí". Vacío: se muestra el resumen. */
+  sobreMi: string;
   ubicacion: string;
   email: string;
   enlaces: Enlace[];

@@ -11,12 +11,16 @@
         <label [class.wide]="field.type === 'textarea'">
           {{ field.label }}
           @if (field.type === "textarea") {
-            <textarea rows="5" [name]="'perfil-' + field.key" [(ngModel)]="data.perfil[field.key]"></textarea>
+            <textarea [rows]="field.key === 'sobreMi' ? 14 : 5" [name]="'perfil-' + field.key" [(ngModel)]="data.perfil[field.key]"></textarea>
           } @else {
             <input [name]="'perfil-' + field.key" [(ngModel)]="data.perfil[field.key]" />
           }
         </label>
       }
+      <label class="wide">
+        Añadir una foto al texto de "Sobre mí"
+        <input type="file" accept="image/*" #photo (change)="addPhoto(photo)" />
+      </label>
       <div class="wide">
         @for (link of data.perfil.enlaces; track link; let i = $index) {
           <div class="row">

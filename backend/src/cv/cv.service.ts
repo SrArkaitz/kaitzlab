@@ -1,5 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import type { Cv, Enlace } from '@kaitzlab/shared';
+import { imageNames } from '../imagenes/files';
+import { ImagenesService } from '../imagenes/imagenes.service';
 import { PrismaService } from '../prisma/prisma.service';
 import { readCv } from './cv.validation';
 
@@ -8,7 +10,10 @@ const ordered = <T>(list: T[]) => list.map((item, orden) => ({ ...item, orden })
 
 @Injectable()
 export class CvService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly images: ImagenesService,
+  ) {}
 
   /** null mientras no se haya guardado nunca. */
   async get(): Promise<Cv | null> {
@@ -36,6 +41,7 @@ export class CvService {
   /** Sustituye el CV entero en una sola transacción. */
   async save(body: unknown): Promise<void> {
     const cv = readCv(body);
+    const before = await this.prisma.perfil.findUnique({ where: { id: 1 }, select: { sobreMi: true } });
     const perfil = { ...cv.perfil, enlaces: cv.perfil.enlaces.map((e) => ({ ...e })) };
     await this.prisma.$transaction([
       this.prisma.perfil.upsert({ where: { id: 1 }, create: { id: 1, ...perfil }, update: perfil }),
@@ -50,5 +56,6 @@ export class CvService {
       this.prisma.idioma.deleteMany(),
       this.prisma.idioma.createMany({ data: ordered(cv.idiomas) }),
     ]);
+    await this.images.clean(imageNames(before?.sobreMi ?? ''));
   }
 }

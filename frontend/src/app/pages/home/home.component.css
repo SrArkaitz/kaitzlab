@@ -55,6 +55,9 @@ article h2 {
 .muted {
   color: var(--muted);
 }
+.summary {
+  max-width: 65ch;
+}
 .contact {
   justify-items: start;
 }

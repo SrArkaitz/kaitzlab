@@ -20,7 +20,8 @@ export const PERFIL_FIELDS: Field[] = [
   { key: 'titular', label: 'Titular' },
   { key: 'ubicacion', label: 'Ubicación' },
   { key: 'email', label: 'Email' },
-  { key: 'resumen', label: 'Resumen', type: 'textarea' },
+  { key: 'resumen', label: 'Resumen (portada y CV)', type: 'textarea' },
+  { key: 'sobreMi', label: 'Página "Sobre mí" (Markdown, usa ## para los apartados)', type: 'textarea' },
 ];
 
 export const SECTIONS: Section[] = [
