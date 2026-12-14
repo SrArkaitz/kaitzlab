@@ -1,4 +1,12 @@
 import { RenderMode, ServerRoute } from '@angular/ssr';
 
-/** Todo se renderiza al pedirlo, para que el contenido nuevo se vea sin recompilar. */
-export const serverRoutes: ServerRoute[] = [{ path: '**', renderMode: RenderMode.Server }];
+/**
+ * Lo público se renderiza al pedirlo, para que el contenido nuevo se vea sin recompilar.
+ * El panel necesita la cookie de sesión, así que se renderiza solo en el navegador.
+ */
+export const serverRoutes: ServerRoute[] = [
+  { path: '', renderMode: RenderMode.Server },
+  { path: 'sobre-mi', renderMode: RenderMode.Server },
+  { path: 'admin', renderMode: RenderMode.Client },
+  { path: '**', renderMode: RenderMode.Server, status: 404 },
+];

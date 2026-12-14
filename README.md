@@ -16,6 +16,9 @@ Requiere Node 22.
 ```bash
 npm install
 cp backend/.env.example backend/.env
+# Para entrar en /admin, añade ADMIN_PASSWORD_HASH a backend/.env:
+#   npm run build && node backend/dist/auth/hash.js 'tu contraseña'
+npm run db:migrate   # crea la base de datos local
 npm run dev:api   # API en http://localhost:3000
 npm run dev:web   # web en http://localhost:4200 (en otra terminal)
 ```
@@ -29,4 +32,4 @@ npm run dev:web   # web en http://localhost:4200 (en otra terminal)
 
 ## Estado
 
-🚧 En construcción. Fase actual: **0 — Esqueleto**.
+🚧 En construcción. Fase actual: **1 — Base visual + CV** (el PDF del CV queda pendiente).

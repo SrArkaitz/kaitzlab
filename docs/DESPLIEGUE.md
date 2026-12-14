@@ -26,11 +26,26 @@ Si el 8086 está ocupado, añade la variable `HOST_PORT` al stack con otro puert
 
 **Comprobación:** con los datos móviles, `https://kaitzlab.com` muestra la portada. Si Cloudflare avisa de que ya existe un registro DNS para la raíz, bórralo en **DNS → Records** y repite el paso.
 
+## 3. Entrar al panel
+
+1. Portainer → Containers → `kaitzlab` → **Console** → *Connect*, y ejecuta (contraseña de 10 caracteres o más):
+   `node dist/auth/hash.js 'tu contraseña'`
+2. Copia el texto que sale. En el stack `kaitzlab`, **Environment variables**, añade `ADMIN_PASSWORD_HASH` con ese valor (y `ADMIN_USER` si no quieres que sea `arkaitz`).
+3. **Update the stack**.
+
+**Comprobación:** en `https://kaitzlab.com/admin` entras con tu usuario y contraseña.
+
+La primera vez, en el panel usa **Importar desde un archivo JSON** para cargar el CV (`backend/data/cv.json`, que está solo en tu ordenador), revísalo y pulsa **Guardar CV**.
+
+Tras 5 intentos fallidos desde una IP hay que esperar 15 minutos.
+
 ## Entrar por la IP desde casa
 
 El renderizado en servidor solo responde a los nombres de `NG_ALLOWED_HOSTS`; con cualquier otro, la portada devuelve un error 400 (`/api` sí responde). Para verla por `http://IP:8086`, añade al stack:
 
 `NG_ALLOWED_HOSTS` = `kaitzlab.com,www.kaitzlab.com,localhost,IP-DEL-SERVIDOR` (la IP, sin puerto)
+
+Para entrar al panel por HTTP hace falta además `COOKIE_SECURE` = `false`.
 
 ## Copias de seguridad
 

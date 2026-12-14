@@ -15,6 +15,11 @@ services:
       - TZ=Europe/Madrid
       # Nombres con los que se puede pedir la web; el renderizado en servidor rechaza el resto.
       - NG_ALLOWED_HOSTS=${NG_ALLOWED_HOSTS:-kaitzlab.com,www.kaitzlab.com,localhost}
+      # Acceso al panel /admin (docs/DESPLIEGUE.md, "Entrar al panel").
+      - ADMIN_USER=${ADMIN_USER:-arkaitz}
+      - ADMIN_PASSWORD_HASH=${ADMIN_PASSWORD_HASH:-}
+      # La cookie de sesión solo viaja por HTTPS. Pon "false" si necesitas entrar por http://IP:8086.
+      - COOKIE_SECURE=${COOKIE_SECURE:-true}
       # Copias diarias que se guardan.
       - BACKUP_KEEP=${BACKUP_KEEP:-14}
       # Para guardar las copias en otro disco, descomenta esta línea y la del volumen de abajo.

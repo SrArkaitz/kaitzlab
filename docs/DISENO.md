@@ -97,6 +97,8 @@ Etiqueta       nombre, slug
 MensajeContacto nombre, email, mensaje, leido, recibidoEn
 ```
 
+Además: `Certificacion` (nombre, centro, año), `Idioma` (nombre, nivel) y `Session`. `Experiencia` tiene también ubicación y una marca para "Otras experiencias". El orden de cada lista del CV se guarda en `orden`.
+
 Autenticación: un único administrador cuyas credenciales salen de variables de entorno (contraseña guardada con hash). No hace falta una tabla de usuarios.
 
 Prisma no admite campos de lista en SQLite: `tecnologías[]`, `imágenes[]` y `etiquetas[]` irán como JSON o como tablas relacionadas, a decidir en su fase.
@@ -104,7 +106,7 @@ Prisma no admite campos de lista en SQLite: `tecnologías[]`, `imágenes[]` y `e
 ## 6. API (borrador)
 
 **Pública**
-- `GET /api/perfil`, `GET /api/cv` (todo el CV agrupado)
+- `GET /api/cv` (todo el CV agrupado, con el perfil)
 - `GET /api/proyectos`, `GET /api/proyectos/:slug`
 - `GET /api/posts?etiqueta=&pagina=`, `GET /api/posts/:slug`, `GET /api/etiquetas`
 - `POST /api/contacto`
@@ -113,7 +115,8 @@ Prisma no admite campos de lista en SQLite: `tecnologías[]`, `imágenes[]` y `e
 
 **Admin** (protegida)
 - `POST /api/auth/login`, `POST /api/auth/logout`, `GET /api/auth/me`
-- CRUD de `/api/admin/posts`, `/api/admin/proyectos`, `/api/admin/experiencias`, `/api/admin/formacion`, `/api/admin/habilidades`, `PUT /api/admin/perfil`
+- `PUT /api/admin/cv` (guarda el CV entero en una transacción)
+- CRUD de `/api/admin/posts`, `/api/admin/proyectos`
 - `POST /api/admin/imagenes` (subida)
 - `GET /api/admin/mensajes`, `PATCH /api/admin/mensajes/:id`
 - `POST /api/admin/cv/regenerar-pdf`
@@ -121,11 +124,12 @@ Prisma no admite campos de lista en SQLite: `tecnologías[]`, `imágenes[]` y `e
 ## 7. Detalles técnicos
 
 ### Autenticación
-- Login con usuario y contraseña (hash con argon2) → JWT en **cookie httpOnly, Secure, SameSite=Strict**.
+- Login con usuario y contraseña (hash con argon2) → sesión guardada en la base de datos, como en gestion-hogar, con un token en **cookie httpOnly, Secure, SameSite=Strict**.
 - Límite de intentos de login (rate limiting).
 - Las rutas `/admin` del frontend se protegen con un guard; la seguridad real está en el backend.
 
 ### CV en PDF
+- **Aplazado:** de momento el botón "Descargar CV" avisa de que está en construcción.
 - El backend genera el PDF a partir de los datos del CV en la base de datos, con una plantilla propia.
 - Se guarda en disco y solo se regenera cuando cambia el CV, así la descarga es instantánea.
 
@@ -167,8 +171,8 @@ Prisma no admite campos de lista en SQLite: `tecnologías[]`, `imágenes[]` y `e
 
 ## 10. Decisiones pendientes
 
-- [ ] **Paleta de colores y tipografías.**
+- [x] **Paleta de colores y tipografías:** naranja y azul marino; Fredoka para títulos y Nunito Sans para leer.
 - [ ] **Proveedor de correo** para el formulario (SMTP propio, Gmail, Resend…).
 - [ ] **Librería para el PDF:** plantilla HTML renderizada con un navegador sin cabeza (más bonita, más pesada en Docker) o librería de PDF por código (más ligera).
 - [x] **Raíz de kaitzlab.com:** libre.
-- [ ] **Foto e ilustraciones:** foto propia, avatar ilustrado o ambos.
+- [x] **Foto:** de momento un avatar ilustrado; más adelante, foto.

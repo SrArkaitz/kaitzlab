@@ -5,7 +5,14 @@
     <title>kaitzlab</title>
     <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Web personal de Arkaitz Galisteo" />
+    <meta name="description" content="Web personal de Arkaitz Galisteo, desarrollador frontend especializado en Angular." />
+    <script>
+      // Antes de pintar, para que no haya un destello con el tema equivocado.
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <app-root></app-root>

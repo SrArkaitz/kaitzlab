@@ -1,10 +1,161 @@
-/* La paleta y las tipografías se deciden en la fase 1. */
+@import '@fontsource/fredoka/600.css';
+@import '@fontsource/nunito-sans/400.css';
+@import '@fontsource/nunito-sans/700.css';
+
+/* Paleta "Naranja": naranja y azul marino. Claro por defecto; oscuro por sistema o por elección. */
 :root {
-  color-scheme: light dark;
-  font-family: system-ui, sans-serif;
-  line-height: 1.6;
+  --bg: #fff8f2;
+  --surface: #ffffff;
+  --ink: #0f1f45;
+  --muted: #55607d;
+  --accent: #b9500a;
+  --on-accent: #ffffff;
+  --second: #ff8a1f;
+  --soft: #ffe4cc;
+  --line: #f0dcc9;
+  --danger: #b3261e;
+  --radius: 26px;
+  --display: 'Fredoka', system-ui, sans-serif;
+  --body: 'Nunito Sans', system-ui, sans-serif;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #0c1630;
+    --surface: #142247;
+    --ink: #f4f1ee;
+    --muted: #a8b2d1;
+    --accent: #ff9a3d;
+    --on-accent: #0c1630;
+    --second: #ffc078;
+    --soft: #263766;
+    --line: #2a3a66;
+    --danger: #ffb4ab;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme='dark'] {
+  --bg: #0c1630;
+  --surface: #142247;
+  --ink: #f4f1ee;
+  --muted: #a8b2d1;
+  --accent: #ff9a3d;
+  --on-accent: #0c1630;
+  --second: #ffc078;
+  --soft: #263766;
+  --line: #2a3a66;
+  --danger: #ffb4ab;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 body {
   margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 1.0625rem/1.65 var(--body);
+  transition:
+    background-color 0.25s,
+    color 0.25s;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  line-height: 1.15;
+  text-wrap: balance;
+  margin: 0;
+}
+
+h2 {
+  font-size: 1.7rem;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--second);
+  outline-offset: 2px;
+}
+
+.btn {
+  display: inline-block;
+  font: 700 1rem var(--body);
+  cursor: pointer;
+  padding: 0.65rem 1.35rem;
+  border-radius: 999px;
+  border: 2px solid var(--accent);
+  background: transparent;
+  color: var(--accent);
+  text-decoration: none;
+  transition: transform 0.15s;
+}
+
+.btn:hover {
+  transform: translateY(-3px) rotate(-1deg);
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: progress;
+  transform: none;
+}
+
+.btn-main {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: clamp(1rem, 3vw, 1.5rem);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.tags li {
+  background: var(--soft);
+  border-radius: 999px;
+  padding: 0.1rem 0.75rem;
+  font-size: 0.9rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body,
+  .btn {
+    transition: none;
+  }
+
+  .btn:hover,
+  .btn:active {
+    transform: none;
+  }
 }

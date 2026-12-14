@@ -11,3 +11,71 @@ generator client {
 datasource db {
   provider = "sqlite"
 }
+
+/// Sesiones del único administrador. Solo se guarda el hash del token.
+model Session {
+  id        String   @id @default(uuid())
+  tokenHash String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+}
+
+// ---------- CV ----------
+
+/// Una sola fila (id = 1).
+model Perfil {
+  id        Int    @id @default(1)
+  nombre    String
+  titular   String
+  resumen   String
+  ubicacion String
+  email     String
+  /// [{ nombre, url }]
+  enlaces   Json
+}
+
+model Experiencia {
+  id          Int     @id @default(autoincrement())
+  puesto      String
+  empresa     String
+  ubicacion   String?
+  /// AAAA-MM
+  inicio      String
+  fin         String?
+  descripcion String
+  /// string[]
+  tecnologias Json
+  otra        Boolean @default(false)
+  orden       Int
+}
+
+model Formacion {
+  id     Int     @id @default(autoincrement())
+  titulo String
+  centro String
+  inicio String
+  fin    String?
+  orden  Int
+}
+
+model Habilidad {
+  id        Int    @id @default(autoincrement())
+  categoria String
+  nombre    String
+  orden     Int
+}
+
+model Certificacion {
+  id     Int     @id @default(autoincrement())
+  nombre String
+  centro String?
+  anio   String?
+  orden  Int
+}
+
+model Idioma {
+  id     Int    @id @default(autoincrement())
+  nombre String
+  nivel  String
+  orden  Int
+}

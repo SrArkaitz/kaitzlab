@@ -1,0 +1,76 @@
+@if (draft(); as data) {
+  <form (ngSubmit)="save()">
+    <label>
+      Importar desde un archivo JSON
+      <input type="file" accept=".json,application/json" #file (change)="importFile(file)" />
+    </label>
+
+    <fieldset class="card">
+      <legend>Perfil</legend>
+      @for (field of perfilFields; track field.key) {
+        <label [class.wide]="field.type === 'textarea'">
+          {{ field.label }}
+          @if (field.type === "textarea") {
+            <textarea rows="5" [name]="'perfil-' + field.key" [(ngModel)]="data.perfil[field.key]"></textarea>
+          } @else {
+            <input [name]="'perfil-' + field.key" [(ngModel)]="data.perfil[field.key]" />
+          }
+        </label>
+      }
+      <div class="wide">
+        @for (link of data.perfil.enlaces; track link; let i = $index) {
+          <div class="row">
+            <input [name]="'link-name-' + i" [(ngModel)]="link.nombre" placeholder="Nombre" aria-label="Nombre del enlace" />
+            <input [name]="'link-url-' + i" [(ngModel)]="link.url" placeholder="https://…" aria-label="Dirección del enlace" />
+            <button type="button" (click)="remove(data.perfil.enlaces, i)">Quitar</button>
+          </div>
+        }
+        <button type="button" (click)="add(data.perfil.enlaces, { nombre: '', url: '' })">Añadir enlace</button>
+      </div>
+    </fieldset>
+
+    @for (section of sections; track section.key) {
+      <h2>{{ section.title }}</h2>
+      @for (item of data.lists[section.key]; track item; let i = $index, first = $first, last = $last) {
+        <details class="card" [open]="!section.name(item)">
+          <summary>{{ section.name(item) || "Sin rellenar" }}</summary>
+          <div class="fields">
+            @for (field of section.fields; track field.key) {
+              <label [class.wide]="field.type === 'textarea' || field.type === 'checkbox'">
+                @switch (field.type) {
+                  @case ("textarea") {
+                    {{ field.label }}
+                    <textarea rows="5" [name]="section.key + i + field.key" [(ngModel)]="item[field.key]"></textarea>
+                  }
+                  @case ("checkbox") {
+                    <span>
+                      <input type="checkbox" [name]="section.key + i + field.key" [(ngModel)]="item[field.key]" />
+                      {{ field.label }}
+                    </span>
+                  }
+                  @default {
+                    {{ field.label }}
+                    <input [name]="section.key + i + field.key" [(ngModel)]="item[field.key]" [placeholder]="field.placeholder ?? ''" />
+                  }
+                }
+              </label>
+            }
+          </div>
+          <div class="row">
+            <button type="button" [disabled]="first" (click)="move(data.lists[section.key], i, -1)">Subir</button>
+            <button type="button" [disabled]="last" (click)="move(data.lists[section.key], i, 1)">Bajar</button>
+            <button type="button" (click)="remove(data.lists[section.key], i)">Quitar</button>
+          </div>
+        </details>
+      }
+      <button type="button" (click)="add(data.lists[section.key], section.empty)">{{ section.add }}</button>
+    }
+
+    <div class="save">
+      <button class="btn btn-main" [disabled]="busy()">Guardar CV</button>
+      <p role="status" [class.error]="failed()">{{ message() }}</p>
+    </div>
+  </form>
+} @else {
+  <p [class.error]="failed()">{{ message() || "Cargando…" }}</p>
+}

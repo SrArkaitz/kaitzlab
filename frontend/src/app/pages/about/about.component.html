@@ -1,0 +1,131 @@
+@if (cv(); as data) {
+  <section class="intro">
+    <div>
+      <h1>{{ data.perfil.nombre }}</h1>
+      <p class="role">{{ data.perfil.titular }}</p>
+      <p class="muted">
+        {{ data.perfil.ubicacion }} · <a href="mailto:{{ data.perfil.email }}">{{ data.perfil.email }}</a>
+      </p>
+      <p class="summary">{{ data.perfil.resumen }}</p>
+      <ul class="links">
+        @for (link of data.perfil.enlaces; track $index) {
+          <li><a [href]="link.url" rel="me noopener">{{ link.nombre }}</a></li>
+        }
+      </ul>
+      <app-cv-button />
+    </div>
+    <app-avatar />
+  </section>
+
+  @if (jobs().length) {
+    <section>
+      <h2>Experiencia</h2>
+      @for (job of jobs(); track $index) {
+        <article class="card">
+          <h3>{{ job.puesto }} · {{ job.empresa }}</h3>
+          <p class="muted">
+            {{ period(job.inicio, job.fin) }}
+            @if (job.ubicacion) {
+              · {{ job.ubicacion }}
+            }
+          </p>
+          <ul>
+            @for (line of lines(job.descripcion); track $index) {
+              <li>{{ line }}</li>
+            }
+          </ul>
+          <ul class="tags">
+            @for (tag of job.tecnologias; track $index) {
+              <li>{{ tag }}</li>
+            }
+          </ul>
+        </article>
+      }
+    </section>
+  }
+
+  @if (otherJobs().length) {
+    <section>
+      <h2>Otras experiencias</h2>
+      <ul>
+        @for (job of otherJobs(); track $index) {
+          <li>
+            <strong>{{ job.puesto }}</strong> · {{ job.empresa }}
+            <span class="muted">({{ period(job.inicio, job.fin) }})</span>
+          </li>
+        }
+      </ul>
+    </section>
+  }
+
+  @if (skills().length) {
+    <section>
+      <h2>Habilidades</h2>
+      <div class="grid">
+        @for (group of skills(); track group.category) {
+          <div class="card">
+            <h3>{{ group.category }}</h3>
+            <ul class="tags">
+              @for (name of group.names; track $index) {
+                <li>{{ name }}</li>
+              }
+            </ul>
+          </div>
+        }
+      </div>
+    </section>
+  }
+
+  @if (data.formacion.length) {
+    <section>
+      <h2>Formación</h2>
+      @for (item of data.formacion; track $index) {
+        <p>
+          <strong>{{ item.titulo }}</strong><br />
+          <span class="muted">{{ item.centro }} · {{ item.inicio }} – {{ item.fin ?? "Actualidad" }}</span>
+        </p>
+      }
+    </section>
+  }
+
+  <div class="grid">
+    @if (data.certificaciones.length) {
+      <section>
+        <h2>Certificaciones</h2>
+        <ul>
+          @for (item of data.certificaciones; track $index) {
+            <li>
+              {{ item.nombre }}
+              <span class="muted">
+                @if (item.centro) {
+                  · {{ item.centro }}
+                }
+                @if (item.anio) {
+                  · {{ item.anio }}
+                }
+              </span>
+            </li>
+          }
+        </ul>
+      </section>
+    }
+    @if (data.idiomas.length) {
+      <section>
+        <h2>Idiomas</h2>
+        <ul>
+          @for (item of data.idiomas; track $index) {
+            <li><strong>{{ item.nombre }}</strong>: {{ item.nivel }}</li>
+          }
+        </ul>
+      </section>
+    }
+  </div>
+} @else {
+  <section class="intro">
+    <div>
+      <h1>Sobre mí</h1>
+      <p>Esta página está en construcción.</p>
+    </div>
+    <app-avatar />
+  </section>
+}

@@ -1,0 +1,82 @@
+form {
+  display: grid;
+  gap: 1rem;
+}
+fieldset,
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+}
+legend {
+  font: 600 1.4rem var(--display);
+  padding-inline: 0.5rem;
+}
+.wide {
+  grid-column: 1 / -1;
+}
+label {
+  display: grid;
+  gap: 0.2rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+  min-width: 0;
+}
+input:not([type='checkbox']):not([type='file']),
+textarea {
+  font: 400 1rem var(--body);
+  width: 100%;
+  padding: 0.5rem 0.7rem;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+}
+textarea {
+  resize: vertical;
+}
+summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+details[open] summary {
+  margin-bottom: 0.75rem;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-block: 0.75rem 0;
+}
+.row input {
+  flex: 1 1 12rem;
+  width: auto !important;
+}
+button:not(.btn) {
+  justify-self: start;
+  font: 700 0.9rem var(--body);
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}
+button:not(.btn):disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.save {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  padding-block: 0.75rem;
+  background: var(--bg);
+}
+.error {
+  color: var(--danger);
+}
