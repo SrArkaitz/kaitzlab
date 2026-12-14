@@ -18,7 +18,7 @@ export class SeoController {
       this.prisma.post.findMany(published),
     ]);
     const urls: { path: string; updated?: Date }[] = [
-      ...['/', '/sobre-mi', '/cv', '/proyectos', '/blog', '/contacto'].map((path) => ({ path })),
+      ...['/', '/sobre-mi', '/cv', '/proyectos', '/blog', '/contacto', '/privacidad'].map((path) => ({ path })),
       ...projects.map((p) => ({ path: `/proyectos/${p.slug}`, updated: p.actualizadoEn })),
       ...posts.map((p) => ({ path: `/blog/${p.slug}`, updated: p.actualizadoEn })),
     ];

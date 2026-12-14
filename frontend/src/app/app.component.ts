@@ -19,11 +19,23 @@ import { ThemeToggleComponent } from './layout/theme-toggle.component';
     </header>
     <main><router-outlet /></main>
     <footer>
-      <p>Arkaitz Galisteo</p>
-      <p>
-        <a href="https://www.linkedin.com/in/arkaitz-galisteo-145383160/" rel="me noopener">LinkedIn</a>
-        <a href="https://github.com/SrArkaitz" rel="me noopener">GitHub</a>
-      </p>
+      <div class="closing">
+        <div>
+          <p class="question">¿Tienes un proyecto en mente o quieres saber más de los míos?</p>
+          <p class="links">
+            <a routerLink="/contacto">Contacto</a>
+            <a href="https://www.linkedin.com/in/arkaitz-galisteo-145383160/" rel="me noopener">LinkedIn</a>
+            <a href="https://github.com/SrArkaitz" rel="me noopener">GitHub</a>
+            <a href="/rss.xml">RSS</a>
+          </p>
+        </div>
+        <ul class="stamp">
+          <li>kaitzlab.com</li>
+          <li>Rev <b>{{ revision }}</b></li>
+          <li>Huarte</li>
+        </ul>
+      </div>
+      <p class="copy">© {{ revision.slice(0, 4) }} Arkaitz Galisteo · <a routerLink="/privacidad">Privacidad</a></p>
     </footer>
   `,
   styles: `
@@ -38,8 +50,7 @@ import { ThemeToggleComponent } from './layout/theme-toggle.component';
       width: min(60rem, 100% - 2rem);
       margin-inline: auto;
     }
-    header,
-    footer {
+    header {
       display: flex;
       flex-wrap: wrap;
       gap: 0.75rem;
@@ -88,12 +99,75 @@ import { ThemeToggleComponent } from './layout/theme-toggle.component';
     }
     footer {
       border-top: 1px solid var(--line);
-      color: var(--muted);
+      padding-block: 2.5rem 1.5rem;
     }
-    footer p:last-child {
+    .closing {
       display: flex;
-      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1.5rem;
+    }
+    .closing > div {
+      flex: 1 1 20rem;
+      max-width: 34rem;
+    }
+    .question {
+      font: 600 1.6rem/1.25 var(--display);
+    }
+    .links,
+    .stamp {
+      font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .links {
+      display: flex;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+    .links a {
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .links a:hover {
+      text-decoration: underline 2px var(--second);
+    }
+    .stamp {
+      display: flex;
+      flex-wrap: wrap;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      border: 1px solid var(--line);
+    }
+    .stamp li {
+      padding: 0.5rem 0.75rem;
+    }
+    .stamp li + li {
+      border-left: 1px solid var(--line);
+    }
+    .stamp b {
+      color: var(--accent);
+    }
+    @media (max-width: 34rem) {
+      .stamp {
+        letter-spacing: 0;
+      }
+      .stamp li {
+        padding-inline: 0.5rem;
+      }
+    }
+    .copy {
+      margin-top: 2.5rem;
+      text-align: center;
+      color: var(--muted);
     }
   `,
 })
-export class AppComponent {}
+export class AppComponent {
+  /** Año y mes de la última revisión de la web; se cambia a mano. */
+  readonly revision = '2026.12';
+}

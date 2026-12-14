@@ -3,8 +3,7 @@
     <h1>Hola, soy Arkaitz.</h1>
     <p>Desarrollador frontend. Construyo aplicaciones web con Angular.</p>
     <div class="actions">
-      <app-cv-button />
-      <a class="btn" routerLink="/cv">Ver mi CV</a>
+      <a class="btn btn-main" routerLink="/cv">Ver mi CV</a>
     </div>
   </div>
   <app-avatar />
@@ -15,6 +14,20 @@
     <h2 id="h-about">Sobre mí</h2>
     <p class="summary">{{ summary() }}</p>
     <a routerLink="/sobre-mi">Más sobre mí</a>
+  </section>
+}
+
+@if (jobs().length) {
+  <section aria-labelledby="h-jobs">
+    <h2 id="h-jobs">Experiencia</h2>
+    <ul class="jobs">
+      @for (job of jobs(); track $index) {
+        <li>
+          <strong>{{ job.puesto }} · {{ job.empresa }}</strong>
+          <span>{{ period(job.inicio, job.fin) }}</span>
+        </li>
+      }
+    </ul>
   </section>
 }
 
@@ -41,24 +54,6 @@
     @for (post of posts(); track post.slug) {
       <app-post-card [post]="post" />
     }
-  </section>
-}
-
-@if (jobs().length) {
-  <section aria-label="Experiencia reciente">
-    <div class="cards">
-      @for (job of jobs(); track $index) {
-        <article class="card">
-          <h2>{{ job.empresa }}</h2>
-          <p class="muted">{{ period(job.inicio, job.fin) }}</p>
-          <ul class="tags">
-            @for (tag of job.tecnologias; track $index) {
-              <li>{{ tag }}</li>
-            }
-          </ul>
-        </article>
-      }
-    </div>
   </section>
 }
 

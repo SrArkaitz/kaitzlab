@@ -27,6 +27,12 @@ export const routes: Routes = [
   { path: 'blog/:slug', loadComponent: () => import('./pages/blog/post.component').then((m) => m.PostComponent), data: { dynamic: true } },
   { path: 'contacto', component: ContactComponent, title: 'Contacto · kaitzlab', data: { description: 'Escribe a Arkaitz Galisteo, desarrollador frontend, para hacerle una propuesta, una pregunta o simplemente saludar.' } },
   {
+    path: 'privacidad',
+    loadComponent: () => import('./pages/privacy/privacy.component').then((m) => m.PrivacyComponent),
+    title: 'Privacidad · kaitzlab',
+    data: { description: 'Qué datos recoge kaitzlab.com, para qué se usan, cuánto se guardan y cómo pedir que se borren.' },
+  },
+  {
     path: 'admin',
     loadComponent: () => import('./pages/admin/admin.component').then((m) => m.AdminComponent),
     canDeactivate: [(admin: { canLeave(): boolean }) => admin.canLeave()],

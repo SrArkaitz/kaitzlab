@@ -13,6 +13,7 @@ export const serverRoutes: ServerRoute[] = [
   { path: 'blog', renderMode: RenderMode.Server },
   { path: 'blog/:slug', renderMode: RenderMode.Server },
   { path: 'contacto', renderMode: RenderMode.Server },
+  { path: 'privacidad', renderMode: RenderMode.Server },
   { path: 'admin', renderMode: RenderMode.Client },
   { path: '**', renderMode: RenderMode.Server, status: 404 },
 ];

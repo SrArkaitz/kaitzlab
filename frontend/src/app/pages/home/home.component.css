@@ -44,15 +44,17 @@ app-avatar:hover {
   align-items: baseline;
   gap: 0.5rem;
 }
-article {
+.jobs {
   display: grid;
-  gap: 0.6rem;
-  align-content: start;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
-article h2 {
-  font-size: 1.3rem;
+.jobs li {
+  display: grid;
 }
-.muted {
+.jobs span {
   color: var(--muted);
 }
 .summary {

@@ -70,6 +70,7 @@ kaitzlab/              # npm workspaces, un único package-lock.json (como gesti
 | `/blog` | Listado de posts, filtrable por etiqueta |
 | `/blog/:slug` | Post completo |
 | `/contacto` | Formulario de contacto (también accesible desde la portada) |
+| `/privacidad` | Qué datos se recogen y para qué (enlazada en el pie) |
 | `/cv.pdf` | PDF del CV generado |
 | `/rss.xml`, `/sitemap.xml` | Feed del blog y mapa del sitio para buscadores |
 
