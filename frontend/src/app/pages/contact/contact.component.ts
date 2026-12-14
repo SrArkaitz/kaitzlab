@@ -1,9 +1,11 @@
 import { DOCUMENT } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import { afterNextRender, Component, DestroyRef, ElementRef, inject, signal, viewChild } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule, NgForm } from '@angular/forms';
-import { firstValueFrom } from 'rxjs';
+import { catchError, firstValueFrom, of } from 'rxjs';
 import { ContactService } from '../../core/contact.service';
+import { CvService } from '../../core/cv.service';
 import { loadTurnstile } from './turnstile';
 
 @Component({
@@ -16,6 +18,9 @@ export class ContactComponent {
   private readonly service = inject(ContactService);
   private readonly document = inject(DOCUMENT);
   private readonly box = viewChild<ElementRef<HTMLElement>>('turnstile');
+
+  /** Los datos de contacto salen del CV, para tenerlos en un solo sitio. */
+  readonly cv = toSignal(inject(CvService).get().pipe(catchError(() => of(null))));
 
   readonly busy = signal(false);
   readonly sent = signal(false);
@@ -48,6 +53,11 @@ export class ContactComponent {
         this.error.set('No se ha podido preparar el formulario. Recarga la página.');
       }
     });
+  }
+
+  /** La dirección sin "https://www." ni la barra final. */
+  short(url: string): string {
+    return url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
   }
 
   private dropWidget() {

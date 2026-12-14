@@ -1,29 +1,56 @@
 <h1>Contacto</h1>
-@if (sent()) {
-  <div class="card" role="status">
-    <h2>Mensaje enviado</h2>
-    <p>Gracias por escribir. Te responderé al correo que has indicado.</p>
+<div class="columns">
+  <div class="details">
+    <p>¿Tienes una propuesta, una duda o quieres saludar? Escríbeme.</p>
+    @if (cv()?.perfil; as me) {
+      <dl>
+        @if (me.email) {
+          <div>
+            <dt>Correo</dt>
+            <dd><a href="mailto:{{ me.email }}">{{ me.email }}</a></dd>
+          </div>
+        }
+        @if (me.ubicacion) {
+          <div>
+            <dt>Ubicación</dt>
+            <dd>{{ me.ubicacion }}</dd>
+          </div>
+        }
+        @for (link of me.enlaces; track $index) {
+          <div>
+            <dt>{{ link.nombre }}</dt>
+            <dd><a [href]="link.url" target="_blank" rel="me noopener">{{ short(link.url) }}</a></dd>
+          </div>
+        }
+      </dl>
+    }
   </div>
-} @else {
-  <p>¿Tienes una propuesta, una duda o quieres saludar? Escríbeme.</p>
-  <form class="card" #form="ngForm" (ngSubmit)="send(form)" (input)="error.set('')" novalidate>
-    <label>
-      Nombre
-      <input name="nombre" [(ngModel)]="model.nombre" required maxlength="100" autocomplete="name" />
-    </label>
-    <label>
-      Correo
-      <input name="email" type="email" [(ngModel)]="model.email" required email maxlength="200" autocomplete="email" />
-    </label>
-    <label>
-      Mensaje
-      <textarea name="mensaje" rows="7" [(ngModel)]="model.mensaje" required maxlength="5000"></textarea>
-    </label>
-    <div class="trap" aria-hidden="true">
-      <label>No rellenes esto <input name="web" [(ngModel)]="model.web" tabindex="-1" autocomplete="off" /></label>
+
+  @if (sent()) {
+    <div class="card" role="status">
+      <h2>Mensaje enviado</h2>
+      <p>Gracias por escribir. Te responderé al correo que has indicado.</p>
     </div>
-    <div #turnstile></div>
-    <button class="btn btn-main" [disabled]="busy() || !ready()">{{ busy() ? "Enviando…" : "Enviar mensaje" }}</button>
-    <p class="error" role="alert">{{ error() }}</p>
-  </form>
-}
+  } @else {
+    <form class="card" #form="ngForm" (ngSubmit)="send(form)" (input)="error.set('')" novalidate>
+      <label>
+        Nombre
+        <input name="nombre" [(ngModel)]="model.nombre" required maxlength="100" autocomplete="name" />
+      </label>
+      <label>
+        Correo
+        <input name="email" type="email" [(ngModel)]="model.email" required email maxlength="200" autocomplete="email" />
+      </label>
+      <label>
+        Mensaje
+        <textarea name="mensaje" rows="7" [(ngModel)]="model.mensaje" required maxlength="5000"></textarea>
+      </label>
+      <div class="trap" aria-hidden="true">
+        <label>No rellenes esto <input name="web" [(ngModel)]="model.web" tabindex="-1" autocomplete="off" /></label>
+      </div>
+      <div #turnstile></div>
+      <button class="btn btn-main" [disabled]="busy() || !ready()">{{ busy() ? "Enviando…" : "Enviar mensaje" }}</button>
+      <p class="error" role="alert">{{ error() }}</p>
+    </form>
+  }
+</div>
