@@ -13,6 +13,8 @@ async function bootstrap() {
   // Sin CORS: la web y la API se sirven desde el mismo origen (en desarrollo, a través del
   // proxy de Angular).
   app.use(cookieParser());
+  // Las imágenes llegan tal cual (sin multipart).
+  app.useBodyParser('raw', { type: ['image/jpeg', 'image/png', 'image/webp'], limit: '10mb' });
   await serveWeb(app);
 
   const port = Number(process.env.PORT ?? 3000);

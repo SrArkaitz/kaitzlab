@@ -27,3 +27,10 @@ export function optionalText(value: unknown, label: string, max: number): string
   if (text.length > max) throw new BadRequestException(`${label} no puede pasar de ${max} caracteres`);
   return text || null;
 }
+
+/** Solo http(s): los enlaces se pintan en la web pública. */
+export function webUrl(value: unknown, label: string): string {
+  const text = requiredText(value, label, 300);
+  if (!/^https?:\/\//i.test(text)) throw new BadRequestException(`${label}: tiene que empezar por http:// o https://`);
+  return text;
+}

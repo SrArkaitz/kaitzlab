@@ -1,6 +1,6 @@
 import { BadRequestException } from '@nestjs/common';
 import type { Cv } from '@kaitzlab/shared';
-import { asList, asObject, optionalText, requiredText } from '../common/validation';
+import { asList, asObject, optionalText, requiredText, webUrl } from '../common/validation';
 
 const YEAR_RE = /^\d{4}$/;
 const MONTH_RE = /^\d{4}-(0[1-9]|1[0-2])$/;
@@ -8,13 +8,6 @@ const MONTH_RE = /^\d{4}-(0[1-9]|1[0-2])$/;
 function date(value: unknown, re: RegExp, label: string): string {
   const text = requiredText(value, label, 7);
   if (!re.test(text)) throw new BadRequestException(`${label}: formato no válido`);
-  return text;
-}
-
-/** Solo http(s): los enlaces se pintan en la web pública. */
-function url(value: unknown, label: string): string {
-  const text = requiredText(value, label, 300);
-  if (!/^https?:\/\//i.test(text)) throw new BadRequestException(`${label}: tiene que empezar por http:// o https://`);
   return text;
 }
 
@@ -37,7 +30,7 @@ export function readCv(body: unknown): Cv {
       email: requiredText(p['email'], 'Email', 200),
       enlaces: items(p['enlaces'], 'Enlace', (e, at) => ({
         nombre: requiredText(e['nombre'], `${at}: nombre`, 50),
-        url: url(e['url'], `${at}: dirección`),
+        url: webUrl(e['url'], `${at}: dirección`),
       })),
     },
     experiencias: items(b['experiencias'], 'Experiencia', (e, at) => ({

@@ -79,3 +79,25 @@ model Idioma {
   nivel  String
   orden  Int
 }
+
+// ---------- Proyectos ----------
+
+model Proyecto {
+  id            Int      @id @default(autoincrement())
+  slug          String   @unique
+  titulo        String
+  resumen       String
+  /// Markdown
+  contenido     String
+  /// string[]
+  tecnologias   Json
+  urlRepo       String?
+  urlDemo       String?
+  /// [{ archivo, alt }]; la primera es la portada
+  imagenes      Json
+  destacado     Boolean  @default(false)
+  publicado     Boolean  @default(false)
+  orden         Int
+  creadoEn      DateTime @default(now())
+  actualizadoEn DateTime @updatedAt
+}

@@ -69,3 +69,39 @@ export interface LoginInput {
   usuario: string;
   password: string;
 }
+
+export interface ImagenProyecto {
+  /** Nombre del archivo; se sirve en /api/imagenes/<archivo>. */
+  archivo: string;
+  /** Texto alternativo. */
+  alt: string;
+}
+
+/** Lo que se muestra en el listado. */
+export interface ProyectoResumen {
+  slug: string;
+  titulo: string;
+  resumen: string;
+  tecnologias: string[];
+  destacado: boolean;
+  /** La primera imagen. */
+  portada: ImagenProyecto | null;
+}
+
+export interface ProyectoInput {
+  slug: string;
+  titulo: string;
+  resumen: string;
+  /** Markdown */
+  contenido: string;
+  tecnologias: string[];
+  urlRepo: string | null;
+  urlDemo: string | null;
+  imagenes: ImagenProyecto[];
+  destacado: boolean;
+  publicado: boolean;
+}
+
+export interface Proyecto extends ProyectoInput {
+  id: number;
+}

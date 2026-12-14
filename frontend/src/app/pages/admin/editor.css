@@ -80,3 +80,18 @@ button:not(.btn):disabled {
 .error {
   color: var(--danger);
 }
+.list {
+  display: grid;
+  gap: 1rem;
+}
+.list > .btn {
+  justify-self: start;
+}
+.thumb {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 0.5rem;
+}

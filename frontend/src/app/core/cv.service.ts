@@ -1,31 +1,18 @@
-import { isPlatformBrowser } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
-import { inject, Injectable, makeStateKey, PLATFORM_ID, TransferState } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import type { Cv } from '@kaitzlab/shared';
-import { Observable, of, tap } from 'rxjs';
+import { Observable } from 'rxjs';
 import { API_BASE } from './api-base';
-
-const CV_KEY = makeStateKey<Cv | null>('cv');
+import { transferred } from './transferred';
 
 @Injectable({ providedIn: 'root' })
 export class CvService {
   private readonly http = inject(HttpClient);
   private readonly base = inject(API_BASE);
-  private readonly state = inject(TransferState);
-  private readonly inBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+  private readonly transfer = transferred();
 
-  /** El CV que pidió el servidor al renderizar viaja con la página y no se vuelve a pedir. */
   get(): Observable<Cv | null> {
-    if (this.inBrowser && this.state.hasKey(CV_KEY)) {
-      const cv = this.state.get(CV_KEY, null);
-      this.state.remove(CV_KEY);
-      return of(cv);
-    }
-    return this.http.get<Cv | null>(`${this.base}/api/cv`).pipe(
-      tap((cv) => {
-        if (!this.inBrowser) this.state.set(CV_KEY, cv);
-      }),
-    );
+    return this.transfer('cv', this.http.get<Cv | null>(`${this.base}/api/cv`));
   }
 
   save(cv: Cv): Observable<void> {

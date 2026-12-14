@@ -4,11 +4,12 @@ import { FormsModule } from '@angular/forms';
 import { Meta } from '@angular/platform-browser';
 import { CvEditorComponent } from './cv-editor.component';
 import { errorText } from './error-text';
+import { ProjectsAdminComponent } from './projects-admin.component';
 
 /** Panel de administración. Solo se renderiza en el navegador. */
 @Component({
   selector: 'app-admin',
-  imports: [FormsModule, CvEditorComponent],
+  imports: [FormsModule, CvEditorComponent, ProjectsAdminComponent],
   template: `
     @switch (state()) {
       @case ('in') {
@@ -16,7 +17,15 @@ import { errorText } from './error-text';
           <h1>Panel</h1>
           <button type="button" class="btn" (click)="logout()">Cerrar sesión</button>
         </div>
-        <app-cv-editor (expired)="state.set('out')" />
+        <div class="tabs">
+          <button type="button" class="btn" [class.btn-main]="tab() === 'cv'" (click)="tab.set('cv')">CV</button>
+          <button type="button" class="btn" [class.btn-main]="tab() === 'proyectos'" (click)="tab.set('proyectos')">Proyectos</button>
+        </div>
+        @if (tab() === 'cv') {
+          <app-cv-editor (expired)="state.set('out')" />
+        } @else {
+          <app-projects-admin (expired)="state.set('out')" />
+        }
       }
       @case ('out') {
         <form class="card" (ngSubmit)="login()">
@@ -36,6 +45,11 @@ import { errorText } from './error-text';
     }
   `,
   styles: `
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
     .bar {
       display: flex;
       justify-content: space-between;
@@ -70,6 +84,7 @@ import { errorText } from './error-text';
 export class AdminComponent {
   private readonly http = inject(HttpClient);
   readonly state = signal<'loading' | 'in' | 'out'>('loading');
+  readonly tab = signal<'cv' | 'proyectos'>('cv');
   readonly busy = signal(false);
   readonly error = signal('');
   usuario = '';

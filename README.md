@@ -32,4 +32,4 @@ npm run dev:web   # web en http://localhost:4200 (en otra terminal)
 
 ## Estado
 
-🚧 En construcción. Fase actual: **1 — Base visual + CV** (el PDF del CV queda pendiente).
+🚧 En construcción. Fase actual: **2 — Proyectos**. Queda pendiente el PDF del CV (fase 1).

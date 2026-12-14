@@ -101,7 +101,7 @@ Además: `Certificacion` (nombre, centro, año), `Idioma` (nombre, nivel) y `Ses
 
 Autenticación: un único administrador cuyas credenciales salen de variables de entorno (contraseña guardada con hash). No hace falta una tabla de usuarios.
 
-Prisma no admite campos de lista en SQLite: `tecnologías[]`, `imágenes[]` y `etiquetas[]` irán como JSON o como tablas relacionadas, a decidir en su fase.
+Prisma no admite campos de lista en SQLite: `tecnologías[]` e `imágenes[]` se guardan como JSON. Las `etiquetas[]` del blog se decidirán en su fase.
 
 ## 6. API (borrador)
 
@@ -117,7 +117,7 @@ Prisma no admite campos de lista en SQLite: `tecnologías[]`, `imágenes[]` y `e
 - `POST /api/auth/login`, `POST /api/auth/logout`, `GET /api/auth/me`
 - `PUT /api/admin/cv` (guarda el CV entero en una transacción)
 - CRUD de `/api/admin/posts`, `/api/admin/proyectos`
-- `POST /api/admin/imagenes` (subida)
+- `POST /api/admin/imagenes` (subida), `PUT /api/admin/proyectos/orden`
 - `GET /api/admin/mensajes`, `PATCH /api/admin/mensajes/:id`
 - `POST /api/admin/cv/regenerar-pdf`
 
@@ -147,7 +147,9 @@ Prisma no admite campos de lista en SQLite: `tecnologías[]`, `imágenes[]` y `e
 - Títulos y metaetiquetas por página, Open Graph (vista previa al compartir en LinkedIn), `sitemap.xml` y `rss.xml`.
 
 ### Imágenes
-- Subidas desde el panel, guardadas en un volumen y servidas por el backend. Redimensionado al subir.
+- Subidas desde el panel, guardadas en `/app/data/images` y servidas en `/api/imagenes/:archivo`.
+- El navegador las reduce (1600 px de lado mayor, WebP) antes de subirlas, como en gestion-hogar. El backend comprueba el tipo por sus primeros bytes.
+- Se borran del disco cuando ningún proyecto las usa; la copia de seguridad conserva la suya.
 
 ## 8. Diseño visual
 

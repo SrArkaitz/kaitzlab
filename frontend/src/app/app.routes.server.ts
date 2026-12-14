@@ -7,6 +7,8 @@ import { RenderMode, ServerRoute } from '@angular/ssr';
 export const serverRoutes: ServerRoute[] = [
   { path: '', renderMode: RenderMode.Server },
   { path: 'sobre-mi', renderMode: RenderMode.Server },
+  { path: 'proyectos', renderMode: RenderMode.Server },
+  { path: 'proyectos/:slug', renderMode: RenderMode.Server },
   { path: 'admin', renderMode: RenderMode.Client },
   { path: '**', renderMode: RenderMode.Server, status: 404 },
 ];

@@ -10,7 +10,7 @@ import { errorText } from './error-text';
   selector: 'app-cv-editor',
   imports: [FormsModule],
   templateUrl: './cv-editor.component.html',
-  styleUrl: './cv-editor.component.css',
+  styleUrl: './editor.css',
 })
 export class CvEditorComponent {
   private readonly service = inject(CvService);

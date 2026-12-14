@@ -53,7 +53,7 @@ Una copia diaria de la base de datos a las 03:30, y otra al arrancar si ese día
 
 Para guardarlas en otro disco, descomenta en `docker-compose.yml` las líneas de `BACKUP_DIR` y del volumen `/backups`.
 
-**Restaurar:** `docker stop kaitzlab`, `docker cp ./kaitzlab-AAAA-MM-DD.db kaitzlab:/app/data/kaitzlab.db`, `docker start kaitzlab`.
+**Restaurar:** `docker stop kaitzlab`, `docker cp ./kaitzlab-AAAA-MM-DD.db kaitzlab:/app/data/kaitzlab.db`, `docker start kaitzlab`. Si se han perdido las imágenes: `docker cp ./imagenes/. kaitzlab:/app/data/images/` (desde la carpeta `backups`).
 
 ## Actualizar
 
