@@ -1,56 +1,78 @@
-<h1>Contacto</h1>
+<div class="title">
+  <h1>Contacto</h1>
+  <p>¿Tienes una propuesta, una duda o quieres saludar? Escríbeme.</p>
+</div>
 <div class="columns">
-  <div class="details">
-    <p>¿Tienes una propuesta, una duda o quieres saludar? Escríbeme.</p>
+  <section class="details" aria-labelledby="h-details">
+    <div>
+      <p class="eyebrow">Datos de contacto</p>
+      <h2 id="h-details">Dónde encontrarme</h2>
+    </div>
     @if (cv()?.perfil; as me) {
-      <dl>
+      <ul class="ways">
         @if (me.email) {
-          <div>
-            <dt>Correo</dt>
-            <dd><a href="mailto:{{ me.email }}">{{ me.email }}</a></dd>
-          </div>
-        }
-        @if (me.ubicacion) {
-          <div>
-            <dt>Ubicación</dt>
-            <dd>{{ me.ubicacion }}</dd>
-          </div>
+          <li>
+            <a class="way main" href="mailto:{{ me.email }}">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m4 7 8 6 8-6" /></svg>
+              <span><span class="eyebrow">Correo</span>{{ me.email }}</span>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
         }
         @for (link of me.enlaces; track $index) {
-          <div>
-            <dt>{{ link.nombre }}</dt>
-            <dd><a [href]="link.url" target="_blank" rel="me noopener">{{ short(link.url) }}</a></dd>
-          </div>
+          <li>
+            <a class="way" [href]="link.url" target="_blank" rel="me noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                @if (link.nombre.toLowerCase() === "github") {
+                  <path d="m9 7-5 5 5 5M15 7l5 5-5 5" />
+                } @else {
+                  <circle cx="12" cy="8" r="4" /><path d="M4 20c1-4 4-6 8-6s7 2 8 6" />
+                }
+              </svg>
+              <span><span class="eyebrow">{{ link.nombre }}</span>Ver mi perfil</span>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
         }
-      </dl>
+      </ul>
     }
-  </div>
+    <p class="area">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z" /><circle cx="12" cy="10" r="2.5" /></svg>
+      Disponible en toda Navarra
+    </p>
+  </section>
 
-  @if (sent()) {
-    <div class="card" role="status">
-      <h2>Mensaje enviado</h2>
-      <p>Gracias por escribir. Te responderé al correo que has indicado.</p>
+  <section class="card panel" aria-labelledby="h-form">
+    <div>
+      <p class="eyebrow">Formulario</p>
+      <h2 id="h-form">Cuéntame tu idea</h2>
     </div>
-  } @else {
-    <form class="card" #form="ngForm" (ngSubmit)="send(form)" (input)="error.set('')" novalidate>
-      <label>
-        Nombre
-        <input name="nombre" [(ngModel)]="model.nombre" required maxlength="100" autocomplete="name" />
-      </label>
-      <label>
-        Correo
-        <input name="email" type="email" [(ngModel)]="model.email" required email maxlength="200" autocomplete="email" />
-      </label>
-      <label>
-        Mensaje
-        <textarea name="mensaje" rows="7" [(ngModel)]="model.mensaje" required maxlength="5000"></textarea>
-      </label>
-      <div class="trap" aria-hidden="true">
-        <label>No rellenes esto <input name="web" [(ngModel)]="model.web" tabindex="-1" autocomplete="off" /></label>
+    @if (sent()) {
+      <div role="status">
+        <h3>Mensaje enviado</h3>
+        <p>Gracias por escribir. Te responderé al correo que has indicado.</p>
       </div>
-      <div #turnstile></div>
-      <button class="btn btn-main" [disabled]="busy() || !ready()">{{ busy() ? "Enviando…" : "Enviar mensaje" }}</button>
-      <p class="error" role="alert">{{ error() }}</p>
-    </form>
-  }
+    } @else {
+      <form #form="ngForm" (ngSubmit)="send(form)" (input)="error.set('')" novalidate>
+        <label>
+          Nombre
+          <input name="nombre" [(ngModel)]="model.nombre" required maxlength="100" autocomplete="name" />
+        </label>
+        <label>
+          Correo
+          <input name="email" type="email" [(ngModel)]="model.email" required email maxlength="200" autocomplete="email" />
+        </label>
+        <label>
+          Mensaje
+          <textarea name="mensaje" rows="7" [(ngModel)]="model.mensaje" required maxlength="5000"></textarea>
+        </label>
+        <div class="trap" aria-hidden="true">
+          <label>No rellenes esto <input name="web" [(ngModel)]="model.web" tabindex="-1" autocomplete="off" /></label>
+        </div>
+        <div #turnstile></div>
+        <button class="btn btn-main" [disabled]="busy() || !ready()">{{ busy() ? "Enviando…" : "Enviar mensaje" }}</button>
+        <p class="error" role="alert">{{ error() }}</p>
+      </form>
+    }
+  </section>
 </div>

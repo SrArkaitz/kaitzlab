@@ -1,6 +1,6 @@
 :host {
   display: grid;
-  gap: 1.5rem;
+  gap: 2rem;
 }
 /* Datos a la izquierda y formulario a la derecha; en pantallas estrechas, uno debajo del otro. */
 .columns {
@@ -9,22 +9,83 @@
   gap: 2rem;
   align-items: start;
 }
-.details {
+.title {
   display: grid;
-  gap: 1.5rem;
-  overflow-wrap: anywhere;
+  gap: 0.75rem;
 }
-dl {
+.details,
+.panel {
   display: grid;
-  gap: 1rem;
-  margin: 0;
+  gap: 1.25rem;
+  min-width: 0;
 }
-dt {
+h2 {
+  font-size: 1.7rem;
+}
+.eyebrow {
+  display: block;
+  font-size: 0.78rem;
   font-weight: 700;
-}
-dd {
-  margin: 0;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
   color: var(--muted);
+}
+.ways {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.way {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 1rem;
+  align-items: center;
+  padding: 1rem 1.25rem;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: transform 0.2s;
+}
+.way:hover {
+  transform: translateY(-3px);
+}
+.way.main {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+.way.main .eyebrow {
+  color: inherit;
+}
+svg {
+  width: 1.6rem;
+  height: 1.6rem;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.area {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  padding: 1rem 1.25rem;
+  border-radius: 20px;
+  background: var(--soft);
+}
+@media (prefers-reduced-motion: reduce) {
+  .way,
+  .way:hover {
+    transition: none;
+    transform: none;
+  }
 }
 h1 {
   font-size: clamp(2.2rem, 6vw, 3.2rem);
@@ -68,4 +129,17 @@ button {
 }
 .error:empty {
   display: none;
+}
+@media (max-width: 24rem) {
+  .way {
+    gap: 0.6rem;
+    padding-inline: 0.8rem;
+    font-size: 0.9rem;
+  }
+  .arrow {
+    display: none;
+  }
+  .way {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
 }

@@ -55,11 +55,6 @@ export class ContactComponent {
     });
   }
 
-  /** La dirección sin "https://www." ni la barra final. */
-  short(url: string): string {
-    return url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
-  }
-
   private dropWidget() {
     this.widget?.remove();
     this.widget = undefined;
