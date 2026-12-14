@@ -8,17 +8,17 @@ import { ProjectsComponent } from './pages/projects/projects.component';
 
 export const routes: Routes = [
   { path: '', component: HomeComponent, title: 'Arkaitz Galisteo · kaitzlab' },
-  { path: 'sobre-mi', component: AboutComponent, title: 'Sobre mí · kaitzlab', data: { description: 'Trayectoria, tecnologías y formación de Arkaitz Galisteo.' } },
-  { path: 'proyectos', component: ProjectsComponent, title: 'Proyectos · kaitzlab', data: { description: 'Proyectos de Arkaitz Galisteo.' } },
+  { path: 'sobre-mi', component: AboutComponent, title: 'Sobre mí · kaitzlab', data: { description: 'Trayectoria profesional de Arkaitz Galisteo, desarrollador frontend: experiencia, tecnologías, formación e idiomas.' } },
+  { path: 'proyectos', component: ProjectsComponent, title: 'Proyectos · kaitzlab', data: { description: 'Proyectos de Arkaitz Galisteo: aplicaciones web hechas con Angular, NestJS y otras tecnologías, con su código y demo.' } },
   {
     path: 'proyectos/:slug',
     loadComponent: () => import('./pages/projects/project.component').then((m) => m.ProjectComponent),
     title: 'Proyecto · kaitzlab',
     data: { dynamic: true },
   },
-  { path: 'blog', component: BlogComponent, title: 'Blog · kaitzlab', data: { description: 'Blog de Arkaitz Galisteo sobre desarrollo web.' } },
+  { path: 'blog', component: BlogComponent, title: 'Blog · kaitzlab', data: { description: 'Blog de Arkaitz Galisteo sobre desarrollo web: Angular, TypeScript, NestJS y lo que aprende montando sus proyectos.' } },
   { path: 'blog/:slug', loadComponent: () => import('./pages/blog/post.component').then((m) => m.PostComponent), data: { dynamic: true } },
-  { path: 'contacto', component: ContactComponent, title: 'Contacto · kaitzlab', data: { description: 'Escribe a Arkaitz Galisteo.' } },
+  { path: 'contacto', component: ContactComponent, title: 'Contacto · kaitzlab', data: { description: 'Escribe a Arkaitz Galisteo, desarrollador frontend, para hacerle una propuesta, una pregunta o simplemente saludar.' } },
   {
     path: 'admin',
     loadComponent: () => import('./pages/admin/admin.component').then((m) => m.AdminComponent),

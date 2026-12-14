@@ -47,7 +47,3 @@ button {
 .error:empty {
   display: none;
 }
-.privacy {
-  color: var(--muted);
-  font-size: 0.9rem;
-}

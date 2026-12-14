@@ -24,7 +24,7 @@ Si el 8086 está ocupado, añade la variable `HOST_PORT` al stack con otro puert
    - Service: `HTTP` · URL: `IP-DEL-SERVIDOR:8086`
 3. Si quieres también `www.kaitzlab.com`, añade otro igual con subdomain `www`.
 
-**Comprobación:** con los datos móviles, `https://kaitzlab.com` muestra la portada. Si Cloudflare avisa de que ya existe un registro DNS para la raíz, bórralo en **DNS → Records** y repite el paso.
+**Comprobación:** con los datos móviles, `https://kaitzlab.com` muestra la portada. Para confirmar que se renderiza en servidor, en *Ver código fuente* de la página tiene que aparecer `ng-server-context="ssr"`. Si Cloudflare avisa de que ya existe un registro DNS para la raíz, bórralo en **DNS → Records** y repite el paso.
 
 ## 3. Entrar al panel
 

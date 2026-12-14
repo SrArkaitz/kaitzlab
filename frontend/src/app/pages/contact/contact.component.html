@@ -25,8 +25,5 @@
     <div #turnstile></div>
     <button class="btn btn-main" [disabled]="busy() || !ready()">{{ busy() ? "Enviando…" : "Enviar mensaje" }}</button>
     <p class="error" role="alert">{{ error() }}</p>
-    <p class="privacy">
-      Guardo tu nombre, tu correo y el mensaje solo para responderte. Si quieres que los borre, dímelo.
-    </p>
   </form>
 }
