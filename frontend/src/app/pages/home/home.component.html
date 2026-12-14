@@ -25,11 +25,6 @@
         <article class="card">
           <h3>{{ job.empresa }}</h3>
           <p class="muted">{{ period(job.inicio, job.fin) }}</p>
-          <ul class="tags">
-            @for (tag of job.tecnologias; track $index) {
-              <li>{{ tag }}</li>
-            }
-          </ul>
         </article>
       }
     </div>
