@@ -1,0 +1,169 @@
+# kaitzlab — Documento de diseño
+
+> Web personal de Arkaitz Galisteo en **kaitzlab.com**: portada, CV, proyectos, blog y contacto.
+> Este documento define qué es la web y cómo se construye. Se actualiza antes de empezar cada fase.
+
+---
+
+## 1. Objetivo
+
+- Tener una web **propia** que sirva de carta de presentación y que se pueda enlazar desde LinkedIn.
+- Que la propia web sea un **proyecto de portfolio**: demostrar frontend cuidado (Angular, animaciones, SSR) y backend completo (NestJS, base de datos, autenticación, generación de PDF, correo).
+- Poder escribir en un blog y mantener CV y proyectos **desde un panel de administración**, sin tocar código.
+
+## 2. Decisiones de partida
+
+| Tema | Decisión |
+|---|---|
+| Idioma | Solo español por ahora |
+| Estructura | Portada (landing) + secciones propias |
+| Estilo | Inspirado en el *tono* de joshwcomeau.com: color, personalidad, microinteracciones. Inspiración, no copia |
+| Modo oscuro | Sí, con transición cuidada y recordando la preferencia |
+| Blog | Posts en base de datos, escritos en Markdown desde el panel de admin |
+| Contacto | Formulario real con antispam (Cloudflare Turnstile) y aviso por correo |
+| CV | Página web + PDF descargable generado a partir de los mismos datos |
+| Comentarios | No |
+| Estadísticas de visitas | No |
+| Usuarios | Uno solo: el administrador (Arkaitz) |
+
+## 3. Arquitectura
+
+```
+Navegador ──► Cloudflare (túnel) ──► Beelink (Portainer)
+                                       ├── frontend  (Angular SSR, Node)
+                                       └── backend   (NestJS + SQLite)
+                                              └── volúmenes: base de datos, imágenes, PDF del CV
+```
+
+- **Frontend: Angular con SSR.** Cada página se renderiza en el servidor al pedirla: buen SEO y contenido nuevo visible al instante sin recompilar. Sirve tanto la web pública como el panel `/admin`.
+- **Backend: NestJS.** API REST bajo `/api`. Contenido, autenticación, subida de imágenes, PDF del CV y formulario de contacto.
+- **Base de datos: SQLite** (como en gestion-hogar), en un volumen. Suficiente para un solo usuario; migrable a PostgreSQL si algún día hace falta.
+- **Despliegue:** Docker Compose como stack de Portainer, publicado en `kaitzlab.com` por el túnel de Cloudflare (igual que `hogar.kaitzlab.com`).
+
+### Estructura del repositorio
+
+```
+kaitzlab/
+├── frontend/          # Angular (SSR)
+├── backend/           # NestJS
+├── docs/
+│   └── DISENO.md
+├── docker-compose.yml
+└── README.md
+```
+
+## 4. Mapa del sitio
+
+### Parte pública
+
+| Ruta | Contenido |
+|---|---|
+| `/` | Portada: presentación, proyectos destacados, últimos posts, llamada a contactar |
+| `/sobre-mi` | Quién soy, trayectoria, stack, formación y botón **Descargar CV (PDF)** |
+| `/proyectos` | Listado de proyectos (tarjetas) |
+| `/proyectos/:slug` | Detalle: descripción, capturas, tecnologías, enlaces a GitHub y demo |
+| `/blog` | Listado de posts, filtrable por etiqueta |
+| `/blog/:slug` | Post completo |
+| `/contacto` | Formulario de contacto (también accesible desde la portada) |
+| `/cv.pdf` | PDF del CV generado |
+| `/rss.xml`, `/sitemap.xml` | Feed del blog y mapa del sitio para buscadores |
+
+### Panel de administración (`/admin`, requiere login)
+
+- **Posts:** crear, editar, publicar/despublicar, borrar. Editor Markdown con vista previa. Etiquetas e imagen de portada.
+- **Proyectos:** crear, editar, ordenar, marcar como destacado, subir capturas.
+- **CV:** editar perfil, experiencias, formación y habilidades. Regenerar el PDF.
+- **Mensajes:** ver los mensajes recibidos por el formulario y marcarlos como leídos.
+
+## 5. Modelo de datos (borrador)
+
+```
+Perfil         nombre, titular, resumen, ubicación, email, enlaces (GitHub, LinkedIn), foto
+Experiencia    empresa, puesto, inicio, fin (null = actual), descripción, tecnologías[], orden
+Formacion      centro, titulo, inicio, fin, descripción, orden
+Habilidad      nombre, categoría (frontend, backend, devops…), orden
+
+Proyecto       slug, titulo, resumen, contenido (Markdown), tecnologías[], urlRepo, urlDemo,
+               imágenes[], destacado, orden, publicado, creadoEn, actualizadoEn
+
+Post           slug, titulo, resumen, contenido (Markdown), imagenPortada, etiquetas[],
+               estado (borrador | publicado), publicadoEn, creadoEn, actualizadoEn
+Etiqueta       nombre, slug
+
+MensajeContacto nombre, email, mensaje, leido, recibidoEn
+```
+
+Autenticación: un único administrador cuyas credenciales salen de variables de entorno (contraseña guardada con hash). No hace falta una tabla de usuarios.
+
+## 6. API (borrador)
+
+**Pública**
+- `GET /api/perfil`, `GET /api/cv` (todo el CV agrupado)
+- `GET /api/proyectos`, `GET /api/proyectos/:slug`
+- `GET /api/posts?etiqueta=&pagina=`, `GET /api/posts/:slug`, `GET /api/etiquetas`
+- `POST /api/contacto`
+- `GET /api/cv.pdf`
+- `GET /api/health`
+
+**Admin** (protegida)
+- `POST /api/auth/login`, `POST /api/auth/logout`, `GET /api/auth/me`
+- CRUD de `/api/admin/posts`, `/api/admin/proyectos`, `/api/admin/experiencias`, `/api/admin/formacion`, `/api/admin/habilidades`, `PUT /api/admin/perfil`
+- `POST /api/admin/imagenes` (subida)
+- `GET /api/admin/mensajes`, `PATCH /api/admin/mensajes/:id`
+- `POST /api/admin/cv/regenerar-pdf`
+
+## 7. Detalles técnicos
+
+### Autenticación
+- Login con usuario y contraseña → JWT en **cookie httpOnly, Secure, SameSite=Strict**.
+- Límite de intentos de login (rate limiting).
+- Las rutas `/admin` del frontend se protegen con un guard; la seguridad real está en el backend.
+
+### CV en PDF
+- El backend genera el PDF a partir de los datos del CV en la base de datos, con una plantilla propia.
+- Se guarda en disco y solo se regenera cuando cambia el CV, así la descarga es instantánea.
+
+### Formulario de contacto
+- Campos: nombre, email, mensaje. Validación en frontend y backend.
+- Antispam: **Cloudflare Turnstile** (verificado en el backend) + límite de envíos por IP.
+- El mensaje se guarda en la base de datos y se envía un correo de aviso a Arkaitz.
+
+### Blog
+- Markdown renderizado en el servidor (SSR) con resaltado de sintaxis para el código.
+- Tiempo de lectura estimado, índice del post y posts relacionados por etiqueta.
+- Más adelante: componentes interactivos dentro de los posts (demos que se pueden tocar), estilo Josh Comeau.
+
+### SEO
+- Títulos y metaetiquetas por página, Open Graph (vista previa al compartir en LinkedIn), `sitemap.xml` y `rss.xml`.
+
+### Imágenes
+- Subidas desde el panel, guardadas en un volumen y servidas por el backend. Redimensionado al subir.
+
+## 8. Diseño visual
+
+- **Personalidad antes que plantilla:** color, ilustraciones o detalles propios, nada de "portfolio oscuro genérico".
+- **Microinteracciones:** botones, enlaces y tarjetas con respuesta al pasar el ratón y al pulsar; animaciones suaves que respetan `prefers-reduced-motion`.
+- **Lectura cómoda:** tipografía grande, buen interlineado y ancho de línea limitado en los posts.
+- **Modo claro y oscuro** con paletas definidas como variables CSS.
+- **Móvil primero:** todo debe verse bien en el teléfono.
+
+## 9. Fases
+
+| Fase | Contenido | Resultado |
+|---|---|---|
+| **0. Esqueleto** | Repo con `frontend` y `backend`, Angular SSR, NestJS con SQLite, `/api/health`, Docker Compose, despliegue en Portainer y túnel en `kaitzlab.com` | La web vacía funcionando en producción |
+| **1. Base visual + CV** | Layout, cabecera, pie, modo oscuro, sistema de diseño. Login de admin. CV en base de datos con su página pública, edición en el panel y PDF | Ya se puede enlazar desde LinkedIn |
+| **2. Proyectos** | Listado, detalle, gestión en el panel, subida de imágenes | Portfolio visible |
+| **3. Blog** | Posts y etiquetas, editor Markdown con vista previa, listado y detalle públicos, RSS | Se puede empezar a escribir |
+| **4. Contacto** | Formulario con Turnstile, correo de aviso, bandeja de mensajes en el panel | Web completa |
+| **5. Portada y pulido** | Portada definitiva con destacados y últimos posts, animaciones, SEO, Open Graph, sitemap | Versión 1.0 |
+| **Futuro** | Componentes interactivos en posts, versión en inglés, búsqueda en el blog | — |
+
+## 10. Decisiones pendientes
+
+- [ ] **ORM del backend:** el mismo que use gestion-hogar (pendiente de confirmar cuál es).
+- [ ] **Paleta de colores y tipografías.**
+- [ ] **Proveedor de correo** para el formulario (SMTP propio, Gmail, Resend…).
+- [ ] **Librería para el PDF:** plantilla HTML renderizada con un navegador sin cabeza (más bonita, más pesada en Docker) o librería de PDF por código (más ligera).
+- [ ] **Qué hay ahora mismo en la raíz de kaitzlab.com** y si conviven otros servicios en ese dominio.
+- [ ] **Foto e ilustraciones:** foto propia, avatar ilustrado o ambos.
