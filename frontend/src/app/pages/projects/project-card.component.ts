@@ -12,11 +12,9 @@ import type { ProyectoResumen } from '@kaitzlab/shared';
     }
     <h3><a [routerLink]="['/proyectos', project().slug]">{{ project().titulo }}</a></h3>
     <p>{{ project().resumen }}</p>
-    <ul class="tags">
-      @for (tag of project().tecnologias; track $index) {
-        <li>{{ tag }}</li>
-      }
-    </ul>
+    @if (project().urlDemo; as url) {
+      <a class="demo" [href]="url" rel="noopener" [attr.aria-label]="'Ir a la web de ' + project().titulo">Ir a la web ↗</a>
+    }
   `,
   styles: `
     :host {
@@ -49,6 +47,13 @@ import type { ProyectoResumen } from '@kaitzlab/shared';
       content: '';
       position: absolute;
       inset: 0;
+    }
+    /* Por encima del enlace que cubre la tarjeta. */
+    .demo {
+      position: relative;
+      z-index: 1;
+      justify-self: start;
+      font-weight: 700;
     }
     @media (prefers-reduced-motion: reduce) {
       :host,

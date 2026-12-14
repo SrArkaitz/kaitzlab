@@ -85,6 +85,7 @@ export interface ProyectoResumen {
   titulo: string;
   resumen: string;
   tecnologias: string[];
+  urlDemo: string | null;
   destacado: boolean;
   /** La primera imagen. */
   portada: ImagenProyecto | null;
