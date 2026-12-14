@@ -37,15 +37,16 @@ Navegador ──► Cloudflare (túnel) ──► Beelink (Portainer)
 
 - **Frontend: Angular con SSR.** Cada página se renderiza en el servidor al pedirla: buen SEO y contenido nuevo visible al instante sin recompilar. Sirve tanto la web pública como el panel `/admin`.
 - **Backend: NestJS.** API REST bajo `/api`. Contenido, autenticación, subida de imágenes, PDF del CV y formulario de contacto.
-- **Base de datos: SQLite** (como en gestion-hogar), en un volumen. Suficiente para un solo usuario; migrable a PostgreSQL si algún día hace falta.
+- **Base de datos: SQLite** con **Prisma** como ORM (adaptador `better-sqlite3`), igual que en gestion-hogar, en un volumen. Suficiente para un solo usuario; migrable a PostgreSQL si algún día hace falta.
 - **Despliegue:** Docker Compose como stack de Portainer, publicado en `kaitzlab.com` por el túnel de Cloudflare (igual que `hogar.kaitzlab.com`).
 
 ### Estructura del repositorio
 
 ```
-kaitzlab/
+kaitzlab/              # npm workspaces, un único package-lock.json (como gestion-hogar)
 ├── frontend/          # Angular (SSR)
-├── backend/           # NestJS
+├── backend/           # NestJS + Prisma
+├── shared/            # Tipos TypeScript compartidos entre frontend y backend
 ├── docs/
 │   └── DISENO.md
 ├── docker-compose.yml
@@ -115,7 +116,7 @@ Autenticación: un único administrador cuyas credenciales salen de variables de
 ## 7. Detalles técnicos
 
 ### Autenticación
-- Login con usuario y contraseña → JWT en **cookie httpOnly, Secure, SameSite=Strict**.
+- Login con usuario y contraseña (hash con argon2) → JWT en **cookie httpOnly, Secure, SameSite=Strict**.
 - Límite de intentos de login (rate limiting).
 - Las rutas `/admin` del frontend se protegen con un guard; la seguridad real está en el backend.
 
@@ -161,7 +162,6 @@ Autenticación: un único administrador cuyas credenciales salen de variables de
 
 ## 10. Decisiones pendientes
 
-- [ ] **ORM del backend:** el mismo que use gestion-hogar (pendiente de confirmar cuál es).
 - [ ] **Paleta de colores y tipografías.**
 - [ ] **Proveedor de correo** para el formulario (SMTP propio, Gmail, Resend…).
 - [ ] **Librería para el PDF:** plantilla HTML renderizada con un navegador sin cabeza (más bonita, más pesada en Docker) o librería de PDF por código (más ligera).
