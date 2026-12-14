@@ -20,14 +20,19 @@
 @if (jobs().length) {
   <section aria-labelledby="h-jobs">
     <h2 id="h-jobs">Experiencia</h2>
-    <ul class="jobs">
+    <div class="cards">
       @for (job of jobs(); track $index) {
-        <li>
-          <strong>{{ job.puesto }} · {{ job.empresa }}</strong>
-          <span>{{ period(job.inicio, job.fin) }}</span>
-        </li>
+        <article class="card">
+          <h3>{{ job.empresa }}</h3>
+          <p class="muted">{{ period(job.inicio, job.fin) }}</p>
+          <ul class="tags">
+            @for (tag of job.tecnologias; track $index) {
+              <li>{{ tag }}</li>
+            }
+          </ul>
+        </article>
       }
-    </ul>
+    </div>
   </section>
 }
 

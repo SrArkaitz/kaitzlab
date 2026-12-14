@@ -23,7 +23,7 @@ import { ThemeToggleComponent } from './layout/theme-toggle.component';
         <div>
           <p class="question">¿Tienes un proyecto en mente o quieres saber más de los míos?</p>
           <p class="links">
-            <a routerLink="/contacto">Contacto</a>
+            <a routerLink="/contacto" routerLinkActive="current">Contacto</a>
             <a href="https://www.linkedin.com/in/arkaitz-galisteo-145383160/" rel="me noopener">LinkedIn</a>
             <a href="https://github.com/SrArkaitz" rel="me noopener">GitHub</a>
             <a href="/rss.xml">RSS</a>
@@ -35,7 +35,7 @@ import { ThemeToggleComponent } from './layout/theme-toggle.component';
           <li>Huarte</li>
         </ul>
       </div>
-      <p class="copy">© {{ revision.slice(0, 4) }} Arkaitz Galisteo · <a routerLink="/privacidad">Privacidad</a></p>
+      <p class="copy">© {{ revision.slice(0, 4) }} Arkaitz Galisteo<span routerLinkActive="current"> · <a routerLink="/privacidad">Privacidad</a></span></p>
     </footer>
   `,
   styles: `
@@ -159,6 +159,10 @@ import { ThemeToggleComponent } from './layout/theme-toggle.component';
       .stamp li {
         padding-inline: 0.5rem;
       }
+    }
+    /* En su propia página no hace falta el enlace. */
+    footer .current {
+      display: none;
     }
     .copy {
       margin-top: 2.5rem;
