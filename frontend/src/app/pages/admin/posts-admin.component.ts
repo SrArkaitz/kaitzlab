@@ -89,7 +89,7 @@ export class PostsAdminComponent {
   }
 
   async uploadCover(input: HTMLInputElement) {
-    await this.upload(input, (draft, archivo) => (draft.portada = { archivo, alt: draft.portada?.alt ?? '' }));
+    await this.upload(input, (draft, archivo) => (draft.portada = { archivo, alt: draft.portada?.alt ?? '' }), 'image/jpeg');
   }
 
   /** Sube una imagen y la escribe en el texto, donde esté el cursor. */
@@ -100,13 +100,13 @@ export class PostsAdminComponent {
     });
   }
 
-  private async upload(input: HTMLInputElement, use: (draft: Draft, archivo: string) => void) {
+  private async upload(input: HTMLInputElement, use: (draft: Draft, archivo: string) => void, type: 'image/webp' | 'image/jpeg' = 'image/webp') {
     const file = input.files?.[0];
     input.value = '';
     const draft = this.draft();
     if (!draft || !file) return;
     await this.run(async () => {
-      const { archivo } = await firstValueFrom(this.images.upload(await resizeImage(file)));
+      const { archivo } = await firstValueFrom(this.images.upload(await resizeImage(file, type)));
       use(draft, archivo);
       this.show('Imagen subida. Guarda la entrada para conservarla.');
     });

@@ -6,7 +6,7 @@
   </div>
 } @else {
   <p>¿Tienes una propuesta, una duda o quieres saludar? Escríbeme.</p>
-  <form class="card" #form="ngForm" (ngSubmit)="send(form)" novalidate>
+  <form class="card" #form="ngForm" (ngSubmit)="send(form)" (input)="error.set('')" novalidate>
     <label>
       Nombre
       <input name="nombre" [(ngModel)]="model.nombre" required maxlength="100" autocomplete="name" />

@@ -5,6 +5,8 @@ import { existsSync } from 'fs';
 import { join, resolve } from 'path';
 import { pathToFileURL } from 'url';
 
+const NEST_FILES = ['/rss.xml', '/sitemap.xml', '/robots.txt'];
+
 type Handler = (req: Request, res: Response, next: NextFunction) => void;
 
 /**
@@ -33,7 +35,7 @@ export async function serveWeb(app: NestExpressApplication): Promise<void> {
   });
   app.use((req: Request, res: Response, next: NextFunction) => {
     // Lo que responde NestJS y no la web.
-    if (req.path === '/api' || req.path.startsWith('/api/') || req.path === '/rss.xml') return next();
+    if (req.path === '/api' || req.path.startsWith('/api/') || NEST_FILES.includes(req.path)) return next();
     reqHandler(req, res, next);
   });
 }

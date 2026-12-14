@@ -1,13 +1,12 @@
 import { Body, Controller, Delete, Get, Header, HttpCode, Param, ParseIntPipe, Post as HttpPost, Put, Query } from '@nestjs/common';
 import type { AdminPost, Etiqueta, Post, PostPage } from '@kaitzlab/shared';
 import { Public } from '../auth/auth.guard';
+import { siteUrl } from '../common/site';
 import { PostsService } from './posts.service';
 import { rss } from './rss';
 
 @Controller()
 export class PostsController {
-  private readonly siteUrl = (process.env.PUBLIC_URL || 'https://kaitzlab.com').replace(/\/+$/, '');
-
   constructor(private readonly posts: PostsService) {}
 
   @Public()
@@ -33,7 +32,7 @@ export class PostsController {
   @Get('rss.xml')
   @Header('Content-Type', 'application/rss+xml; charset=utf-8')
   async feed(): Promise<string> {
-    return rss(await this.posts.latest(30), this.siteUrl);
+    return rss(await this.posts.latest(30), siteUrl());
   }
 
   @Get('admin/posts')

@@ -114,7 +114,7 @@ export class ProjectsAdminComponent {
     if (!draft || !files.length) return;
     await this.run(async () => {
       for (const file of files) {
-        const { archivo } = await firstValueFrom(this.service.upload(await resizeImage(file)));
+        const { archivo } = await firstValueFrom(this.service.upload(await resizeImage(file, 'image/jpeg')));
         draft.imagenes.push({ archivo, alt: '' });
       }
       this.show('Imágenes subidas. Pulsa "Guardar proyecto" para conservarlas.');

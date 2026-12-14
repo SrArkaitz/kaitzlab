@@ -1,7 +1,7 @@
 import { Component, inject, RESPONSE_INIT } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { Meta, Title } from '@angular/platform-browser';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { Seo } from '../../core/seo';
 import type { Proyecto } from '@kaitzlab/shared';
 import { catchError, map, of, switchMap, tap } from 'rxjs';
 import { MarkdownPipe } from '../../core/markdown';
@@ -68,8 +68,7 @@ import { ProjectsService } from '../../core/projects.service';
 })
 export class ProjectComponent {
   private readonly service = inject(ProjectsService);
-  private readonly title = inject(Title);
-  private readonly meta = inject(Meta);
+  private readonly seo = inject(Seo);
   /** Solo existe al renderizar en el servidor. */
   private readonly response = inject(RESPONSE_INIT, { optional: true });
 
@@ -87,7 +86,11 @@ export class ProjectComponent {
       if (this.response) this.response.status = 404;
       return;
     }
-    this.title.setTitle(`${project.titulo} · kaitzlab`);
-    this.meta.updateTag({ name: 'description', content: project.resumen });
+    this.seo.set({
+      title: `${project.titulo} · kaitzlab`,
+      description: project.resumen,
+      path: `/proyectos/${project.slug}`,
+      image: project.imagenes[0]?.archivo,
+    });
   }
 }

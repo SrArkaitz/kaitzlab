@@ -1,7 +1,7 @@
 import { Component, computed, inject, RESPONSE_INIT } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { Meta, Title } from '@angular/platform-browser';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { Seo } from '../../core/seo';
 import type { Post } from '@kaitzlab/shared';
 import { catchError, map, of, switchMap, tap } from 'rxjs';
 import { longDate } from '../../core/dates';
@@ -17,8 +17,7 @@ import { PostCardComponent } from './post-card.component';
 })
 export class PostComponent {
   private readonly service = inject(PostsService);
-  private readonly title = inject(Title);
-  private readonly meta = inject(Meta);
+  private readonly seo = inject(Seo);
   /** Solo existe al renderizar en el servidor. */
   private readonly response = inject(RESPONSE_INIT, { optional: true });
 
@@ -38,7 +37,12 @@ export class PostComponent {
       if (this.response) this.response.status = 404;
       return;
     }
-    this.title.setTitle(`${post.titulo} · kaitzlab`);
-    this.meta.updateTag({ name: 'description', content: post.resumen });
+    this.seo.set({
+      title: `${post.titulo} · kaitzlab`,
+      description: post.resumen,
+      path: `/blog/${post.slug}`,
+      image: post.portada?.archivo,
+      type: 'article',
+    });
   }
 }

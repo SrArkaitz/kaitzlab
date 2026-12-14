@@ -242,3 +242,18 @@ a {
 .hljs-variable {
   color: #ffd35c;
 }
+
+/* Rejilla de tarjetas (proyectos). */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr));
+  gap: 1.25rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

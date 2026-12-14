@@ -6,11 +6,12 @@ import { ContactoModule } from './contacto/contacto.module';
 import { CvModule } from './cv/cv.module';
 import { HealthController } from './health/health.controller';
 import { PostsModule } from './posts/posts.module';
+import { SeoController } from './seo/seo.controller';
 import { PrismaModule } from './prisma/prisma.module';
 import { ProyectosModule } from './proyectos/proyectos.module';
 
 @Module({
   imports: [ScheduleModule.forRoot(), PrismaModule, AuthModule, CvModule, ProyectosModule, PostsModule, ContactoModule, BackupModule],
-  controllers: [HealthController],
+  controllers: [HealthController, SeoController],
 })
 export class AppModule {}

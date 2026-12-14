@@ -1,6 +1,6 @@
 {
   "name": "@kaitzlab/shared",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "description": "Tipos y constantes comunes al frontend y al backend",
   "main": "dist/index.js",

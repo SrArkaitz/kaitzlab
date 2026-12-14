@@ -23,7 +23,7 @@ npm run dev:api   # API en http://localhost:3000
 npm run dev:web   # web en http://localhost:4200 (en otra terminal)
 ```
 
-`npm run build` compila todo.
+`npm run build` compila todo. En desarrollo, `rss.xml`, `sitemap.xml` y `robots.txt` se ven en el puerto 3000 (`ng serve` no los reenvía).
 
 ## Documentación
 
@@ -32,4 +32,4 @@ npm run dev:web   # web en http://localhost:4200 (en otra terminal)
 
 ## Estado
 
-🚧 En construcción. Fases 0 a 4 hechas (proyectos, blog y contacto). Queda pendiente el PDF del CV (fase 1).
+Versión 1.0: fases 0 a 5 hechas. Queda pendiente el PDF del CV (fase 1).

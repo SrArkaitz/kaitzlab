@@ -1,0 +1,61 @@
+<section class="hero">
+  <div>
+    <h1>Hola, soy <mark>Arkaitz</mark>.</h1>
+    <p>Desarrollador frontend. Construyo aplicaciones web con Angular.</p>
+    <div class="actions">
+      <app-cv-button />
+      <a class="btn" routerLink="/sobre-mi">Sobre mí</a>
+    </div>
+  </div>
+  <app-avatar />
+</section>
+
+@if (featured().length) {
+  <section aria-labelledby="h-projects">
+    <div class="heading">
+      <h2 id="h-projects">Proyectos</h2>
+      <a routerLink="/proyectos">Ver todos</a>
+    </div>
+    <div class="cards">
+      @for (project of featured(); track project.slug) {
+        <app-project-card [project]="project" />
+      }
+    </div>
+  </section>
+}
+
+@if (posts().length) {
+  <section aria-labelledby="h-posts">
+    <div class="heading">
+      <h2 id="h-posts">Últimas entradas</h2>
+      <a routerLink="/blog">Ver el blog</a>
+    </div>
+    @for (post of posts(); track post.slug) {
+      <app-post-card [post]="post" />
+    }
+  </section>
+}
+
+@if (jobs().length) {
+  <section aria-label="Experiencia reciente">
+    <div class="cards">
+      @for (job of jobs(); track $index) {
+        <article class="card">
+          <h2>{{ job.empresa }}</h2>
+          <p class="muted">{{ period(job.inicio, job.fin) }}</p>
+          <ul class="tags">
+            @for (tag of job.tecnologias; track $index) {
+              <li>{{ tag }}</li>
+            }
+          </ul>
+        </article>
+      }
+    </div>
+  </section>
+}
+
+<section class="card contact">
+  <h2>¿Hablamos?</h2>
+  <p>Si tienes una propuesta o quieres comentar algo, escríbeme.</p>
+  <a class="btn btn-main" routerLink="/contacto">Contactar</a>
+</section>

@@ -148,7 +148,8 @@ Prisma no admite campos de lista en SQLite: `tecnologías[]` e `imágenes[]` se 
 - Más adelante: componentes interactivos dentro de los posts (demos que se pueden tocar), estilo Josh Comeau.
 
 ### SEO
-- Títulos y metaetiquetas por página, Open Graph (vista previa al compartir en LinkedIn), `sitemap.xml` y `rss.xml`.
+- Títulos, descripción, dirección canónica y Open Graph por página (vista previa al compartir en LinkedIn). La imagen es la portada del proyecto o entrada; si no hay, `og.png`.
+- `sitemap.xml`, `robots.txt` y `rss.xml` los genera el backend con `PUBLIC_URL`.
 
 ### Imágenes
 - Subidas desde el panel, guardadas en `/app/data/images` y servidas en `/api/imagenes/:archivo`.
