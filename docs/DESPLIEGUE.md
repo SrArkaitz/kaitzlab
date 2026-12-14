@@ -1,0 +1,45 @@
+# Despliegue
+
+Cómo publicar la web en el Beelink con Portainer y el túnel de Cloudflare. Cada paso termina con una comprobación.
+
+## 1. Stack en Portainer
+
+1. **Stacks → Add stack**. Nombre: `kaitzlab`.
+2. **Build method: Repository**.
+   - Repository URL: `https://github.com/SrArkaitz/kaitzlab`
+   - Repository reference: `refs/heads/main`
+   - Compose path: `docker-compose.yml`
+   - Si el repositorio es privado, activa **Authentication** con un *personal access token* de solo lectura.
+3. **Deploy the stack**. La primera vez tarda unos minutos porque compila dentro de la imagen.
+
+**Comprobación:** `http://IP-DEL-SERVIDOR:8086/api/health` responde `{"ok":true}`. En los logs deben salir "Copia de seguridad hecha" y "kaitzlab escuchando".
+
+Si el 8086 está ocupado, añade la variable `HOST_PORT` al stack con otro puerto.
+
+## 2. Publicar kaitzlab.com con el túnel
+
+1. **Zero Trust → Networks → Tunnels**, entra en el túnel que ya usa `hogar.kaitzlab.com`.
+2. En **Public Hostname**, añade:
+   - Subdomain: (vacío) · Domain: `kaitzlab.com`
+   - Service: `HTTP` · URL: `IP-DEL-SERVIDOR:8086`
+3. Si quieres también `www.kaitzlab.com`, añade otro igual con subdomain `www`.
+
+**Comprobación:** con los datos móviles, `https://kaitzlab.com` muestra la portada. Si Cloudflare avisa de que ya existe un registro DNS para la raíz, bórralo en **DNS → Records** y repite el paso.
+
+## Entrar por la IP desde casa
+
+El renderizado en servidor solo responde a los nombres de `NG_ALLOWED_HOSTS`; con cualquier otro, la portada devuelve un error 400 (`/api` sí responde). Para verla por `http://IP:8086`, añade al stack:
+
+`NG_ALLOWED_HOSTS` = `kaitzlab.com,www.kaitzlab.com,localhost,IP-DEL-SERVIDOR` (la IP, sin puerto)
+
+## Copias de seguridad
+
+Una copia diaria de la base de datos a las 03:30, y otra al arrancar si ese día no la había. Se guardan las últimas 14 (`BACKUP_KEEP`) en `/app/data/backups`; las imágenes nuevas van a `backups/imagenes`.
+
+Para guardarlas en otro disco, descomenta en `docker-compose.yml` las líneas de `BACKUP_DIR` y del volumen `/backups`.
+
+**Restaurar:** `docker stop kaitzlab`, `docker cp ./kaitzlab-AAAA-MM-DD.db kaitzlab:/app/data/kaitzlab.db`, `docker start kaitzlab`.
+
+## Actualizar
+
+Portainer → Stacks → `kaitzlab` → **Pull and redeploy**. Las migraciones se aplican solas al arrancar.

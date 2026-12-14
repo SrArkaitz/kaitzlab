@@ -30,14 +30,17 @@
 
 ```
 Navegador ──► Cloudflare (túnel) ──► Beelink (Portainer)
-                                       ├── frontend  (Angular SSR, Node)
-                                       └── backend   (NestJS + SQLite)
-                                              └── volúmenes: base de datos, imágenes, PDF del CV
+                                       └── kaitzlab  (un contenedor, un proceso Node, un puerto)
+                                              ├── NestJS: /api, archivos estáticos y SSR de Angular
+                                              └── volumen /app/data: base de datos, imágenes, PDF, copias
 ```
 
+- **Una sola imagen**, como gestion-hogar. NestJS sirve la API y los archivos compilados, y ejecuta el renderizado en servidor de Angular.
 - **Frontend: Angular con SSR.** Cada página se renderiza en el servidor al pedirla: buen SEO y contenido nuevo visible al instante sin recompilar. Sirve tanto la web pública como el panel `/admin`.
 - **Backend: NestJS.** API REST bajo `/api`. Contenido, autenticación, subida de imágenes, PDF del CV y formulario de contacto.
 - **Base de datos: SQLite** con **Prisma** como ORM (adaptador `better-sqlite3`), igual que en gestion-hogar, en un volumen. Suficiente para un solo usuario; migrable a PostgreSQL si algún día hace falta.
+- **Copias de seguridad:** diarias, como en gestion-hogar (ver [DESPLIEGUE.md](DESPLIEGUE.md)).
+- **Versiones:** las de gestion-hogar (Node 22, Angular 20, NestJS 11, Prisma 7.10).
 - **Despliegue:** Docker Compose como stack de Portainer, publicado en `kaitzlab.com` por el túnel de Cloudflare (igual que `hogar.kaitzlab.com`).
 
 ### Estructura del repositorio
@@ -96,6 +99,8 @@ MensajeContacto nombre, email, mensaje, leido, recibidoEn
 
 Autenticación: un único administrador cuyas credenciales salen de variables de entorno (contraseña guardada con hash). No hace falta una tabla de usuarios.
 
+Prisma no admite campos de lista en SQLite: `tecnologías[]`, `imágenes[]` y `etiquetas[]` irán como JSON o como tablas relacionadas, a decidir en su fase.
+
 ## 6. API (borrador)
 
 **Pública**
@@ -103,7 +108,7 @@ Autenticación: un único administrador cuyas credenciales salen de variables de
 - `GET /api/proyectos`, `GET /api/proyectos/:slug`
 - `GET /api/posts?etiqueta=&pagina=`, `GET /api/posts/:slug`, `GET /api/etiquetas`
 - `POST /api/contacto`
-- `GET /api/cv.pdf`
+- `GET /cv.pdf` (fuera de `/api`: es el enlace público)
 - `GET /api/health`
 
 **Admin** (protegida)
@@ -165,5 +170,5 @@ Autenticación: un único administrador cuyas credenciales salen de variables de
 - [ ] **Paleta de colores y tipografías.**
 - [ ] **Proveedor de correo** para el formulario (SMTP propio, Gmail, Resend…).
 - [ ] **Librería para el PDF:** plantilla HTML renderizada con un navegador sin cabeza (más bonita, más pesada en Docker) o librería de PDF por código (más ligera).
-- [ ] **Qué hay ahora mismo en la raíz de kaitzlab.com** y si conviven otros servicios en ese dominio.
+- [x] **Raíz de kaitzlab.com:** libre.
 - [ ] **Foto e ilustraciones:** foto propia, avatar ilustrado o ambos.

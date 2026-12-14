@@ -1,0 +1,13 @@
+// Esquema de la base de datos. Cada cambio se aplica con una migración:
+//   npm run db:migrate -- --name <descripcion>
+// Los modelos llegan a partir de la fase 1 (docs/DISENO.md).
+
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "sqlite"
+}

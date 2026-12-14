@@ -1,0 +1,27 @@
+services:
+  kaitzlab:
+    build: .
+    image: kaitzlab:latest
+    # Que Portainer reconstruya la imagen en cada "Pull and redeploy" en vez de reutilizar la anterior
+    pull_policy: build
+    container_name: kaitzlab
+    restart: unless-stopped
+    ports:
+      - "${HOST_PORT:-8086}:3000"
+    # Los valores ${...} se toman de las "Environment variables" del stack en Portainer
+    # (o de un archivo .env junto a este). Así los secretos no quedan en el repositorio.
+    environment:
+      # También fija la hora de la copia de seguridad diaria (03:30).
+      - TZ=Europe/Madrid
+      # Nombres con los que se puede pedir la web; el renderizado en servidor rechaza el resto.
+      - NG_ALLOWED_HOSTS=${NG_ALLOWED_HOSTS:-kaitzlab.com,www.kaitzlab.com,localhost}
+      # Copias diarias que se guardan.
+      - BACKUP_KEEP=${BACKUP_KEEP:-14}
+      # Para guardar las copias en otro disco, descomenta esta línea y la del volumen de abajo.
+      # - BACKUP_DIR=/backups
+    volumes:
+      - kaitzlab-data:/app/data
+      # - /ruta/en/el/servidor/copias-kaitzlab:/backups
+
+volumes:
+  kaitzlab-data:

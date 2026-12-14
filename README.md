@@ -9,8 +9,22 @@ Web personal de Arkaitz Galisteo en [kaitzlab.com](https://kaitzlab.com): portad
 - **Base de datos:** SQLite
 - **Despliegue:** Docker Compose en Portainer, publicado mediante un túnel de Cloudflare
 
+## Desarrollo
+
+Requiere Node 22.
+
+```bash
+npm install
+cp backend/.env.example backend/.env
+npm run dev:api   # API en http://localhost:3000
+npm run dev:web   # web en http://localhost:4200 (en otra terminal)
+```
+
+`npm run build` compila todo.
+
 ## Documentación
 
+- [Despliegue](docs/DESPLIEGUE.md): Portainer, túnel de Cloudflare y copias de seguridad.
 - [Documento de diseño](docs/DISENO.md): objetivos, arquitectura, mapa del sitio, modelo de datos, API y fases.
 
 ## Estado
