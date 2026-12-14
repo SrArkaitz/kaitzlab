@@ -98,3 +98,7 @@ button:not(.btn):disabled {
 .cover {
   max-width: 20rem;
 }
+.text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

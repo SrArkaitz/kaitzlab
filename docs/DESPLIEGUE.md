@@ -39,6 +39,21 @@ La primera vez, en el panel usa **Importar desde un archivo JSON** para cargar e
 
 Tras 5 intentos fallidos desde una IP hay que esperar 15 minutos.
 
+## 4. Formulario de contacto
+
+El formulario funciona sin configurar nada: los mensajes se ven en `/admin` → **Mensajes**. Lo siguiente es recomendable.
+
+**Antispam (Cloudflare Turnstile)**
+
+1. Panel de Cloudflare → **Turnstile → Add widget**. Dominio: `kaitzlab.com`. Modo: *Managed*.
+2. En el stack añade `TURNSTILE_SITE_KEY` y `TURNSTILE_SECRET_KEY` con las dos claves. Hacen falta las dos.
+
+**Aviso por correo**
+
+Añade `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER` y `SMTP_PASS`. Por ejemplo, con Gmail: `smtp.gmail.com`, `465`, tu dirección y una [contraseña de aplicación](https://myaccount.google.com/apppasswords) (no la de la cuenta). El aviso llega al email de tu CV, o a `MAIL_TO` si lo pones.
+
+**Comprobación:** envía un mensaje desde `https://kaitzlab.com/contacto`. Tiene que aparecer en el panel y llegarte el correo. Si el correo no llega, el motivo sale en los logs del contenedor.
+
 ## Entrar por la IP desde casa
 
 El renderizado en servidor solo responde a los nombres de `NG_ALLOWED_HOSTS`; con cualquier otro, la portada devuelve un error 400 (`/api` sí responde). Para verla por `http://IP:8086`, añade al stack:

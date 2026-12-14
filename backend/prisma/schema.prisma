@@ -127,3 +127,14 @@ model Etiqueta {
   slug   String @unique
   posts  Post[]
 }
+
+// ---------- Contacto ----------
+
+model Mensaje {
+  id         Int      @id @default(autoincrement())
+  nombre     String
+  email      String
+  mensaje    String
+  leido      Boolean  @default(false)
+  recibidoEn DateTime @default(now())
+}

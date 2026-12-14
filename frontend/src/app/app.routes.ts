@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { AboutComponent } from './pages/about/about.component';
 import { BlogComponent } from './pages/blog/blog.component';
+import { ContactComponent } from './pages/contact/contact.component';
 import { HomeComponent } from './pages/home/home.component';
 import { NotFoundComponent } from './pages/not-found/not-found.component';
 import { ProjectsComponent } from './pages/projects/projects.component';
@@ -16,6 +17,7 @@ export const routes: Routes = [
   },
   { path: 'blog', component: BlogComponent, title: 'Blog · kaitzlab' },
   { path: 'blog/:slug', loadComponent: () => import('./pages/blog/post.component').then((m) => m.PostComponent), title: 'Blog · kaitzlab' },
+  { path: 'contacto', component: ContactComponent, title: 'Contacto · kaitzlab' },
   {
     path: 'admin',
     loadComponent: () => import('./pages/admin/admin.component').then((m) => m.AdminComponent),

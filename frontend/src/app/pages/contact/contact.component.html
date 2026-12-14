@@ -1,0 +1,32 @@
+<h1>Contacto</h1>
+@if (sent()) {
+  <div class="card" role="status">
+    <h2>Mensaje enviado</h2>
+    <p>Gracias por escribir. Te responderé al correo que has indicado.</p>
+  </div>
+} @else {
+  <p>¿Tienes una propuesta, una duda o quieres saludar? Escríbeme.</p>
+  <form class="card" #form="ngForm" (ngSubmit)="send(form)" novalidate>
+    <label>
+      Nombre
+      <input name="nombre" [(ngModel)]="model.nombre" required maxlength="100" autocomplete="name" />
+    </label>
+    <label>
+      Correo
+      <input name="email" type="email" [(ngModel)]="model.email" required email maxlength="200" autocomplete="email" />
+    </label>
+    <label>
+      Mensaje
+      <textarea name="mensaje" rows="7" [(ngModel)]="model.mensaje" required maxlength="5000"></textarea>
+    </label>
+    <div class="trap" aria-hidden="true">
+      <label>No rellenes esto <input name="web" [(ngModel)]="model.web" tabindex="-1" autocomplete="off" /></label>
+    </div>
+    <div #turnstile></div>
+    <button class="btn btn-main" [disabled]="busy() || !ready()">{{ busy() ? "Enviando…" : "Enviar mensaje" }}</button>
+    <p class="error" role="alert">{{ error() }}</p>
+    <p class="privacy">
+      Guardo tu nombre, tu correo y el mensaje solo para responderte. Si quieres que los borre, dímelo.
+    </p>
+  </form>
+}

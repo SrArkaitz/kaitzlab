@@ -12,6 +12,7 @@ import { ThemeToggleComponent } from './layout/theme-toggle.component';
         <a routerLink="/sobre-mi" routerLinkActive="active" ariaCurrentWhenActive="page">Sobre mí</a>
         <a routerLink="/proyectos" routerLinkActive="active" ariaCurrentWhenActive="page">Proyectos</a>
         <a routerLink="/blog" routerLinkActive="active" ariaCurrentWhenActive="page">Blog</a>
+        <a routerLink="/contacto" routerLinkActive="active" ariaCurrentWhenActive="page">Contacto</a>
         <app-theme-toggle />
       </nav>
     </header>

@@ -20,6 +20,18 @@ services:
       - ADMIN_PASSWORD_HASH=${ADMIN_PASSWORD_HASH:-}
       # La cookie de sesión solo viaja por HTTPS. Pon "false" si necesitas entrar por http://IP:8086.
       - COOKIE_SECURE=${COOKIE_SECURE:-true}
+      # Dirección pública, sin barra final (RSS, sitemap y vista previa al compartir).
+      - PUBLIC_URL=${PUBLIC_URL:-https://kaitzlab.com}
+      # Antispam del formulario de contacto (docs/DESPLIEGUE.md, "Formulario de contacto").
+      - TURNSTILE_SITE_KEY=${TURNSTILE_SITE_KEY:-}
+      - TURNSTILE_SECRET_KEY=${TURNSTILE_SECRET_KEY:-}
+      # Aviso por correo de los mensajes. Sin SMTP_HOST solo se ven en el panel.
+      - SMTP_HOST=${SMTP_HOST:-}
+      - SMTP_PORT=${SMTP_PORT:-587}
+      - SMTP_USER=${SMTP_USER:-}
+      - SMTP_PASS=${SMTP_PASS:-}
+      - MAIL_FROM=${MAIL_FROM:-}
+      - MAIL_TO=${MAIL_TO:-}
       # Copias diarias que se guardan.
       - BACKUP_KEEP=${BACKUP_KEEP:-14}
       # Para guardar las copias en otro disco, descomenta esta línea y la del volumen de abajo.

@@ -149,3 +149,27 @@ export interface AdminPost extends PostInput {
   id: number;
   publicadoEn: string | null;
 }
+
+export interface ContactoConfig {
+  /** null: sin Turnstile configurado. */
+  turnstileSiteKey: string | null;
+}
+
+export interface ContactoInput {
+  nombre: string;
+  email: string;
+  mensaje: string;
+  /** Token de Turnstile. */
+  token: string;
+  /** Campo trampa: las personas no lo ven; si llega relleno es un bot. */
+  web: string;
+}
+
+export interface Mensaje {
+  id: number;
+  nombre: string;
+  email: string;
+  mensaje: string;
+  leido: boolean;
+  recibidoEn: string;
+}

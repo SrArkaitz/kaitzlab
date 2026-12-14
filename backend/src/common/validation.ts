@@ -48,3 +48,11 @@ export function slugify(text: string): string {
     .slice(0, 80)
     .replace(/-+$/, '');
 }
+
+const EMAIL_RE = /^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/;
+
+export function emailField(value: unknown): string {
+  const email = typeof value === 'string' ? value.trim() : '';
+  if (!EMAIL_RE.test(email) || email.length > 200) throw new BadRequestException('Correo no válido');
+  return email;
+}

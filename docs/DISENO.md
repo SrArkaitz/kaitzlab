@@ -118,7 +118,7 @@ Prisma no admite campos de lista en SQLite: `tecnologías[]` e `imágenes[]` se 
 - `PUT /api/admin/cv` (guarda el CV entero en una transacción)
 - CRUD de `/api/admin/posts`, `/api/admin/proyectos`
 - `POST /api/admin/imagenes` (subida), `PUT /api/admin/proyectos/orden`
-- `GET /api/admin/mensajes`, `PATCH /api/admin/mensajes/:id`
+- `GET /api/admin/mensajes`, `PATCH` y `DELETE /api/admin/mensajes/:id`
 - `POST /api/admin/cv/regenerar-pdf`
 
 ## 7. Detalles técnicos
@@ -136,7 +136,9 @@ Prisma no admite campos de lista en SQLite: `tecnologías[]` e `imágenes[]` se 
 ### Formulario de contacto
 - Campos: nombre, email, mensaje. Validación en frontend y backend.
 - Antispam: **Cloudflare Turnstile** (verificado en el backend) + límite de envíos por IP.
-- El mensaje se guarda en la base de datos y se envía un correo de aviso a Arkaitz.
+- El mensaje se guarda en la base de datos y se envía un correo de aviso a Arkaitz por SMTP (cualquier proveedor, se configura con variables de entorno).
+- Sin claves de Turnstile o sin SMTP el formulario sigue funcionando. Además del límite por IP (5 por hora) hay un campo trampa contra bots y un tope total.
+- En el panel los mensajes se pueden marcar como leídos y borrar.
 
 ### Blog
 - Markdown renderizado en el servidor (SSR) con resaltado de sintaxis para el código.
@@ -176,7 +178,7 @@ Prisma no admite campos de lista en SQLite: `tecnologías[]` e `imágenes[]` se 
 ## 10. Decisiones pendientes
 
 - [x] **Paleta de colores y tipografías:** naranja y azul marino; Fredoka para títulos y Nunito Sans para leer.
-- [ ] **Proveedor de correo** para el formulario (SMTP propio, Gmail, Resend…).
+- [ ] **Proveedor de correo:** el código admite cualquier SMTP; falta elegir uno y configurarlo al desplegar.
 - [ ] **Librería para el PDF:** plantilla HTML renderizada con un navegador sin cabeza (más bonita, más pesada en Docker) o librería de PDF por código (más ligera).
 - [x] **Raíz de kaitzlab.com:** libre.
 - [x] **Foto:** de momento un avatar ilustrado; más adelante, foto.

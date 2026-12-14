@@ -1,0 +1,9 @@
+-- CreateTable
+CREATE TABLE "Mensaje" (
+    "id" INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    "nombre" TEXT NOT NULL,
+    "email" TEXT NOT NULL,
+    "mensaje" TEXT NOT NULL,
+    "leido" BOOLEAN NOT NULL DEFAULT false,
+    "recibidoEn" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+);

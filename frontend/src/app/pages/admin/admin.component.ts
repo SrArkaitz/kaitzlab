@@ -1,16 +1,17 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
-import { Component, inject, signal, viewChild } from '@angular/core';
+import { Component, computed, inject, signal, viewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Meta } from '@angular/platform-browser';
 import { CvEditorComponent } from './cv-editor.component';
 import { errorText } from './error-text';
+import { MessagesAdminComponent } from './messages-admin.component';
 import { PostsAdminComponent } from './posts-admin.component';
 import { ProjectsAdminComponent } from './projects-admin.component';
 
 /** Panel de administración. Solo se renderiza en el navegador. */
 @Component({
   selector: 'app-admin',
-  imports: [FormsModule, CvEditorComponent, ProjectsAdminComponent, PostsAdminComponent],
+  imports: [FormsModule, CvEditorComponent, ProjectsAdminComponent, PostsAdminComponent, MessagesAdminComponent],
   template: `
     @switch (state()) {
       @case ('in') {
@@ -22,10 +23,14 @@ import { ProjectsAdminComponent } from './projects-admin.component';
           <button type="button" class="btn" [class.btn-main]="tab() === 'cv'" (click)="tab.set('cv')">CV</button>
           <button type="button" class="btn" [class.btn-main]="tab() === 'proyectos'" (click)="tab.set('proyectos')">Proyectos</button>
           <button type="button" class="btn" [class.btn-main]="tab() === 'blog'" (click)="tab.set('blog')">Blog</button>
+          <button type="button" class="btn" [class.btn-main]="tab() === 'mensajes'" (click)="tab.set('mensajes')">
+            Mensajes @if (unread()) { ({{ unread() }}) }
+          </button>
         </div>
         <div [hidden]="tab() !== 'cv'"><app-cv-editor (expired)="state.set('out')" /></div>
         <div [hidden]="tab() !== 'proyectos'"><app-projects-admin (expired)="state.set('out')" /></div>
         <div [hidden]="tab() !== 'blog'"><app-posts-admin (expired)="state.set('out')" /></div>
+        <div [hidden]="tab() !== 'mensajes'"><app-messages-admin #inbox (expired)="state.set('out')" /></div>
       }
       @case ('out') {
         <form class="card" (ngSubmit)="login()">
@@ -47,6 +52,7 @@ import { ProjectsAdminComponent } from './projects-admin.component';
   styles: `
     .tabs {
       display: flex;
+      flex-wrap: wrap;
       gap: 0.5rem;
       margin-bottom: 1.5rem;
     }
@@ -84,8 +90,10 @@ import { ProjectsAdminComponent } from './projects-admin.component';
 export class AdminComponent {
   private readonly http = inject(HttpClient);
   private readonly blog = viewChild(PostsAdminComponent);
+  private readonly inbox = viewChild(MessagesAdminComponent);
+  readonly unread = computed(() => this.inbox()?.unread() ?? 0);
   readonly state = signal<'loading' | 'in' | 'out'>('loading');
-  readonly tab = signal<'cv' | 'proyectos' | 'blog'>('cv');
+  readonly tab = signal<'cv' | 'proyectos' | 'blog' | 'mensajes'>('cv');
   readonly busy = signal(false);
   readonly error = signal('');
   usuario = '';
