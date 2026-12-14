@@ -2,13 +2,17 @@ import { BadRequestException, ConflictException, Injectable, NotFoundException }
 import type { ImagenProyecto, Proyecto, ProyectoInput, ProyectoResumen } from '@kaitzlab/shared';
 import { asList, asObject } from '../common/validation';
 import type { Proyecto as Row } from '../generated/prisma/client';
-import { deleteImages } from '../imagenes/files';
+import { imageNames } from '../imagenes/files';
+import { ImagenesService } from '../imagenes/imagenes.service';
 import { PrismaService } from '../prisma/prisma.service';
 import { readProyecto } from './proyectos.validation';
 
 @Injectable()
 export class ProyectosService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly images: ImagenesService,
+  ) {}
 
   async listPublished(): Promise<ProyectoResumen[]> {
     const rows = await this.prisma.proyecto.findMany({ where: { publicado: true }, orderBy: { orden: 'asc' } });
@@ -42,14 +46,14 @@ export class ProyectosService {
     const before = await this.find(id);
     const data = await this.read(body, id);
     const row = await this.prisma.proyecto.update({ where: { id }, data });
-    await this.cleanImages(before.imagenes);
+    await this.images.clean(namesOf(before));
     return toProyecto(row);
   }
 
   async remove(id: number): Promise<void> {
     const before = await this.find(id);
     await this.prisma.proyecto.delete({ where: { id } });
-    await this.cleanImages(before.imagenes);
+    await this.images.clean(namesOf(before));
   }
 
   /** { ids } en el orden en que se quieren ver. */
@@ -71,13 +75,9 @@ export class ProyectosService {
     if (!row) throw new NotFoundException('No existe ese proyecto');
     return toProyecto(row);
   }
-
-  /** Borra del disco las imágenes que han dejado de usarse en cualquier proyecto. */
-  private async cleanImages(candidates: ImagenProyecto[]): Promise<void> {
-    const used = new Set((await this.listAll()).flatMap((p) => p.imagenes.map((i) => i.archivo)));
-    await deleteImages(candidates.map((i) => i.archivo).filter((f) => !used.has(f)));
-  }
 }
+
+const namesOf = (p: Proyecto) => [...p.imagenes.map((i) => i.archivo), ...imageNames(p.contenido)];
 
 function toProyecto({ orden, creadoEn, actualizadoEn, tecnologias, imagenes, ...rest }: Row): Proyecto {
   return { ...rest, tecnologias: tecnologias as string[], imagenes: imagenes as unknown as ImagenProyecto[] };

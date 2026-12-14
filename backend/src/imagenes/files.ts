@@ -22,6 +22,10 @@ export function imageExtension(data: Buffer): 'jpg' | 'png' | 'webp' {
   throw new BadRequestException('La imagen tiene que ser JPG, PNG o WebP');
 }
 
+/** Imágenes subidas que aparecen en un texto en Markdown. */
+export const imageNames = (text: string): string[] =>
+  [...text.matchAll(/\/api\/imagenes\/([0-9a-f]{24}\.(?:jpg|png|webp))/g)].map((m) => m[1]!);
+
 export async function deleteImages(files: string[]): Promise<void> {
   // Si ya no está, no hay nada que hacer. La copia de seguridad conserva la suya.
   await Promise.all(files.filter((f) => IMAGE_FILE_RE.test(f)).map((f) => unlink(join(imagesDir(), f)).catch(() => undefined)));

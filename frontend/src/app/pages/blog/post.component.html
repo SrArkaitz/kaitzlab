@@ -1,0 +1,52 @@
+<a routerLink="/blog">← Blog</a>
+@if (post(); as item) {
+  <article>
+    <h1>{{ item.titulo }}</h1>
+    <p class="meta">{{ date(item.publicadoEn) }} · {{ item.minutos }} min de lectura</p>
+    <ul class="tags">
+      @for (tag of item.etiquetas; track tag.slug) {
+        <li><a routerLink="/blog" [queryParams]="{ etiqueta: tag.slug }">{{ tag.nombre }}</a></li>
+      }
+    </ul>
+    @if (item.portada; as cover) {
+      <img class="cover" [src]="'/api/imagenes/' + cover.archivo" [alt]="cover.alt" />
+    }
+
+    @if (body().sections.length > 1) {
+      <nav class="card" aria-label="Índice">
+        <strong>En esta entrada</strong>
+        <ul>
+          @for (section of body().sections; track section.id) {
+            <li [class.sub]="section.nivel === 3">
+              <a [routerLink]="['/blog', item.slug]" [fragment]="section.id">{{ section.titulo }}</a>
+            </li>
+          }
+        </ul>
+      </nav>
+    }
+
+    <div class="markdown">
+      <div [innerHTML]="body().intro"></div>
+      @for (section of body().sections; track section.id) {
+        @if (section.nivel === 2) {
+          <h2 [id]="section.id">{{ section.titulo }}</h2>
+        } @else {
+          <h3 [id]="section.id">{{ section.titulo }}</h3>
+        }
+        <div [innerHTML]="section.html"></div>
+      }
+    </div>
+  </article>
+
+  @if (item.relacionados.length) {
+    <section>
+      <h2>Sigue leyendo</h2>
+      @for (other of item.relacionados; track other.slug) {
+        <app-post-card [post]="other" />
+      }
+    </section>
+  }
+} @else if (post() === null) {
+  <h1>Entrada no encontrada</h1>
+  <p>No existe o ya no está publicada.</p>
+}

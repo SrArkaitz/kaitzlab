@@ -1,15 +1,16 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, viewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Meta } from '@angular/platform-browser';
 import { CvEditorComponent } from './cv-editor.component';
 import { errorText } from './error-text';
+import { PostsAdminComponent } from './posts-admin.component';
 import { ProjectsAdminComponent } from './projects-admin.component';
 
 /** Panel de administración. Solo se renderiza en el navegador. */
 @Component({
   selector: 'app-admin',
-  imports: [FormsModule, CvEditorComponent, ProjectsAdminComponent],
+  imports: [FormsModule, CvEditorComponent, ProjectsAdminComponent, PostsAdminComponent],
   template: `
     @switch (state()) {
       @case ('in') {
@@ -20,12 +21,11 @@ import { ProjectsAdminComponent } from './projects-admin.component';
         <div class="tabs">
           <button type="button" class="btn" [class.btn-main]="tab() === 'cv'" (click)="tab.set('cv')">CV</button>
           <button type="button" class="btn" [class.btn-main]="tab() === 'proyectos'" (click)="tab.set('proyectos')">Proyectos</button>
+          <button type="button" class="btn" [class.btn-main]="tab() === 'blog'" (click)="tab.set('blog')">Blog</button>
         </div>
-        @if (tab() === 'cv') {
-          <app-cv-editor (expired)="state.set('out')" />
-        } @else {
-          <app-projects-admin (expired)="state.set('out')" />
-        }
+        <div [hidden]="tab() !== 'cv'"><app-cv-editor (expired)="state.set('out')" /></div>
+        <div [hidden]="tab() !== 'proyectos'"><app-projects-admin (expired)="state.set('out')" /></div>
+        <div [hidden]="tab() !== 'blog'"><app-posts-admin (expired)="state.set('out')" /></div>
       }
       @case ('out') {
         <form class="card" (ngSubmit)="login()">
@@ -83,8 +83,9 @@ import { ProjectsAdminComponent } from './projects-admin.component';
 })
 export class AdminComponent {
   private readonly http = inject(HttpClient);
+  private readonly blog = viewChild(PostsAdminComponent);
   readonly state = signal<'loading' | 'in' | 'out'>('loading');
-  readonly tab = signal<'cv' | 'proyectos'>('cv');
+  readonly tab = signal<'cv' | 'proyectos' | 'blog'>('cv');
   readonly busy = signal(false);
   readonly error = signal('');
   usuario = '';
@@ -96,6 +97,11 @@ export class AdminComponent {
       next: () => this.state.set('in'),
       error: () => this.state.set('out'),
     });
+  }
+
+  /** Para no salir del panel con una entrada a medias (app.routes.ts). */
+  canLeave(): boolean {
+    return !this.blog()?.dirty() || confirm('Hay una entrada sin guardar. ¿Salir y perderla?');
   }
 
   login() {

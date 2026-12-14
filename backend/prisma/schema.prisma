@@ -101,3 +101,29 @@ model Proyecto {
   creadoEn      DateTime @default(now())
   actualizadoEn DateTime @updatedAt
 }
+
+// ---------- Blog ----------
+
+model Post {
+  id            Int        @id @default(autoincrement())
+  slug          String     @unique
+  titulo        String
+  resumen       String
+  /// Markdown
+  contenido     String
+  portada       String?
+  portadaAlt    String     @default("")
+  publicado     Boolean    @default(false)
+  /// La primera vez que se publicó
+  publicadoEn   DateTime?
+  creadoEn      DateTime   @default(now())
+  actualizadoEn DateTime   @updatedAt
+  etiquetas     Etiqueta[]
+}
+
+model Etiqueta {
+  id     Int    @id @default(autoincrement())
+  nombre String
+  slug   String @unique
+  posts  Post[]
+}

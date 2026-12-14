@@ -9,7 +9,7 @@ import { serveWeb } from './web/web';
 
 async function bootstrap() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule);
-  app.setGlobalPrefix('api');
+  app.setGlobalPrefix('api', { exclude: ['rss.xml'] });
   // Sin CORS: la web y la API se sirven desde el mismo origen (en desarrollo, a través del
   // proxy de Angular).
   app.use(cookieParser());

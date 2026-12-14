@@ -1,0 +1,73 @@
+@if (draft(); as item) {
+  <form (ngSubmit)="save()">
+    <button type="button" (click)="close()">← Volver a la lista</button>
+
+    <fieldset class="card">
+      <legend>{{ item.id === null ? "Entrada nueva" : "Editar entrada" }}</legend>
+      <label>Título <input name="titulo" [(ngModel)]="item.titulo" /></label>
+      <label>
+        Dirección (/blog/…)
+        <input name="slug" [(ngModel)]="item.slug" placeholder="Se crea a partir del título" />
+      </label>
+      <label class="wide">Resumen (una o dos frases) <textarea rows="2" name="resumen" [(ngModel)]="item.resumen"></textarea></label>
+      <label class="wide">Etiquetas (separadas por comas) <input name="etiquetas" [(ngModel)]="item.etiquetas" /></label>
+
+      <div class="wide">
+        <label>
+          Texto (Markdown). Usa ## para los apartados y ```ts para el código.
+          <textarea #body rows="22" name="contenido" [(ngModel)]="item.contenido" [hidden]="preview()"></textarea>
+        </label>
+        @if (preview()) {
+          <div class="markdown" [innerHTML]="item.contenido | markdown"></div>
+        }
+        <div class="row">
+          <button type="button" (click)="preview.set(!preview())">{{ preview() ? "Seguir escribiendo" : "Vista previa" }}</button>
+          <label [hidden]="preview()">
+            Insertar imagen en el texto
+            <input type="file" accept="image/*" #inline (change)="insertImage(inline, body)" />
+          </label>
+        </div>
+      </div>
+
+      <div class="wide">
+        @if (item.portada; as cover) {
+          <img class="thumb cover" [src]="'/api/imagenes/' + cover.archivo" alt="" />
+          <label>Descripción de la portada <input name="portada-alt" [(ngModel)]="cover.alt" /></label>
+          <div class="row"><button type="button" (click)="item.portada = null">Quitar portada</button></div>
+        }
+        <label>
+          {{ item.portada ? "Cambiar la portada" : "Imagen de portada" }}
+          <input type="file" accept="image/*" #file (change)="uploadCover(file)" />
+        </label>
+      </div>
+
+      <label><span><input type="checkbox" name="publicado" [(ngModel)]="item.publicado" /> Publicada</span></label>
+    </fieldset>
+
+    <div class="save">
+      <button class="btn btn-main" [disabled]="busy()">Guardar entrada</button>
+      <p role="status" [class.error]="failed()">{{ message() }}</p>
+    </div>
+  </form>
+} @else {
+  <div class="list">
+    <button type="button" class="btn btn-main" (click)="create()">Nueva entrada</button>
+    @for (post of posts(); track post.id) {
+      <div class="card">
+        <strong>{{ post.titulo }}</strong>
+        <ul class="tags">
+          <li>{{ post.publicado && post.publicadoEn ? "Publicada el " + date(post.publicadoEn) : "Borrador" }}</li>
+        </ul>
+        <div class="row">
+          <button type="button" (click)="edit(post)">Editar</button>
+          <button type="button" [disabled]="busy()" (click)="remove(post)">Borrar</button>
+        </div>
+      </div>
+    } @empty {
+      @if (posts()) {
+        <p>Todavía no hay ninguna entrada.</p>
+      }
+    }
+    <p role="status" [class.error]="failed()">{{ message() }}</p>
+  </div>
+}

@@ -10,3 +10,10 @@ export function period(inicio: string, fin: string | null): string {
   if (inicio === fin) return month(inicio);
   return `${month(inicio)} – ${fin ? month(fin) : 'Actualidad'}`;
 }
+
+const LONG = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeZone: 'Europe/Madrid' });
+
+/** "2026-12-14T10:00:00Z" → "14 de diciembre de 2026". */
+export function longDate(iso: string): string {
+  return LONG.format(new Date(iso));
+}

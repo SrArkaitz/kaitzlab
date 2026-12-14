@@ -32,7 +32,8 @@ export async function serveWeb(app: NestExpressApplication): Promise<void> {
     },
   });
   app.use((req: Request, res: Response, next: NextFunction) => {
-    if (req.path === '/api' || req.path.startsWith('/api/')) return next();
+    // Lo que responde NestJS y no la web.
+    if (req.path === '/api' || req.path.startsWith('/api/') || req.path === '/rss.xml') return next();
     reqHandler(req, res, next);
   });
 }

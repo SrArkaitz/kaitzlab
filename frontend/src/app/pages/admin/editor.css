@@ -95,3 +95,6 @@ button:not(.btn):disabled {
   border-radius: 12px;
   margin-bottom: 0.5rem;
 }
+.cover {
+  max-width: 20rem;
+}

@@ -1,0 +1,48 @@
+:host,
+article,
+section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  justify-items: start;
+}
+:host {
+  gap: 2.5rem;
+}
+section {
+  justify-items: stretch;
+}
+h1 {
+  font-size: clamp(2.1rem, 6vw, 3rem);
+}
+.meta {
+  color: var(--muted);
+}
+.tags a {
+  color: var(--ink);
+}
+.cover {
+  max-width: 100%;
+  max-height: 26rem;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+nav ul {
+  margin: 0.5rem 0 0;
+  padding-left: 1.2rem;
+}
+.sub {
+  margin-left: 1.25rem;
+}
+.markdown {
+  font-size: 1.125rem;
+  line-height: 1.75;
+  width: 100%;
+}
+.markdown [id] {
+  scroll-margin-top: 1rem;
+}
+article,
+section {
+  justify-self: stretch;
+}

@@ -101,7 +101,7 @@ Además: `Certificacion` (nombre, centro, año), `Idioma` (nombre, nivel) y `Ses
 
 Autenticación: un único administrador cuyas credenciales salen de variables de entorno (contraseña guardada con hash). No hace falta una tabla de usuarios.
 
-Prisma no admite campos de lista en SQLite: `tecnologías[]` e `imágenes[]` se guardan como JSON. Las `etiquetas[]` del blog se decidirán en su fase.
+Prisma no admite campos de lista en SQLite: `tecnologías[]` e `imágenes[]` se guardan como JSON. Las `etiquetas` del blog son una tabla aparte relacionada con `Post`; las que se quedan sin entradas se borran.
 
 ## 6. API (borrador)
 
@@ -140,7 +140,9 @@ Prisma no admite campos de lista en SQLite: `tecnologías[]` e `imágenes[]` se 
 
 ### Blog
 - Markdown renderizado en el servidor (SSR) con resaltado de sintaxis para el código.
-- Tiempo de lectura estimado, índice del post y posts relacionados por etiqueta.
+- Tiempo de lectura estimado, índice del post (apartados `##` y `###`) y posts relacionados por etiqueta.
+- Markdown con `marked` y resaltado con `highlight.js` (TypeScript, JavaScript, HTML, CSS, JSON, Bash, YAML, Dockerfile y SQL).
+- El listado muestra 10 entradas por página. El RSS está en `/rss.xml`, con la dirección pública de `PUBLIC_URL` (por defecto `https://kaitzlab.com`).
 - Más adelante: componentes interactivos dentro de los posts (demos que se pueden tocar), estilo Josh Comeau.
 
 ### SEO

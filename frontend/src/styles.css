@@ -200,3 +200,45 @@ a {
   background: none;
   padding: 0;
 }
+
+/* Los bloques de código van oscuros en los dos modos. */
+.markdown pre {
+  background: #0a1128;
+  color: #e8ecf8;
+  border-color: #2a3a66;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.hljs-comment,
+.hljs-quote {
+  color: #8d99bd;
+  font-style: italic;
+}
+
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-tag,
+.hljs-name {
+  color: #ff9a3d;
+}
+
+.hljs-string,
+.hljs-attr,
+.hljs-addition {
+  color: #9fe0b0;
+}
+
+.hljs-number,
+.hljs-literal,
+.hljs-built_in,
+.hljs-type {
+  color: #7cc9f2;
+}
+
+.hljs-title,
+.hljs-section,
+.hljs-attribute,
+.hljs-variable {
+  color: #ffd35c;
+}

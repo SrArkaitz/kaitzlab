@@ -11,6 +11,7 @@ import { ThemeToggleComponent } from './layout/theme-toggle.component';
       <nav>
         <a routerLink="/sobre-mi" routerLinkActive="active" ariaCurrentWhenActive="page">Sobre mí</a>
         <a routerLink="/proyectos" routerLinkActive="active" ariaCurrentWhenActive="page">Proyectos</a>
+        <a routerLink="/blog" routerLinkActive="active" ariaCurrentWhenActive="page">Blog</a>
         <app-theme-toggle />
       </nav>
     </header>
@@ -50,6 +51,7 @@ import { ThemeToggleComponent } from './layout/theme-toggle.component';
     }
     nav {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 1.25rem;
     }

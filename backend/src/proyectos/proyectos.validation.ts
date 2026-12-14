@@ -1,21 +1,7 @@
 import { BadRequestException } from '@nestjs/common';
 import type { ProyectoInput } from '@kaitzlab/shared';
-import { asList, asObject, optionalText, requiredText, webUrl } from '../common/validation';
+import { asList, asObject, optionalText, requiredText, SLUG_RE, slugify, webUrl } from '../common/validation';
 import { IMAGE_FILE_RE } from '../imagenes/files';
-
-const SLUG_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
-
-/** "Gestión del hogar" → "gestion-del-hogar". */
-export function slugify(text: string): string {
-  return text
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '')
-    .slice(0, 80)
-    .replace(/-+$/, '');
-}
 
 export function readProyecto(body: unknown): ProyectoInput {
   const b = asObject(body);

@@ -105,3 +105,47 @@ export interface ProyectoInput {
 export interface Proyecto extends ProyectoInput {
   id: number;
 }
+
+export interface Etiqueta {
+  nombre: string;
+  slug: string;
+}
+
+export interface PostResumen {
+  slug: string;
+  titulo: string;
+  resumen: string;
+  portada: ImagenProyecto | null;
+  etiquetas: Etiqueta[];
+  /** ISO 8601 */
+  publicadoEn: string;
+  minutos: number;
+}
+
+export interface Post extends PostResumen {
+  /** Markdown */
+  contenido: string;
+  relacionados: PostResumen[];
+}
+
+export interface PostPage {
+  posts: PostResumen[];
+  pagina: number;
+  paginas: number;
+}
+
+export interface PostInput {
+  slug: string;
+  titulo: string;
+  resumen: string;
+  contenido: string;
+  portada: ImagenProyecto | null;
+  /** Nombres; las etiquetas nuevas se crean al guardar. */
+  etiquetas: string[];
+  publicado: boolean;
+}
+
+export interface AdminPost extends PostInput {
+  id: number;
+  publicadoEn: string | null;
+}

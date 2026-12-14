@@ -1,10 +1,11 @@
 import { Module } from '@nestjs/common';
-import { ImagenesController } from '../imagenes/imagenes.controller';
+import { ImagenesModule } from '../imagenes/imagenes.module';
 import { ProyectosController } from './proyectos.controller';
 import { ProyectosService } from './proyectos.service';
 
 @Module({
-  controllers: [ProyectosController, ImagenesController],
+  imports: [ImagenesModule],
+  controllers: [ProyectosController],
   providers: [ProyectosService],
 })
 export class ProyectosModule {}
