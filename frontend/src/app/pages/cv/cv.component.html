@@ -9,7 +9,7 @@
       <p class="summary">{{ data.perfil.resumen }}</p>
       <ul class="links">
         @for (link of data.perfil.enlaces; track $index) {
-          <li><a [href]="link.url" rel="me noopener">{{ link.nombre }}</a></li>
+          <li><a [href]="link.url" target="_blank" rel="me noopener">{{ link.nombre }}</a></li>
         }
       </ul>
       <app-cv-button [fileName]="'CV ' + data.perfil.nombre" />

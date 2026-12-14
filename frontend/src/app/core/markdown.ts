@@ -9,7 +9,7 @@ import sql from 'highlight.js/lib/languages/sql';
 import typescript from 'highlight.js/lib/languages/typescript';
 import xml from 'highlight.js/lib/languages/xml';
 import yaml from 'highlight.js/lib/languages/yaml';
-import { Marked, Token, TokensList } from 'marked';
+import { Marked, Renderer, Token, TokensList } from 'marked';
 
 // Solo los lenguajes que se van a usar, para no cargar todos.
 for (const [name, language] of Object.entries({ bash, css, dockerfile, javascript, json, sql, typescript, xml, yaml })) {
@@ -21,6 +21,11 @@ const escape = (text: string) => text.replace(/[&<>]/g, (c) => ({ '&': '&amp;', 
 const marked = new Marked({
   gfm: true,
   renderer: {
+    // Los enlaces a otras webs se abren en otra pestaña.
+    link(token) {
+      const html = Renderer.prototype.link.call(this, token);
+      return /^https?:/i.test(token.href) ? html.replace(/^<a /, '<a target="_blank" rel="noopener" ') : html;
+    },
     code({ text, lang }) {
       const language = lang?.split(/\s/)[0] ?? '';
       const html = hljs.getLanguage(language) ? hljs.highlight(text, { language }).value : escape(text);

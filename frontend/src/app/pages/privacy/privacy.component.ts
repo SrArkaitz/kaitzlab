@@ -56,7 +56,7 @@ import { Component } from '@angular/core';
     <h2>Tus derechos</h2>
     <p>
       Puedes pedirme ver, corregir o borrar tus datos, u oponerte a que los use. Si crees que no los trato bien, puedes
-      reclamar ante la <a href="https://www.aepd.es" rel="noopener">Agencia Española de Protección de Datos</a>.
+      reclamar ante la <a href="https://www.aepd.es" target="_blank" rel="noopener">Agencia Española de Protección de Datos</a>.
     </p>
 
     <h2>Cambios</h2>
