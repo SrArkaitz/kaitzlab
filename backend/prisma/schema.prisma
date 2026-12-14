@@ -30,6 +30,7 @@ model Perfil {
   resumen   String
   /// Markdown de la página "Sobre mí"
   sobreMi   String @default("")
+  telefono  String @default("")
   ubicacion String
   email     String
   /// [{ nombre, url }]

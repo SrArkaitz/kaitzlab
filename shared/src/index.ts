@@ -13,6 +13,8 @@ export interface Perfil {
   titular: string;
   resumen: string;
   /** Markdown de la página "Sobre mí". Vacío: se muestra el resumen. */
+  /** Para Contacto (llamada y WhatsApp). Vacío: no se muestran. */
+  telefono: string;
   sobreMi: string;
   ubicacion: string;
   email: string;

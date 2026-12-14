@@ -1,6 +1,6 @@
 import { DOCUMENT } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
-import { afterNextRender, Component, DestroyRef, ElementRef, inject, signal, viewChild } from '@angular/core';
+import { afterNextRender, Component, computed, DestroyRef, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule, NgForm } from '@angular/forms';
 import { catchError, firstValueFrom, of } from 'rxjs';
@@ -21,6 +21,16 @@ export class ContactComponent {
 
   /** Los datos de contacto salen del CV, para tenerlos en un solo sitio. */
   readonly cv = toSignal(inject(CvService).get().pipe(catchError(() => of(null))));
+
+  /** El teléfono del panel, listo para llamar, para WhatsApp y para leerlo. */
+  readonly phone = computed(() => {
+    let digits = this.cv()?.perfil.telefono.replace(/\D/g, '') ?? '';
+    if (!digits) return null;
+    // Sin prefijo, se entiende que es de España.
+    if (digits.length === 9) digits = '34' + digits;
+    const local = digits.startsWith('34') ? digits.slice(2) : digits;
+    return { link: '+' + digits, whatsapp: 'https://wa.me/' + digits, text: local.replace(/(\d{3})(?=\d)/g, '$1 ') };
+  });
 
   readonly busy = signal(false);
   readonly sent = signal(false);

@@ -45,6 +45,7 @@ import { Component } from '@angular/core';
         antispam (Turnstile).
       </li>
       <li><strong>Correo:</strong> el aviso de un mensaje nuevo puede llegarme a través de mi proveedor de correo.</li>
+      <li><strong>WhatsApp:</strong> si me escribes por ahí, la conversación pasa por WhatsApp, con sus condiciones.</li>
     </ul>
 
     <h2>Cookies</h2>

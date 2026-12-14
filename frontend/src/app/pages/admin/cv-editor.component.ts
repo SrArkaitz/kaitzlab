@@ -56,6 +56,7 @@ export class CvEditorComponent {
     try {
       const next = toDraft(JSON.parse(await file.text()));
       next.perfil['sobreMi'] ||= this.draft()?.perfil['sobreMi'] ?? '';
+      next.perfil['telefono'] ||= this.draft()?.perfil['telefono'] ?? '';
       this.draft.set(next);
       this.show('Archivo cargado. Revísalo y pulsa "Guardar CV".');
     } catch {
