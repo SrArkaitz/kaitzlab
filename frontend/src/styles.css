@@ -257,3 +257,27 @@ a {
     animation: none !important;
   }
 }
+
+/* Al imprimir, siempre en claro (aunque se esté viendo en oscuro) y en blanco. */
+@page {
+  size: A4;
+  margin: 14mm;
+}
+
+@media print {
+  :root:root:root {
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --ink: #0f1f45;
+    --muted: #55607d;
+    --accent: #b9500a;
+    --line: #d9d9d9;
+    color-scheme: light;
+  }
+
+  body {
+    font-size: 10pt;
+    line-height: 1.4;
+    transition: none;
+  }
+}

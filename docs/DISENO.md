@@ -132,7 +132,7 @@ Prisma no admite campos de lista en SQLite: `tecnologías[]` e `imágenes[]` se 
 
 ### CV en PDF
 - **Aplazado:** de momento el botón "Descargar CV" avisa de que está en construcción.
-- El backend genera el PDF a partir de los datos del CV en la base de datos, con una plantilla propia.
+- El PDF lo genera el navegador de quien lo descarga: el botón de `/cv` abre la impresión y la página tiene una versión para papel (A4). Así siempre tiene los datos actuales y no hace falta `/cv.pdf`, regenerarlo ni un navegador sin cabeza en Docker.
 - Se guarda en disco y solo se regenera cuando cambia el CV, así la descarga es instantánea.
 
 ### Formulario de contacto

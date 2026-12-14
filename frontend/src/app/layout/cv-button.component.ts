@@ -1,29 +1,25 @@
-import { Component, signal } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
+import { Component, inject, input } from '@angular/core';
 
-/** El PDF aún no se genera: el botón lo dice. */
+/**
+ * El PDF lo hace el navegador: se abre su diálogo de impresión y ahí se elige "Guardar como PDF".
+ * La versión para papel está en los estilos de impresión de la página CV.
+ */
 @Component({
   selector: 'app-cv-button',
-  template: `
-    <button type="button" class="btn btn-main" (click)="asked.set(true)">Descargar CV (PDF)</button>
-    <p role="status">
-      @if (asked()) {
-        El PDF está en construcción. Vuelve pronto.
-      }
-    </p>
-  `,
-  styles: `
-    p {
-      /* No ensancha el componente: el aviso se ajusta al ancho del botón. */
-      width: 0;
-      min-width: 100%;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-    p:not(:empty) {
-      margin-top: 0.5rem;
-    }
-  `,
+  template: `<button type="button" class="btn btn-main" (click)="save()">Descargar CV (PDF)</button>`,
 })
 export class CvButtonComponent {
-  readonly asked = signal(false);
+  private readonly document = inject(DOCUMENT);
+
+  /** Nombre que el navegador propone para el archivo. */
+  readonly fileName = input('CV');
+
+  save(): void {
+    const window = this.document.defaultView!;
+    const title = this.document.title;
+    this.document.title = this.fileName();
+    window.addEventListener('afterprint', () => (this.document.title = title), { once: true });
+    window.print();
+  }
 }

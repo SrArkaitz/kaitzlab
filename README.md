@@ -32,4 +32,4 @@ npm run dev:web   # web en http://localhost:4200 (en otra terminal)
 
 ## Estado
 
-Versión 1.0: fases 0 a 5 hechas. Queda pendiente el PDF del CV (fase 1).
+Versión 1.0: fases 0 a 5 hechas. El PDF del CV se guarda desde la página `/cv` con la impresión del navegador.

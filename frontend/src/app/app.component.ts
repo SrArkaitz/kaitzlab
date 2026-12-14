@@ -169,6 +169,19 @@ import { ThemeToggleComponent } from './layout/theme-toggle.component';
       text-align: center;
       color: var(--muted);
     }
+    @media print {
+      header,
+      footer {
+        display: none;
+      }
+      :host {
+        min-height: 0;
+      }
+      main {
+        width: 100%;
+        padding: 0;
+      }
+    }
   `,
 })
 export class AppComponent {

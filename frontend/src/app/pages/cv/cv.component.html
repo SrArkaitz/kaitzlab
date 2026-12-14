@@ -12,7 +12,7 @@
           <li><a [href]="link.url" rel="me noopener">{{ link.nombre }}</a></li>
         }
       </ul>
-      <app-cv-button />
+      <app-cv-button [fileName]="'CV ' + data.perfil.nombre" />
     </div>
     <app-avatar />
   </section>
