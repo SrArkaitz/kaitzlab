@@ -131,9 +131,6 @@ dialog.closing::backdrop {
 .muted {
   color: var(--muted);
 }
-.summary {
-  max-width: 65ch;
-}
 .contact {
   justify-items: start;
 }

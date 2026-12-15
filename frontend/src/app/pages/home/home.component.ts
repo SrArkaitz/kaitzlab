@@ -27,9 +27,6 @@ export class HomeComponent {
       .pipe(catchError(() => of(null))),
   );
 
-  /** El primer párrafo del resumen. */
-  readonly summary = computed(() => this.cv()?.perfil.resumen.split('\n')[0] ?? '');
-
   /** Los destacados; si no se ha marcado ninguno, los primeros. */
   readonly featured = computed(() => {
     const all = this.projects() ?? [];

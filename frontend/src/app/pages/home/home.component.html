@@ -9,28 +9,6 @@
   <app-avatar />
 </section>
 
-@if (summary()) {
-  <section aria-labelledby="h-about">
-    <h2 id="h-about">Sobre mí</h2>
-    <p class="summary">{{ summary() }}</p>
-    <a routerLink="/sobre-mi">Más sobre mí</a>
-  </section>
-}
-
-@if (featured().length) {
-  <section aria-labelledby="h-projects">
-    <div class="heading">
-      <h2 id="h-projects">Proyectos</h2>
-      <a routerLink="/proyectos">Ver todos</a>
-    </div>
-    <div class="cards">
-      @for (project of featured(); track project.slug) {
-        <app-project-card [project]="project" />
-      }
-    </div>
-  </section>
-}
-
 @if (jobs().length) {
   <section aria-labelledby="h-jobs">
     <h2 id="h-jobs">Experiencia</h2>
@@ -44,6 +22,20 @@
           </h3>
           <p class="muted">{{ period(job.inicio, job.fin) }}</p>
         </article>
+      }
+    </div>
+  </section>
+}
+
+@if (featured().length) {
+  <section aria-labelledby="h-projects">
+    <div class="heading">
+      <h2 id="h-projects">Proyectos</h2>
+      <a routerLink="/proyectos">Ver todos</a>
+    </div>
+    <div class="cards">
+      @for (project of featured(); track project.slug) {
+        <app-project-card [project]="project" />
       }
     </div>
   </section>
