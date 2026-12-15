@@ -19,9 +19,9 @@ import type { ProyectoResumen } from '@kaitzlab/shared';
   styles: `
     :host {
       position: relative;
-      display: grid;
+      display: flex;
+      flex-direction: column;
       gap: 0.75rem;
-      align-content: start;
       transition: transform 0.2s;
     }
     :host:hover {
@@ -48,11 +48,12 @@ import type { ProyectoResumen } from '@kaitzlab/shared';
       position: absolute;
       inset: 0;
     }
-    /* Por encima del enlace que cubre la tarjeta. */
+    /* Abajo del todo, y por encima del enlace que cubre la tarjeta. */
     .demo {
       position: relative;
       z-index: 1;
-      justify-self: start;
+      align-self: start;
+      margin-top: auto;
       font-weight: 700;
     }
     @media (prefers-reduced-motion: reduce) {

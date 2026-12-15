@@ -69,9 +69,9 @@ import { AvatarComponent } from '../../layout/avatar.component';
       gap: 1rem;
     }
     article {
-      display: grid;
+      display: flex;
+      flex-direction: column;
       gap: 0.6rem;
-      align-content: start;
     }
     article img {
       width: 100%;
@@ -82,8 +82,10 @@ import { AvatarComponent } from '../../layout/avatar.component';
     article h3 {
       font-size: 1.35rem;
     }
+    /* Abajo del todo, a la misma altura en toda la fila. */
     article a {
-      justify-self: start;
+      align-self: start;
+      margin-top: auto;
       font-weight: 700;
     }
   `,
