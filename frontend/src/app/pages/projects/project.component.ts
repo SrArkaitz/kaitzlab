@@ -22,7 +22,7 @@ import { ProjectsService } from '../../core/projects.service';
       </ul>
       <div class="links">
         @if (item.urlDemo) {
-          <a class="btn btn-main" [href]="item.urlDemo" target="_blank" rel="noopener">Ver demo</a>
+          <a class="btn btn-main" [href]="item.urlDemo" target="_blank" rel="noopener">{{ item.urlTexto || "Ir a la web" }} ↗</a>
         }
         @if (item.urlRepo) {
           <a class="btn" [href]="item.urlRepo" target="_blank" rel="noopener">Ver el código</a>

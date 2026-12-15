@@ -77,7 +77,7 @@ kaitzlab/              # npm workspaces, un único package-lock.json (como gesti
 ### Panel de administración (`/admin`, requiere login)
 
 - **Posts:** crear, editar, publicar/despublicar, borrar. Editor Markdown con vista previa. Etiquetas e imagen de portada.
-- **Proyectos:** crear, editar, ordenar, marcar como destacado, subir capturas.
+- **Proyectos:** crear, editar, ordenar, marcar como destacado o como juego, subir capturas.
 - **CV:** editar perfil, experiencias, formación y habilidades. Regenerar el PDF.
 - **Sobre mí:** editar el texto y las tarjetas de aficiones. Se guarda aparte del CV.
 - **Mensajes:** ver los mensajes recibidos por el formulario y marcarlos como leídos.
@@ -91,7 +91,7 @@ Formacion      centro, titulo, inicio, fin, descripción, orden
 Habilidad      nombre, categoría (frontend, backend, devops…), orden
 
 Proyecto       slug, titulo, resumen, contenido (Markdown), tecnologías[], urlRepo, urlDemo,
-               imágenes[], destacado, orden, publicado, creadoEn, actualizadoEn
+               imágenes[], destacado, juego, orden, publicado, creadoEn, actualizadoEn
 
 Post           slug, titulo, resumen, contenido (Markdown), imagenPortada, etiquetas[],
                estado (borrador | publicado), publicadoEn, creadoEn, actualizadoEn

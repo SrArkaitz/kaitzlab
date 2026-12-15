@@ -9,11 +9,12 @@ import { resizeImage } from '../../core/resize-image';
 import { errorText } from './error-text';
 
 /** El proyecto mientras se edita: las tecnologías y los enlaces van como texto. */
-interface Draft extends Omit<ProyectoInput, 'tecnologias' | 'urlRepo' | 'urlDemo'> {
+interface Draft extends Omit<ProyectoInput, 'tecnologias' | 'urlRepo' | 'urlDemo' | 'urlTexto'> {
   id: number | null;
   tecnologias: string;
   urlRepo: string;
   urlDemo: string;
+  urlTexto: string;
 }
 
 const EMPTY: Omit<Draft, 'imagenes'> = {
@@ -25,7 +26,9 @@ const EMPTY: Omit<Draft, 'imagenes'> = {
   tecnologias: '',
   urlRepo: '',
   urlDemo: '',
+  urlTexto: '',
   destacado: false,
+  juego: false,
   publicado: false,
 };
 
@@ -61,6 +64,7 @@ export class ProjectsAdminComponent {
       tecnologias: project.tecnologias.join(', '),
       urlRepo: project.urlRepo ?? '',
       urlDemo: project.urlDemo ?? '',
+      urlTexto: project.urlTexto ?? '',
       imagenes: project.imagenes.map((i) => ({ ...i })),
     });
   }

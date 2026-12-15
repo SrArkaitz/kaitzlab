@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { catchError, of } from 'rxjs';
 import { ProjectsService } from '../../core/projects.service';
@@ -9,12 +9,21 @@ import { ProjectCardComponent } from './project-card.component';
   imports: [ProjectCardComponent],
   template: `
     <h1>Proyectos</h1>
-    @if (projects(); as list) {
+    @if (projects()?.length === 0) {
+      <p>Aún no hay proyectos publicados. Vuelve pronto.</p>
+    }
+    @if (apps().length) {
       <div class="cards">
-        @for (project of list; track project.slug) {
+        @for (project of apps(); track project.slug) {
           <app-project-card [project]="project" />
-        } @empty {
-          <p>Aún no hay proyectos publicados. Vuelve pronto.</p>
+        }
+      </div>
+    }
+    @if (games().length) {
+      <h2>Juegos</h2>
+      <div class="cards">
+        @for (project of games(); track project.slug) {
+          <app-project-card [project]="project" />
         }
       </div>
     }
@@ -27,8 +36,17 @@ import { ProjectCardComponent } from './project-card.component';
     h1 {
       font-size: clamp(2.2rem, 6vw, 3.2rem);
     }
+    h2 {
+      margin-top: 1.5rem;
+    }
+    /* De dos en dos: son pocos y las capturas se ven mejor en grande. */
+    .cards {
+      grid-template-columns: repeat(auto-fill, minmax(min(22rem, 100%), 1fr));
+    }
   `,
 })
 export class ProjectsComponent {
   readonly projects = toSignal(inject(ProjectsService).list().pipe(catchError(() => of([]))));
+  readonly apps = computed(() => this.projects()?.filter((p) => !p.juego) ?? []);
+  readonly games = computed(() => this.projects()?.filter((p) => p.juego) ?? []);
 }

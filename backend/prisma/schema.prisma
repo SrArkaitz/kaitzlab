@@ -109,9 +109,13 @@ model Proyecto {
   tecnologias   Json
   urlRepo       String?
   urlDemo       String?
+  /// Texto del enlace a la demo: "Jugar", "Descargar"…
+  urlTexto      String?
   /// [{ archivo, alt }]; la primera es la portada
   imagenes      Json
   destacado     Boolean  @default(false)
+  /// Sale en el apartado "Juegos"
+  juego         Boolean  @default(false)
   publicado     Boolean  @default(false)
   orden         Int
   creadoEn      DateTime @default(now())

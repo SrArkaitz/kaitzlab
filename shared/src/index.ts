@@ -111,7 +111,11 @@ export interface ProyectoResumen {
   resumen: string;
   tecnologias: string[];
   urlDemo: string | null;
+  /** Texto del enlace a la demo. Sin él: "Ir a la web". */
+  urlTexto: string | null;
   destacado: boolean;
+  /** Sale en el apartado "Juegos". */
+  juego: boolean;
   /** La primera imagen. */
   portada: ImagenProyecto | null;
 }
@@ -125,8 +129,11 @@ export interface ProyectoInput {
   tecnologias: string[];
   urlRepo: string | null;
   urlDemo: string | null;
+  /** Texto del enlace a la demo. Sin él: "Ir a la web". */
+  urlTexto: string | null;
   imagenes: ImagenProyecto[];
   destacado: boolean;
+  juego: boolean;
   publicado: boolean;
 }
 

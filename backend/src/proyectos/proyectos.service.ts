@@ -16,13 +16,15 @@ export class ProyectosService {
 
   async listPublished(): Promise<ProyectoResumen[]> {
     const rows = await this.prisma.proyecto.findMany({ where: { publicado: true }, orderBy: { orden: 'asc' } });
-    return rows.map(toProyecto).map(({ slug, titulo, resumen, tecnologias, urlDemo, destacado, imagenes }) => ({
+    return rows.map(toProyecto).map(({ slug, titulo, resumen, tecnologias, urlDemo, urlTexto, destacado, juego, imagenes }) => ({
       slug,
       titulo,
       resumen,
       tecnologias,
       urlDemo,
+      urlTexto,
       destacado,
+      juego,
       portada: imagenes[0] ?? null,
     }));
   }

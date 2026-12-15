@@ -16,6 +16,7 @@ export function readProyecto(body: unknown): ProyectoInput {
     tecnologias: asList(b['tecnologias'], 'Tecnologías', 30).map((t) => requiredText(t, 'Tecnología', 50)),
     urlRepo: b['urlRepo'] ? webUrl(b['urlRepo'], 'Repositorio') : null,
     urlDemo: b['urlDemo'] ? webUrl(b['urlDemo'], 'Demo') : null,
+    urlTexto: optionalText(b['urlTexto'], 'Texto del enlace', 40),
     imagenes: asList(b['imagenes'], 'Imágenes', 20).map((item, i) => {
       const img = asObject(item, `Imagen ${i + 1}`);
       const archivo = requiredText(img['archivo'], `Imagen ${i + 1}`, 40);
@@ -23,6 +24,7 @@ export function readProyecto(body: unknown): ProyectoInput {
       return { archivo, alt: optionalText(img['alt'], `Imagen ${i + 1}: descripción`, 200) ?? '' };
     }),
     destacado: b['destacado'] === true,
+    juego: b['juego'] === true,
     publicado: b['publicado'] === true,
   };
 }

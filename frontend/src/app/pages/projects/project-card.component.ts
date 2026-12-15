@@ -13,7 +13,7 @@ import type { ProyectoResumen } from '@kaitzlab/shared';
     <h3><a [routerLink]="['/proyectos', project().slug]">{{ project().titulo }}</a></h3>
     <p>{{ project().resumen }}</p>
     @if (project().urlDemo; as url) {
-      <a class="demo" [href]="url" target="_blank" rel="noopener" [attr.aria-label]="'Ir a la web de ' + project().titulo">Ir a la web ↗</a>
+      <a class="demo" [href]="url" target="_blank" rel="noopener" [attr.aria-label]="(project().urlTexto || 'Ir a la web') + ': ' + project().titulo">{{ project().urlTexto || 'Ir a la web' }} ↗</a>
     }
   `,
   styles: `

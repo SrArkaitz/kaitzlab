@@ -12,7 +12,8 @@
       <label class="wide">Resumen (una o dos frases) <textarea rows="2" name="resumen" [(ngModel)]="item.resumen"></textarea></label>
       <label class="wide">Tecnologías (separadas por comas) <input name="tecnologias" [(ngModel)]="item.tecnologias" /></label>
       <label>Repositorio <input name="urlRepo" [(ngModel)]="item.urlRepo" placeholder="https://github.com/…" /></label>
-      <label>Demo <input name="urlDemo" [(ngModel)]="item.urlDemo" placeholder="https://…" /></label>
+      <label>Enlace <input name="urlDemo" [(ngModel)]="item.urlDemo" placeholder="https://…" /></label>
+      <label>Texto del enlace <input name="urlTexto" [(ngModel)]="item.urlTexto" placeholder="Ir a la web" /></label>
 
       <div class="wide">
         <label>
@@ -29,6 +30,7 @@
 
       <label><span><input type="checkbox" name="publicado" [(ngModel)]="item.publicado" /> Publicado</span></label>
       <label><span><input type="checkbox" name="destacado" [(ngModel)]="item.destacado" /> Destacado</span></label>
+      <label><span><input type="checkbox" name="juego" [(ngModel)]="item.juego" /> Es un juego</span></label>
     </fieldset>
 
     <fieldset class="card">
@@ -60,27 +62,35 @@
 } @else {
   <div class="list">
     <button type="button" class="btn btn-main" (click)="create()">Nuevo proyecto</button>
-    @for (project of projects(); track project.id; let i = $index, first = $first, last = $last) {
-      <div class="card">
-        <strong>{{ project.titulo }}</strong>
-        <ul class="tags">
-          <li>{{ project.publicado ? "Publicado" : "Borrador" }}</li>
-          @if (project.destacado) {
-            <li>Destacado</li>
+    <div class="cards">
+      @for (project of projects(); track project.id; let i = $index, first = $first, last = $last) {
+        <div class="card">
+          @if (project.imagenes[0]; as cover) {
+            <img class="thumb" [src]="'/api/imagenes/' + cover.archivo" alt="" loading="lazy" />
           }
-        </ul>
-        <div class="row">
-          <button type="button" (click)="edit(project)">Editar</button>
-          <button type="button" [disabled]="first || busy()" (click)="move(i, -1)">Subir</button>
-          <button type="button" [disabled]="last || busy()" (click)="move(i, 1)">Bajar</button>
-          <button type="button" [disabled]="busy()" (click)="remove(project)">Borrar</button>
+          <strong>{{ project.titulo }}</strong>
+          <ul class="tags">
+            <li>{{ project.publicado ? "Publicado" : "Borrador" }}</li>
+            @if (project.destacado) {
+              <li>Destacado</li>
+            }
+            @if (project.juego) {
+              <li>Juego</li>
+            }
+          </ul>
+          <div class="row">
+            <button type="button" (click)="edit(project)">Editar</button>
+            <button type="button" [disabled]="first || busy()" (click)="move(i, -1)">Antes</button>
+            <button type="button" [disabled]="last || busy()" (click)="move(i, 1)">Después</button>
+            <button type="button" [disabled]="busy()" (click)="remove(project)">Borrar</button>
+          </div>
         </div>
-      </div>
-    } @empty {
-      @if (projects()) {
-        <p>Todavía no hay ningún proyecto.</p>
+      } @empty {
+        @if (projects()) {
+          <p>Todavía no hay ningún proyecto.</p>
+        }
       }
-    }
+    </div>
     <p role="status" [class.error]="failed()">{{ message() }}</p>
   </div>
 }
