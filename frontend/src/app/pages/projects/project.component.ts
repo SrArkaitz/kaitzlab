@@ -125,8 +125,8 @@ import { ProjectsService } from '../../core/projects.service';
     }
     .close {
       position: absolute;
-      top: 0.5rem;
-      right: 0.5rem;
+      top: 0.75rem;
+      right: 0.75rem;
       width: 2.75rem;
       height: 2.75rem;
       border: 0;
@@ -135,6 +135,27 @@ import { ProjectsService } from '../../core/projects.service';
       color: #fff;
       font: 700 1.5rem/1 var(--body);
       cursor: pointer;
+      transition:
+        transform 0.2s,
+        background-color 0.2s,
+        color 0.2s;
+    }
+    .close:hover {
+      background: var(--accent);
+      color: var(--on-accent);
+      transform: rotate(90deg) scale(1.15);
+    }
+    .close:active {
+      transform: rotate(90deg) scale(0.95);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .close {
+        transition: none;
+      }
+      .close:hover,
+      .close:active {
+        transform: none;
+      }
     }
   `,
 })
