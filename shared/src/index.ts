@@ -12,9 +12,9 @@ export interface Perfil {
   nombre: string;
   titular: string;
   resumen: string;
-  /** Markdown de la página "Sobre mí". Vacío: se muestra el resumen. */
   /** Para Contacto (llamada y WhatsApp). Vacío: no se muestran. */
   telefono: string;
+  /** Markdown de la página "Sobre mí". Vacío: se muestra el resumen. */
   sobreMi: string;
   ubicacion: string;
   email: string;
@@ -59,6 +59,19 @@ export interface Idioma {
   nivel: string;
 }
 
+/** Tarjeta de "Fuera del trabajo", en "Sobre mí". */
+export interface Aficion {
+  titulo: string;
+  texto: string;
+  /** Nombre del archivo; se sirve en /api/imagenes/<archivo>. */
+  imagen: string | null;
+  /** Texto alternativo de la imagen. */
+  alt: string;
+  url: string | null;
+  /** Texto del enlace. */
+  urlTexto: string | null;
+}
+
 /** Todo el CV. El orden de cada lista es el orden en que se muestra. */
 export interface Cv {
   perfil: Perfil;
@@ -67,6 +80,7 @@ export interface Cv {
   habilidades: Habilidad[];
   certificaciones: Certificacion[];
   idiomas: Idioma[];
+  aficiones: Aficion[];
 }
 
 export interface LoginInput {

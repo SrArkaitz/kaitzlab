@@ -1,5 +1,6 @@
 import { BadRequestException } from '@nestjs/common';
 import type { Cv } from '@kaitzlab/shared';
+import { IMAGE_FILE_RE } from '../imagenes/files';
 import { asList, asObject, optionalText, requiredText, webUrl } from '../common/validation';
 
 const YEAR_RE = /^\d{4}$/;
@@ -16,6 +17,12 @@ function items<T>(value: unknown, label: string, read: (b: Record<string, unknow
     const at = `${label} ${i + 1}`;
     return read(asObject(item, at), at);
   });
+}
+
+function image(value: unknown, label: string): string | null {
+  const file = optionalText(value, label, 40);
+  if (file && !IMAGE_FILE_RE.test(file)) throw new BadRequestException(`${label}: no es válida`);
+  return file;
 }
 
 export function readCv(body: unknown): Cv {
@@ -63,6 +70,14 @@ export function readCv(body: unknown): Cv {
     idiomas: items(b['idiomas'], 'Idioma', (i, at) => ({
       nombre: requiredText(i['nombre'], `${at}: nombre`, 50),
       nivel: requiredText(i['nivel'], `${at}: nivel`, 100),
+    })),
+    aficiones: items(b['aficiones'], 'Afición', (a, at) => ({
+      titulo: requiredText(a['titulo'], `${at}: título`, 80),
+      texto: optionalText(a['texto'], `${at}: texto`, 500) ?? '',
+      imagen: image(a['imagen'], `${at}: foto`),
+      alt: optionalText(a['alt'], `${at}: descripción de la foto`, 200) ?? '',
+      url: a['url'] ? webUrl(a['url'], `${at}: enlace`) : null,
+      urlTexto: optionalText(a['urlTexto'], `${at}: texto del enlace`, 60),
     })),
   };
 }

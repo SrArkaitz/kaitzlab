@@ -2,12 +2,12 @@
 export interface Field {
   key: string;
   label: string;
-  type?: 'textarea' | 'month' | 'checkbox';
+  type?: 'textarea' | 'month' | 'checkbox' | 'image';
   placeholder?: string;
 }
 
 export interface Section {
-  key: 'experiencias' | 'formacion' | 'habilidades' | 'certificaciones' | 'idiomas';
+  key: 'experiencias' | 'formacion' | 'habilidades' | 'certificaciones' | 'idiomas' | 'aficiones';
   title: string;
   add: string;
   fields: Field[];
@@ -26,6 +26,21 @@ export const PERFIL_FIELDS: Field[] = [
 ];
 
 export const SECTIONS: Section[] = [
+  {
+    key: 'aficiones',
+    title: 'Fuera del trabajo (tarjetas de "Sobre mí")',
+    add: 'Añadir afición',
+    fields: [
+      { key: 'titulo', label: 'Título' },
+      { key: 'imagen', label: 'Foto', type: 'image' },
+      { key: 'alt', label: 'Qué se ve en la foto' },
+      { key: 'texto', label: 'Texto (una o dos frases)', type: 'textarea' },
+      { key: 'url', label: 'Enlace (opcional)', placeholder: 'https://…' },
+      { key: 'urlTexto', label: 'Texto del enlace' },
+    ],
+    empty: { titulo: '', imagen: null, alt: '', texto: '', url: '', urlTexto: '' },
+    name: (a) => a['titulo'],
+  },
   {
     key: 'experiencias',
     title: 'Experiencia',

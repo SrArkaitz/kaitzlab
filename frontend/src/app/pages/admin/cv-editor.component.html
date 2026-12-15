@@ -46,6 +46,14 @@
                     {{ field.label }}
                     <textarea rows="5" [name]="section.key + i + field.key" [(ngModel)]="item[field.key]"></textarea>
                   }
+                  @case ("image") {
+                    {{ field.label }}
+                    @if (item[field.key]; as file) {
+                      <img class="thumb" [src]="'/api/imagenes/' + file" alt="" />
+                      <button type="button" (click)="item[field.key] = null">Quitar foto</button>
+                    }
+                    <input type="file" accept="image/*" #itemPhoto (change)="setPhoto(item, field.key, itemPhoto)" />
+                  }
                   @case ("checkbox") {
                     <span>
                       <input type="checkbox" [name]="section.key + i + field.key" [(ngModel)]="item[field.key]" />

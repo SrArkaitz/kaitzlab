@@ -83,6 +83,19 @@ model Idioma {
   orden  Int
 }
 
+/// Tarjetas de "Fuera del trabajo", en "Sobre mí"
+model Aficion {
+  id       Int     @id @default(autoincrement())
+  titulo   String
+  texto    String
+  /// Archivo de /api/imagenes
+  imagen   String?
+  alt      String  @default("")
+  url      String?
+  urlTexto String?
+  orden    Int
+}
+
 // ---------- Proyectos ----------
 
 model Proyecto {

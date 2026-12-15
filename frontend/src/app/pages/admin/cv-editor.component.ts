@@ -5,7 +5,7 @@ import { firstValueFrom } from 'rxjs';
 import { CvService } from '../../core/cv.service';
 import { ProjectsService } from '../../core/projects.service';
 import { resizeImage } from '../../core/resize-image';
-import { Draft, fromDraft, toDraft } from './cv-draft';
+import { Draft, fromDraft, Item, toDraft } from './cv-draft';
 import { PERFIL_FIELDS, SECTIONS } from './cv-fields';
 import { errorText } from './error-text';
 
@@ -57,6 +57,7 @@ export class CvEditorComponent {
       const next = toDraft(JSON.parse(await file.text()));
       next.perfil['sobreMi'] ||= this.draft()?.perfil['sobreMi'] ?? '';
       next.perfil['telefono'] ||= this.draft()?.perfil['telefono'] ?? '';
+      if (!next.lists.aficiones.length) next.lists.aficiones = this.draft()?.lists.aficiones ?? [];
       this.draft.set(next);
       this.show('Archivo cargado. Revísalo y pulsa "Guardar CV".');
     } catch {
@@ -74,6 +75,21 @@ export class CvEditorComponent {
       const { archivo } = await firstValueFrom(this.images.upload(await resizeImage(file)));
       draft.perfil['sobreMi'] = `${draft.perfil['sobreMi']}\n\n![Describe la foto](/api/imagenes/${archivo})`.trim();
       this.show('Foto añadida al final del texto. Pulsa "Guardar CV" para conservarla.');
+    } catch {
+      this.show('No se ha podido subir la foto.', true);
+    }
+  }
+
+  /** Sube la foto de un elemento de una lista. */
+  async setPhoto(item: Item, key: string, input: HTMLInputElement) {
+    const file = input.files?.[0];
+    input.value = '';
+    if (!file) return;
+    this.show('Subiendo la foto…');
+    try {
+      const { archivo } = await firstValueFrom(this.images.upload(await resizeImage(file)));
+      item[key] = archivo;
+      this.show('Foto subida. Pulsa "Guardar CV" para conservarla.');
     } catch {
       this.show('No se ha podido subir la foto.', true);
     }

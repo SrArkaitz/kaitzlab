@@ -17,13 +17,14 @@ export class CvService {
 
   /** null mientras no se haya guardado nunca. */
   async get(): Promise<Cv | null> {
-    const [perfil, experiencias, formacion, habilidades, certificaciones, idiomas] = await this.prisma.$transaction([
+    const [perfil, experiencias, formacion, habilidades, certificaciones, idiomas, aficiones] = await this.prisma.$transaction([
       this.prisma.perfil.findUnique({ where: { id: 1 } }),
       this.prisma.experiencia.findMany(byOrder),
       this.prisma.formacion.findMany(byOrder),
       this.prisma.habilidad.findMany(byOrder),
       this.prisma.certificacion.findMany(byOrder),
       this.prisma.idioma.findMany(byOrder),
+      this.prisma.aficion.findMany(byOrder),
     ]);
     if (!perfil) return null;
     const clean = <T extends { id: number; orden: number }>({ id, orden, ...rest }: T) => rest;
@@ -35,6 +36,7 @@ export class CvService {
       habilidades: habilidades.map(clean),
       certificaciones: certificaciones.map(clean),
       idiomas: idiomas.map(clean),
+      aficiones: aficiones.map(clean),
     };
   }
 
@@ -42,6 +44,7 @@ export class CvService {
   async save(body: unknown): Promise<void> {
     const cv = readCv(body);
     const before = await this.prisma.perfil.findUnique({ where: { id: 1 }, select: { sobreMi: true } });
+    const hobbies = await this.prisma.aficion.findMany({ select: { imagen: true } });
     const perfil = { ...cv.perfil, enlaces: cv.perfil.enlaces.map((e) => ({ ...e })) };
     await this.prisma.$transaction([
       this.prisma.perfil.upsert({ where: { id: 1 }, create: { id: 1, ...perfil }, update: perfil }),
@@ -55,7 +58,9 @@ export class CvService {
       this.prisma.certificacion.createMany({ data: ordered(cv.certificaciones) }),
       this.prisma.idioma.deleteMany(),
       this.prisma.idioma.createMany({ data: ordered(cv.idiomas) }),
+      this.prisma.aficion.deleteMany(),
+      this.prisma.aficion.createMany({ data: ordered(cv.aficiones) }),
     ]);
-    await this.images.clean(imageNames(before?.sobreMi ?? ''));
+    await this.images.clean([...imageNames(before?.sobreMi ?? ''), ...hobbies.flatMap((a) => a.imagen ?? [])]);
   }
 }

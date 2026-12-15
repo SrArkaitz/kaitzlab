@@ -99,7 +99,7 @@ Etiqueta       nombre, slug
 MensajeContacto nombre, email, mensaje, leido, recibidoEn
 ```
 
-Además: `Certificacion` (nombre, centro, año), `Idioma` (nombre, nivel) y `Session`. `Experiencia` tiene también ubicación y una marca para "Otras experiencias". El orden de cada lista del CV se guarda en `orden`.
+Además: `Certificacion` (nombre, centro, año), `Idioma` (nombre, nivel), `Aficion` (título, texto, foto y enlace: las tarjetas de "Sobre mí") y `Session`. `Experiencia` tiene también ubicación y una marca para "Otras experiencias". El orden de cada lista del CV se guarda en `orden`.
 
 Autenticación: un único administrador cuyas credenciales salen de variables de entorno (contraseña guardada con hash). No hace falta una tabla de usuarios.
 
