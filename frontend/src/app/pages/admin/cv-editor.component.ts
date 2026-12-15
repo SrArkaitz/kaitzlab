@@ -22,6 +22,8 @@ export class CvEditorComponent {
   readonly busy = signal(false);
   readonly message = signal('');
   readonly failed = signal(false);
+  /** Ya está guardado: el aviso se desvanece solo. */
+  readonly done = signal(false);
   readonly perfilFields = PERFIL_FIELDS;
   readonly sections = SECTIONS;
 
@@ -63,7 +65,7 @@ export class CvEditorComponent {
     this.service.save(fromDraft(draft)).subscribe({
       next: () => {
         this.busy.set(false);
-        this.show({ text: 'CV guardado. Ya se ve en la web.' });
+        this.show({ text: 'CV guardado. Ya se ve en la web.', done: true });
       },
       error: (err: HttpErrorResponse) => {
         this.busy.set(false);
@@ -73,8 +75,9 @@ export class CvEditorComponent {
     });
   }
 
-  show({ text, failed = false }: Notice) {
+  show({ text, failed = false, done = false }: Notice) {
     this.message.set(text);
     this.failed.set(failed);
+    this.done.set(done);
   }
 }

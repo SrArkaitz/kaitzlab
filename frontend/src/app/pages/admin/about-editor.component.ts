@@ -33,7 +33,7 @@ import { ItemListComponent, Notice } from './item-list.component';
         <app-item-list [list]="hobbies" [items]="data.aficiones" (notice)="show($event)" />
         <div class="save">
           <button class="btn btn-main" [disabled]="busy()">Guardar Sobre mí</button>
-          <p role="status" [class.error]="failed()">{{ message() }}</p>
+          <p role="status" [class.error]="failed()" [class.done]="done()" (animationend)="message.set('')">{{ message() }}</p>
         </div>
       </form>
     } @else {
@@ -52,6 +52,8 @@ export class AboutEditorComponent {
   readonly busy = signal(false);
   readonly message = signal('');
   readonly failed = signal(false);
+  /** Ya está guardado: el aviso se desvanece solo. */
+  readonly done = signal(false);
   readonly hobbies = AFICIONES;
 
   constructor() {
@@ -85,7 +87,7 @@ export class AboutEditorComponent {
     this.service.saveSobreMi({ sobreMi: draft.sobreMi, aficiones: draft.aficiones as Aficion[] }).subscribe({
       next: () => {
         this.busy.set(false);
-        this.show({ text: '"Sobre mí" guardado. Ya se ve en la web.' });
+        this.show({ text: '"Sobre mí" guardado. Ya se ve en la web.', done: true });
       },
       error: (err: HttpErrorResponse) => {
         this.busy.set(false);
@@ -95,8 +97,9 @@ export class AboutEditorComponent {
     });
   }
 
-  show({ text, failed = false }: Notice) {
+  show({ text, failed = false, done = false }: Notice) {
     this.message.set(text);
     this.failed.set(failed);
+    this.done.set(done);
   }
 }

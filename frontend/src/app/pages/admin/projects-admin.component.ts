@@ -49,6 +49,8 @@ export class ProjectsAdminComponent {
   readonly preview = signal(false);
   readonly message = signal('');
   readonly failed = signal(false);
+  /** Ya está guardado: el aviso se desvanece solo. */
+  readonly done = signal(false);
 
   constructor() {
     void this.load();
@@ -89,7 +91,7 @@ export class ProjectsAdminComponent {
       );
       await this.load();
       this.edit(saved);
-      this.show(saved.publicado ? 'Guardado y publicado.' : 'Guardado como borrador: aún no se ve en la web.');
+      this.show(saved.publicado ? 'Guardado y publicado.' : 'Guardado como borrador: aún no se ve en la web.', false, true);
     });
   }
 
@@ -161,8 +163,9 @@ export class ProjectsAdminComponent {
     }
   }
 
-  private show(message: string, failed = false) {
+  private show(message: string, failed = false, done = false) {
     this.message.set(message);
     this.failed.set(failed);
+    this.done.set(done);
   }
 }

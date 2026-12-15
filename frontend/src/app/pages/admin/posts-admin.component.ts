@@ -35,6 +35,8 @@ export class PostsAdminComponent {
   readonly preview = signal(false);
   readonly message = signal('');
   readonly failed = signal(false);
+  /** Ya está guardado: el aviso se desvanece solo. */
+  readonly done = signal(false);
   readonly date = longDate;
   /** El borrador tal como se abrió o guardó, para saber si hay cambios. */
   private saved = '';
@@ -76,7 +78,7 @@ export class PostsAdminComponent {
       );
       this.edit(saved);
       await this.load();
-      this.show(saved.publicado ? 'Guardada y publicada.' : 'Guardada como borrador: aún no se ve en la web.');
+      this.show(saved.publicado ? 'Guardada y publicada.' : 'Guardada como borrador: aún no se ve en la web.', false, true);
     });
   }
 
@@ -139,8 +141,9 @@ export class PostsAdminComponent {
     }
   }
 
-  private show(message: string, failed = false) {
+  private show(message: string, failed = false, done = false) {
     this.message.set(message);
     this.failed.set(failed);
+    this.done.set(done);
   }
 }

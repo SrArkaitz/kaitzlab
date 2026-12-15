@@ -9,6 +9,8 @@ import { PhotoCropperComponent } from './photo-cropper.component';
 export interface Notice {
   text: string;
   failed?: boolean;
+  /** Ya está guardado: el aviso se desvanece solo. */
+  done?: boolean;
 }
 
 /** Lista editable (experiencias, aficiones…): añadir, ordenar y quitar. Modifica los elementos que recibe. */

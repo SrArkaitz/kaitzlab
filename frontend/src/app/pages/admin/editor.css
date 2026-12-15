@@ -84,6 +84,15 @@ button:not(.btn):disabled {
 .error {
   color: var(--danger);
 }
+/* Se lee tres segundos y después se desvanece. */
+.done {
+  animation: fade 1.5s ease-in 3s forwards;
+}
+@keyframes fade {
+  to {
+    opacity: 0;
+  }
+}
 .list {
   display: grid;
   gap: 1rem;

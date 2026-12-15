@@ -62,7 +62,7 @@
 
     <div class="save">
       <button class="btn btn-main" [disabled]="busy()">Guardar proyecto</button>
-      <p role="status" [class.error]="failed()">{{ message() }}</p>
+      <p role="status" [class.error]="failed()" [class.done]="done()" (animationend)="message.set('')">{{ message() }}</p>
     </div>
   </form>
 } @else {
