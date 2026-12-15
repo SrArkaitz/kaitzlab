@@ -1,5 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { catchError, map, of } from 'rxjs';
+import { PostsService } from './core/posts.service';
 import { ThemeToggleComponent } from './layout/theme-toggle.component';
 
 @Component({
@@ -26,7 +29,9 @@ import { ThemeToggleComponent } from './layout/theme-toggle.component';
             <a routerLink="/contacto" routerLinkActive="current">Contacto</a>
             <a href="https://www.linkedin.com/in/arkaitz-galisteo-145383160/" target="_blank" rel="me noopener">LinkedIn</a>
             <a href="https://github.com/SrArkaitz" target="_blank" rel="me noopener">GitHub</a>
-            <a href="/rss.xml">RSS</a>
+            @if (hasPosts()) {
+              <a href="/rss.xml">RSS</a>
+            }
           </p>
         </div>
         <ul class="stamp">
@@ -102,14 +107,10 @@ import { ThemeToggleComponent } from './layout/theme-toggle.component';
       padding-block: 2.5rem 1.5rem;
     }
     .closing {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-end;
+      display: grid;
       gap: 1.5rem;
     }
-    .closing > div {
-      flex: 1 1 20rem;
+    .question {
       max-width: 34rem;
     }
     .question {
@@ -124,6 +125,7 @@ import { ThemeToggleComponent } from './layout/theme-toggle.component';
     }
     .links {
       display: flex;
+      justify-content: center;
       margin-top: 1rem;
       flex-wrap: wrap;
       gap: 1.25rem;
@@ -136,6 +138,7 @@ import { ThemeToggleComponent } from './layout/theme-toggle.component';
       text-decoration: underline 2px var(--second);
     }
     .stamp {
+      justify-self: center;
       display: flex;
       flex-wrap: wrap;
       margin: 0;
@@ -185,6 +188,17 @@ import { ThemeToggleComponent } from './layout/theme-toggle.component';
   `,
 })
 export class AppComponent {
+  /** El RSS es del blog: sin entradas no se enlaza. */
+  readonly hasPosts = toSignal(
+    inject(PostsService)
+      .list('', 1)
+      .pipe(
+        map((page) => page.posts.length > 0),
+        catchError(() => of(false)),
+      ),
+    { initialValue: false },
+  );
+
   /** Año y mes de la última revisión de la web; se cambia a mano. */
   readonly revision = '2026.12';
 }

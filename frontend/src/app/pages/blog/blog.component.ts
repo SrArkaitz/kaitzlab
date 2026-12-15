@@ -2,18 +2,22 @@ import { Component, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { catchError, forkJoin, map, of, switchMap } from 'rxjs';
+import { BuildingComponent } from '../../layout/building.component';
 import { PostsService } from '../../core/posts.service';
 import { PostCardComponent } from './post-card.component';
 
 @Component({
   selector: 'app-blog',
-  imports: [RouterLink, PostCardComponent],
+  imports: [RouterLink, PostCardComponent, BuildingComponent],
   template: `
-    <div class="title">
-      <h1>Blog</h1>
-      <a href="/rss.xml">RSS</a>
-    </div>
     @if (view(); as data) {
+      @let empty = !data.tag && data.page.pagina === 1 && !data.page.posts.length;
+      <div class="title">
+        <h1>Blog</h1>
+        @if (!empty) {
+          <a href="/rss.xml">RSS</a>
+        }
+      </div>
       @if (data.tags.length) {
         <nav aria-label="Etiquetas">
           <a class="chip" routerLink="/blog" [class.on]="!data.tag">Todas</a>
@@ -25,7 +29,15 @@ import { PostCardComponent } from './post-card.component';
       @for (post of data.page.posts; track post.slug) {
         <app-post-card [post]="post" />
       } @empty {
-        <p>{{ data.tag ? "No hay entradas con esa etiqueta." : "Aún no hay entradas. Vuelve pronto." }}</p>
+        @if (empty) {
+          <div class="building">
+            <app-building />
+            <p><strong>En construcción</strong></p>
+            <p>Estoy preparando las primeras entradas. Vuelve pronto.</p>
+          </div>
+        } @else {
+          <p>{{ data.tag ? "No hay entradas con esa etiqueta." : "No hay entradas en esta página." }}</p>
+        }
       }
       @if (data.page.paginas > 1) {
         <div class="pages">
@@ -62,6 +74,16 @@ import { PostCardComponent } from './post-card.component';
     }
     .pages {
       align-items: center;
+    }
+    .building {
+      display: grid;
+      justify-items: center;
+      gap: 0.5rem;
+      padding-block: 2rem;
+      text-align: center;
+    }
+    .building strong {
+      font: 600 1.6rem var(--display);
     }
     .chip {
       background: var(--soft);
