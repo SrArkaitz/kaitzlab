@@ -24,6 +24,7 @@ label {
   min-width: 0;
 }
 input:not([type='checkbox']):not([type='file']),
+select,
 textarea {
   font: 400 1rem var(--body);
   width: 100%;

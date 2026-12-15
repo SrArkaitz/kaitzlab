@@ -9,6 +9,13 @@
         Dirección (/proyectos/…)
         <input name="slug" [(ngModel)]="item.slug" placeholder="Se crea a partir del título" />
       </label>
+      <label>
+        Tipo
+        <select name="juego" [(ngModel)]="item.juego">
+          <option [ngValue]="false">Proyecto</option>
+          <option [ngValue]="true">Juego</option>
+        </select>
+      </label>
       <label class="wide">Resumen (una o dos frases) <textarea rows="2" name="resumen" [(ngModel)]="item.resumen"></textarea></label>
       <label class="wide">Tecnologías (separadas por comas) <input name="tecnologias" [(ngModel)]="item.tecnologias" /></label>
       <label>Repositorio <input name="urlRepo" [(ngModel)]="item.urlRepo" placeholder="https://github.com/…" /></label>
@@ -30,7 +37,6 @@
 
       <label><span><input type="checkbox" name="publicado" [(ngModel)]="item.publicado" /> Publicado</span></label>
       <label><span><input type="checkbox" name="destacado" [(ngModel)]="item.destacado" /> Destacado</span></label>
-      <label><span><input type="checkbox" name="juego" [(ngModel)]="item.juego" /> Es un juego</span></label>
     </fieldset>
 
     <fieldset class="card">
