@@ -50,6 +50,14 @@
   color-scheme: dark;
 }
 
+/* Con una ventana abierta, la página de detrás no se mueve. */
+html {
+  scrollbar-gutter: stable;
+}
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
 *,
 *::before,
 *::after {
