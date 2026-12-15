@@ -1,4 +1,4 @@
-/** Descripción de los formularios del CV, para pintar todas las listas con la misma plantilla. */
+/** Descripción de los formularios de CV y "Sobre mí", para pintar todas las listas con la misma plantilla. */
 export interface Field {
   key: string;
   label: string;
@@ -6,13 +6,17 @@ export interface Field {
   placeholder?: string;
 }
 
-export interface Section {
-  key: 'experiencias' | 'formacion' | 'habilidades' | 'certificaciones' | 'idiomas' | 'aficiones';
+export interface ItemList {
+  key: string;
   title: string;
   add: string;
   fields: Field[];
   empty: Record<string, string | boolean | null>;
   name: (item: Record<string, unknown>) => unknown;
+}
+
+export interface Section extends ItemList {
+  key: 'experiencias' | 'formacion' | 'habilidades' | 'certificaciones' | 'idiomas';
 }
 
 export const PERFIL_FIELDS: Field[] = [
@@ -22,25 +26,9 @@ export const PERFIL_FIELDS: Field[] = [
   { key: 'email', label: 'Email' },
   { key: 'telefono', label: 'Teléfono (sale en Contacto, con WhatsApp)' },
   { key: 'resumen', label: 'Resumen (portada y CV)', type: 'textarea' },
-  { key: 'sobreMi', label: 'Página "Sobre mí" (Markdown, usa ## para los apartados)', type: 'textarea' },
 ];
 
 export const SECTIONS: Section[] = [
-  {
-    key: 'aficiones',
-    title: 'Fuera del trabajo (tarjetas de "Sobre mí")',
-    add: 'Añadir afición',
-    fields: [
-      { key: 'titulo', label: 'Título' },
-      { key: 'imagen', label: 'Foto', type: 'image' },
-      { key: 'alt', label: 'Qué se ve en la foto' },
-      { key: 'texto', label: 'Texto (una o dos frases)', type: 'textarea' },
-      { key: 'url', label: 'Enlace (opcional)', placeholder: 'https://…' },
-      { key: 'urlTexto', label: 'Texto del enlace' },
-    ],
-    empty: { titulo: '', imagen: null, alt: '', texto: '', url: '', urlTexto: '' },
-    name: (a) => a['titulo'],
-  },
   {
     key: 'experiencias',
     title: 'Experiencia',
@@ -106,3 +94,19 @@ export const SECTIONS: Section[] = [
     name: (i) => i['nombre'],
   },
 ];
+
+export const AFICIONES: ItemList = {
+  key: 'aficiones',
+  title: 'Fuera del trabajo',
+  add: 'Añadir afición',
+  fields: [
+    { key: 'titulo', label: 'Título' },
+    { key: 'imagen', label: 'Foto', type: 'image' },
+    { key: 'alt', label: 'Qué se ve en la foto' },
+    { key: 'texto', label: 'Texto (una o dos frases)', type: 'textarea' },
+    { key: 'url', label: 'Enlace (opcional)', placeholder: 'https://…' },
+    { key: 'urlTexto', label: 'Texto del enlace' },
+  ],
+  empty: { titulo: '', imagen: null, alt: '', texto: '', url: '', urlTexto: '' },
+  name: (a) => a['titulo'],
+};

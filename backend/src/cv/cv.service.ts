@@ -1,9 +1,9 @@
-import { Injectable } from '@nestjs/common';
+import { BadRequestException, Injectable } from '@nestjs/common';
 import type { Cv, Enlace } from '@kaitzlab/shared';
 import { imageNames } from '../imagenes/files';
 import { ImagenesService } from '../imagenes/imagenes.service';
 import { PrismaService } from '../prisma/prisma.service';
-import { readCv } from './cv.validation';
+import { readCv, readSobreMi } from './cv.validation';
 
 const byOrder = { orderBy: { orden: 'asc' } } as const;
 const ordered = <T>(list: T[]) => list.map((item, orden) => ({ ...item, orden }));
@@ -40,11 +40,9 @@ export class CvService {
     };
   }
 
-  /** Sustituye el CV entero en una sola transacción. */
+  /** Sustituye el CV entero en una sola transacción. No toca lo de "Sobre mí". */
   async save(body: unknown): Promise<void> {
     const cv = readCv(body);
-    const before = await this.prisma.perfil.findUnique({ where: { id: 1 }, select: { sobreMi: true } });
-    const hobbies = await this.prisma.aficion.findMany({ select: { imagen: true } });
     const perfil = { ...cv.perfil, enlaces: cv.perfil.enlaces.map((e) => ({ ...e })) };
     await this.prisma.$transaction([
       this.prisma.perfil.upsert({ where: { id: 1 }, create: { id: 1, ...perfil }, update: perfil }),
@@ -58,9 +56,20 @@ export class CvService {
       this.prisma.certificacion.createMany({ data: ordered(cv.certificaciones) }),
       this.prisma.idioma.deleteMany(),
       this.prisma.idioma.createMany({ data: ordered(cv.idiomas) }),
-      this.prisma.aficion.deleteMany(),
-      this.prisma.aficion.createMany({ data: ordered(cv.aficiones) }),
     ]);
-    await this.images.clean([...imageNames(before?.sobreMi ?? ''), ...hobbies.flatMap((a) => a.imagen ?? [])]);
+  }
+
+  /** Guarda el texto y las tarjetas de "Sobre mí". */
+  async saveSobreMi(body: unknown): Promise<void> {
+    const { sobreMi, aficiones } = readSobreMi(body);
+    const before = await this.prisma.perfil.findUnique({ where: { id: 1 }, select: { sobreMi: true } });
+    if (!before) throw new BadRequestException('Guarda antes el CV');
+    const hobbies = await this.prisma.aficion.findMany({ select: { imagen: true } });
+    await this.prisma.$transaction([
+      this.prisma.perfil.update({ where: { id: 1 }, data: { sobreMi } }),
+      this.prisma.aficion.deleteMany(),
+      this.prisma.aficion.createMany({ data: ordered(aficiones) }),
+    ]);
+    await this.images.clean([...imageNames(before.sobreMi), ...hobbies.flatMap((a) => a.imagen ?? [])]);
   }
 }

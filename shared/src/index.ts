@@ -83,6 +83,15 @@ export interface Cv {
   aficiones: Aficion[];
 }
 
+/** Lo que se edita en el panel, en "Sobre mí". */
+export interface SobreMiInput {
+  sobreMi: string;
+  aficiones: Aficion[];
+}
+
+/** Lo que se edita en el panel, en "CV": todo menos lo de "Sobre mí". */
+export type CvInput = Omit<Cv, 'perfil' | 'aficiones'> & { perfil: Omit<Perfil, 'sobreMi'> };
+
 export interface LoginInput {
   usuario: string;
   password: string;

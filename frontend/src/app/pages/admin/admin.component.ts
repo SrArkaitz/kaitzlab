@@ -2,16 +2,25 @@ import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Component, computed, inject, signal, viewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Meta } from '@angular/platform-browser';
+import { AboutEditorComponent } from './about-editor.component';
 import { CvEditorComponent } from './cv-editor.component';
 import { errorText } from './error-text';
 import { MessagesAdminComponent } from './messages-admin.component';
 import { PostsAdminComponent } from './posts-admin.component';
 import { ProjectsAdminComponent } from './projects-admin.component';
 
+const SECCIONES = [
+  { key: 'cv', name: 'CV', about: 'Perfil, contacto, experiencia, formación y habilidades' },
+  { key: 'sobre-mi', name: 'Sobre mí', about: 'El texto de la página y las tarjetas de aficiones' },
+  { key: 'proyectos', name: 'Proyectos', about: 'Añadir, ordenar y destacar en la portada' },
+  { key: 'blog', name: 'Blog', about: 'Escribir y publicar entradas' },
+  { key: 'mensajes', name: 'Mensajes', about: 'Lo que llega por el formulario de contacto' },
+] as const;
+
 /** Panel de administración. Solo se renderiza en el navegador. */
 @Component({
   selector: 'app-admin',
-  imports: [FormsModule, CvEditorComponent, ProjectsAdminComponent, PostsAdminComponent, MessagesAdminComponent],
+  imports: [FormsModule, AboutEditorComponent, CvEditorComponent, ProjectsAdminComponent, PostsAdminComponent, MessagesAdminComponent],
   template: `
     @switch (state()) {
       @case ('in') {
@@ -19,15 +28,27 @@ import { ProjectsAdminComponent } from './projects-admin.component';
           <h1>Panel</h1>
           <button type="button" class="btn" (click)="logout()">Cerrar sesión</button>
         </div>
-        <div class="tabs">
-          <button type="button" class="btn" [class.btn-main]="tab() === 'cv'" (click)="tab.set('cv')">CV</button>
-          <button type="button" class="btn" [class.btn-main]="tab() === 'proyectos'" (click)="tab.set('proyectos')">Proyectos</button>
-          <button type="button" class="btn" [class.btn-main]="tab() === 'blog'" (click)="tab.set('blog')">Blog</button>
-          <button type="button" class="btn" [class.btn-main]="tab() === 'mensajes'" (click)="tab.set('mensajes')">
-            Mensajes @if (unread()) { ({{ unread() }}) }
-          </button>
-        </div>
+        @if (tab() === 'inicio') {
+          <div class="cards">
+            @for (item of sections; track item.key) {
+              <button type="button" class="card" (click)="tab.set(item.key)">
+                <strong>{{ item.name }} @if (item.key === 'mensajes' && unread()) { ({{ unread() }}) }</strong>
+                <span>{{ item.about }}</span>
+              </button>
+            }
+          </div>
+        } @else {
+          <div class="tabs">
+            <button type="button" class="btn" (click)="tab.set('inicio')">Inicio</button>
+            @for (item of sections; track item.key) {
+              <button type="button" class="btn" [class.btn-main]="tab() === item.key" (click)="tab.set(item.key)">
+                {{ item.name }} @if (item.key === 'mensajes' && unread()) { ({{ unread() }}) }
+              </button>
+            }
+          </div>
+        }
         <div [hidden]="tab() !== 'cv'"><app-cv-editor (expired)="state.set('out')" /></div>
+        <div [hidden]="tab() !== 'sobre-mi'"><app-about-editor (expired)="state.set('out')" /></div>
         <div [hidden]="tab() !== 'proyectos'"><app-projects-admin (expired)="state.set('out')" /></div>
         <div [hidden]="tab() !== 'blog'"><app-posts-admin (expired)="state.set('out')" /></div>
         <div [hidden]="tab() !== 'mensajes'"><app-messages-admin #inbox (expired)="state.set('out')" /></div>
@@ -55,6 +76,18 @@ import { ProjectsAdminComponent } from './projects-admin.component';
       flex-wrap: wrap;
       gap: 0.5rem;
       margin-bottom: 1.5rem;
+    }
+    button.card {
+      display: grid;
+      align-content: start;
+      gap: 0.4rem;
+      font: inherit;
+      color: inherit;
+      text-align: left;
+      cursor: pointer;
+    }
+    button.card strong {
+      font: 600 1.35rem var(--display);
     }
     .bar {
       display: flex;
@@ -93,7 +126,8 @@ export class AdminComponent {
   private readonly inbox = viewChild(MessagesAdminComponent);
   readonly unread = computed(() => this.inbox()?.unread() ?? 0);
   readonly state = signal<'loading' | 'in' | 'out'>('loading');
-  readonly tab = signal<'cv' | 'proyectos' | 'blog' | 'mensajes'>('cv');
+  readonly tab = signal<'inicio' | (typeof SECCIONES)[number]['key']>('inicio');
+  readonly sections = SECCIONES;
   readonly busy = signal(false);
   readonly error = signal('');
   usuario = '';

@@ -79,6 +79,7 @@ kaitzlab/              # npm workspaces, un único package-lock.json (como gesti
 - **Posts:** crear, editar, publicar/despublicar, borrar. Editor Markdown con vista previa. Etiquetas e imagen de portada.
 - **Proyectos:** crear, editar, ordenar, marcar como destacado, subir capturas.
 - **CV:** editar perfil, experiencias, formación y habilidades. Regenerar el PDF.
+- **Sobre mí:** editar el texto y las tarjetas de aficiones. Se guarda aparte del CV.
 - **Mensajes:** ver los mensajes recibidos por el formulario y marcarlos como leídos.
 
 ## 5. Modelo de datos (borrador)
@@ -118,6 +119,7 @@ Prisma no admite campos de lista en SQLite: `tecnologías[]` e `imágenes[]` se 
 **Admin** (protegida)
 - `POST /api/auth/login`, `POST /api/auth/logout`, `GET /api/auth/me`
 - `PUT /api/admin/cv` (guarda el CV entero en una transacción)
+- `PUT /api/admin/sobre-mi` (texto y aficiones de "Sobre mí")
 - CRUD de `/api/admin/posts`, `/api/admin/proyectos`
 - `POST /api/admin/imagenes` (subida), `PUT /api/admin/proyectos/orden`
 - `GET /api/admin/mensajes`, `PATCH` y `DELETE /api/admin/mensajes/:id`

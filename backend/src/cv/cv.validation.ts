@@ -1,5 +1,5 @@
 import { BadRequestException } from '@nestjs/common';
-import type { Cv } from '@kaitzlab/shared';
+import type { CvInput, SobreMiInput } from '@kaitzlab/shared';
 import { IMAGE_FILE_RE } from '../imagenes/files';
 import { asList, asObject, optionalText, requiredText, webUrl } from '../common/validation';
 
@@ -25,7 +25,7 @@ function image(value: unknown, label: string): string | null {
   return file;
 }
 
-export function readCv(body: unknown): Cv {
+export function readCv(body: unknown): CvInput {
   const b = asObject(body);
   const p = asObject(b['perfil'], 'Perfil');
   return {
@@ -33,7 +33,6 @@ export function readCv(body: unknown): Cv {
       nombre: requiredText(p['nombre'], 'Nombre', 100),
       titular: requiredText(p['titular'], 'Titular', 150),
       resumen: requiredText(p['resumen'], 'Resumen', 2000),
-      sobreMi: optionalText(p['sobreMi'], 'Sobre mí', 20_000) ?? '',
       telefono: optionalText(p['telefono'], 'Teléfono', 30) ?? '',
       ubicacion: requiredText(p['ubicacion'], 'Ubicación', 100),
       email: requiredText(p['email'], 'Email', 200),
@@ -71,6 +70,13 @@ export function readCv(body: unknown): Cv {
       nombre: requiredText(i['nombre'], `${at}: nombre`, 50),
       nivel: requiredText(i['nivel'], `${at}: nivel`, 100),
     })),
+  };
+}
+
+export function readSobreMi(body: unknown): SobreMiInput {
+  const b = asObject(body);
+  return {
+    sobreMi: optionalText(b['sobreMi'], 'Sobre mí', 20_000) ?? '',
     aficiones: items(b['aficiones'], 'Afición', (a, at) => ({
       titulo: requiredText(a['titulo'], `${at}: título`, 80),
       texto: optionalText(a['texto'], `${at}: texto`, 500) ?? '',

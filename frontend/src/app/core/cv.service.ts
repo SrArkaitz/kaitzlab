@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import type { Cv } from '@kaitzlab/shared';
+import type { Cv, CvInput, SobreMiInput } from '@kaitzlab/shared';
 import { Observable } from 'rxjs';
 import { API_BASE } from './api-base';
 import { transferred } from './transferred';
@@ -15,7 +15,11 @@ export class CvService {
     return this.transfer('cv', this.http.get<Cv | null>(`${this.base}/api/cv`));
   }
 
-  save(cv: Cv): Observable<void> {
+  save(cv: CvInput): Observable<void> {
     return this.http.put<void>('/api/admin/cv', cv);
+  }
+
+  saveSobreMi(data: SobreMiInput): Observable<void> {
+    return this.http.put<void>('/api/admin/sobre-mi', data);
   }
 }

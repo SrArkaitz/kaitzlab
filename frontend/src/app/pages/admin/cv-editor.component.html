@@ -11,16 +11,12 @@
         <label [class.wide]="field.type === 'textarea'">
           {{ field.label }}
           @if (field.type === "textarea") {
-            <textarea [rows]="field.key === 'sobreMi' ? 14 : 5" [name]="'perfil-' + field.key" [(ngModel)]="data.perfil[field.key]"></textarea>
+            <textarea rows="5" [name]="'perfil-' + field.key" [(ngModel)]="data.perfil[field.key]"></textarea>
           } @else {
             <input [name]="'perfil-' + field.key" [(ngModel)]="data.perfil[field.key]" />
           }
         </label>
       }
-      <label class="wide">
-        Añadir una foto al texto de "Sobre mí"
-        <input type="file" accept="image/*" #photo (change)="addPhoto(photo)" />
-      </label>
       <div class="wide">
         @for (link of data.perfil.enlaces; track link; let i = $index) {
           <div class="row">
@@ -34,48 +30,7 @@
     </fieldset>
 
     @for (section of sections; track section.key) {
-      <h2>{{ section.title }}</h2>
-      @for (item of data.lists[section.key]; track item; let i = $index, first = $first, last = $last) {
-        <details class="card" [open]="!section.name(item)">
-          <summary>{{ section.name(item) || "Sin rellenar" }}</summary>
-          <div class="fields">
-            @for (field of section.fields; track field.key) {
-              <label [class.wide]="field.type === 'textarea' || field.type === 'checkbox'">
-                @switch (field.type) {
-                  @case ("textarea") {
-                    {{ field.label }}
-                    <textarea rows="5" [name]="section.key + i + field.key" [(ngModel)]="item[field.key]"></textarea>
-                  }
-                  @case ("image") {
-                    {{ field.label }}
-                    @if (item[field.key]; as file) {
-                      <img class="thumb" [src]="'/api/imagenes/' + file" alt="" />
-                      <button type="button" (click)="item[field.key] = null">Quitar foto</button>
-                    }
-                    <input type="file" accept="image/*" #itemPhoto (change)="setPhoto(item, field.key, itemPhoto)" />
-                  }
-                  @case ("checkbox") {
-                    <span>
-                      <input type="checkbox" [name]="section.key + i + field.key" [(ngModel)]="item[field.key]" />
-                      {{ field.label }}
-                    </span>
-                  }
-                  @default {
-                    {{ field.label }}
-                    <input [name]="section.key + i + field.key" [(ngModel)]="item[field.key]" [placeholder]="field.placeholder ?? ''" />
-                  }
-                }
-              </label>
-            }
-          </div>
-          <div class="row">
-            <button type="button" [disabled]="first" (click)="move(data.lists[section.key], i, -1)">Subir</button>
-            <button type="button" [disabled]="last" (click)="move(data.lists[section.key], i, 1)">Bajar</button>
-            <button type="button" (click)="remove(data.lists[section.key], i)">Quitar</button>
-          </div>
-        </details>
-      }
-      <button type="button" (click)="add(data.lists[section.key], section.empty)">{{ section.add }}</button>
+      <app-item-list [list]="section" [items]="data.lists[section.key]" (notice)="show($event)" />
     }
 
     <div class="save">

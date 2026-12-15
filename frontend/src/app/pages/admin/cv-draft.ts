@@ -1,4 +1,4 @@
-import type { Cv, Enlace } from '@kaitzlab/shared';
+import type { Cv, CvInput, Enlace } from '@kaitzlab/shared';
 import { PERFIL_FIELDS, Section, SECTIONS } from './cv-fields';
 
 export type Item = Record<string, any>;
@@ -22,7 +22,7 @@ export function toDraft(cv: Partial<Cv> | null): Draft {
   return { perfil: { ...perfil, ...cv?.perfil, enlaces: (cv?.perfil?.enlaces ?? []).map((e) => ({ ...e })) }, lists };
 }
 
-export function fromDraft(draft: Draft): Cv {
+export function fromDraft(draft: Draft): CvInput {
   return {
     perfil: draft.perfil,
     ...draft.lists,
@@ -30,5 +30,5 @@ export function fromDraft(draft: Draft): Cv {
       ...e,
       tecnologias: String(e['tecnologias']).split(',').map((t) => t.trim()).filter(Boolean),
     })),
-  } as unknown as Cv;
+  } as unknown as CvInput;
 }

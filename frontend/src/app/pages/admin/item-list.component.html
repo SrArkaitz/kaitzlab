@@ -1,0 +1,42 @@
+<h2>{{ list().title }}</h2>
+@for (item of items(); track item; let i = $index, first = $first, last = $last) {
+  <details class="card" [open]="!list().name(item)">
+    <summary>{{ list().name(item) || "Sin rellenar" }}</summary>
+    <div class="fields">
+      @for (field of list().fields; track field.key) {
+        <label [class.wide]="field.type === 'textarea' || field.type === 'checkbox'">
+          @switch (field.type) {
+            @case ("textarea") {
+              {{ field.label }}
+              <textarea rows="5" [name]="list().key + i + field.key" [(ngModel)]="item[field.key]"></textarea>
+            }
+            @case ("image") {
+              {{ field.label }}
+              @if (item[field.key]; as file) {
+                <img class="thumb" [src]="'/api/imagenes/' + file" alt="" />
+                <button type="button" (click)="item[field.key] = null">Quitar foto</button>
+              }
+              <input type="file" accept="image/*" #photo (change)="setPhoto(item, field.key, photo)" />
+            }
+            @case ("checkbox") {
+              <span>
+                <input type="checkbox" [name]="list().key + i + field.key" [(ngModel)]="item[field.key]" />
+                {{ field.label }}
+              </span>
+            }
+            @default {
+              {{ field.label }}
+              <input [name]="list().key + i + field.key" [(ngModel)]="item[field.key]" [placeholder]="field.placeholder ?? ''" />
+            }
+          }
+        </label>
+      }
+    </div>
+    <div class="row">
+      <button type="button" [disabled]="first" (click)="move(i, -1)">Subir</button>
+      <button type="button" [disabled]="last" (click)="move(i, 1)">Bajar</button>
+      <button type="button" (click)="remove(i)">Quitar</button>
+    </div>
+  </details>
+}
+<button type="button" (click)="add()">{{ list().add }}</button>

@@ -19,4 +19,10 @@ export class CvController {
   save(@Body() body: unknown): Promise<void> {
     return this.cv.save(body);
   }
+
+  @Put('admin/sobre-mi')
+  @HttpCode(204)
+  saveSobreMi(@Body() body: unknown): Promise<void> {
+    return this.cv.saveSobreMi(body);
+  }
 }
