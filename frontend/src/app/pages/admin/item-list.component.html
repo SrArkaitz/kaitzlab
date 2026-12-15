@@ -1,6 +1,6 @@
 <h2>{{ list().title }}</h2>
 @for (item of items(); track item; let i = $index, first = $first, last = $last) {
-  <details class="card" [open]="!list().name(item)">
+  <details class="card" [open]="added.has(item)">
     <summary>{{ list().name(item) || "Sin rellenar" }}</summary>
     <div class="fields">
       @for (field of list().fields; track field.key) {
@@ -40,3 +40,4 @@
   </details>
 }
 <button type="button" (click)="add()">{{ list().add }}</button>
+<app-photo-cropper />

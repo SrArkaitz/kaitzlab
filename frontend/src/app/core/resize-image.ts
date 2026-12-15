@@ -18,6 +18,10 @@ export async function resizeImage(file: File, type: 'image/webp' | 'image/jpeg' 
   }
   context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
   bitmap.close();
+  return canvasToBlob(canvas, type);
+}
+
+export function canvasToBlob(canvas: HTMLCanvasElement, type: string): Promise<Blob> {
   return new Promise((resolve, reject) =>
     canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('No se ha podido leer la imagen'))), type, 0.85),
   );

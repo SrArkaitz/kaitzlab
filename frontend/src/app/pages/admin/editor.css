@@ -33,6 +33,9 @@ textarea {
   background: var(--bg);
   color: var(--ink);
 }
+input[type=file] {
+  width: 100%;
+}
 textarea {
   resize: vertical;
 }
