@@ -107,7 +107,9 @@ import { ThemeToggleComponent } from './layout/theme-toggle.component';
       padding-block: 2.5rem 1.5rem;
     }
     .closing {
-      display: grid;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
       gap: 1.5rem;
     }
     .question {
@@ -125,7 +127,6 @@ import { ThemeToggleComponent } from './layout/theme-toggle.component';
     }
     .links {
       display: flex;
-      justify-content: center;
       margin-top: 1rem;
       flex-wrap: wrap;
       gap: 1.25rem;
@@ -138,7 +139,7 @@ import { ThemeToggleComponent } from './layout/theme-toggle.component';
       text-decoration: underline 2px var(--second);
     }
     .stamp {
-      justify-self: center;
+      flex: none;
       display: flex;
       flex-wrap: wrap;
       margin: 0;
@@ -166,6 +167,18 @@ import { ThemeToggleComponent } from './layout/theme-toggle.component';
     /* En su propia página no hace falta el enlace. */
     footer .current {
       display: none;
+    }
+    /* Sin sitio para las dos columnas, los enlaces y el sello van debajo, centrados. */
+    @media (max-width: 44rem) {
+      .closing {
+        display: grid;
+      }
+      .links {
+        justify-content: center;
+      }
+      .stamp {
+        justify-self: center;
+      }
     }
     .copy {
       margin-top: 2.5rem;
