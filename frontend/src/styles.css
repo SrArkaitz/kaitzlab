@@ -186,6 +186,13 @@ a {
   margin-block: 1.75rem 0.75rem;
 }
 
+/* Junto a una columna de fotos, el texto empieza a su misma altura. */
+@media (min-width: 48rem) {
+  .columns > .markdown > :first-child {
+    margin-top: 0;
+  }
+}
+
 .markdown img {
   max-width: 100%;
   border-radius: 16px;
