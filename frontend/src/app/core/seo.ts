@@ -4,7 +4,7 @@ import { Meta, Title } from '@angular/platform-browser';
 import { ActivatedRouteSnapshot, RouterStateSnapshot, TitleStrategy } from '@angular/router';
 
 const SITE = 'https://kaitzlab.com';
-const DESCRIPTION = 'Web personal de Arkaitz Galisteo, desarrollador frontend especializado en Angular: proyectos, blog, trayectoria y contacto.';
+const DESCRIPTION = 'Web personal de Arkaitz Galisteo, desarrollador de software. Aquí puedes ver sus proyectos y su experiencia, y conocerle un poco mejor.';
 
 export interface PageMeta {
   title: string;
