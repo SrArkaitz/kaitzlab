@@ -1,6 +1,5 @@
 import { Component, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { RouterLink } from '@angular/router';
 import { catchError, of } from 'rxjs';
 import { CvService } from '../../core/cv.service';
 import { MarkdownPipe } from '../../core/markdown';
@@ -9,7 +8,7 @@ import { AvatarComponent } from '../../layout/avatar.component';
 /** La parte personal. La trayectoria completa está en /cv. */
 @Component({
   selector: 'app-about',
-  imports: [RouterLink, AvatarComponent, MarkdownPipe],
+  imports: [AvatarComponent, MarkdownPipe],
   template: `
     <div class="title">
       <h1>Sobre mí</h1>
@@ -41,10 +40,6 @@ import { AvatarComponent } from '../../layout/avatar.component';
       @if (text().rest) {
         <div class="markdown rest" [innerHTML]="text().rest | markdown"></div>
       }
-      <div class="actions">
-        <a class="btn btn-main" routerLink="/cv">Ver mi CV</a>
-        <a class="btn" routerLink="/contacto">Contactar</a>
-      </div>
     } @else {
       <p>Esta página está en construcción.</p>
     }
@@ -90,11 +85,6 @@ import { AvatarComponent } from '../../layout/avatar.component';
     article a {
       justify-self: start;
       font-weight: 700;
-    }
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
     }
   `,
 })
