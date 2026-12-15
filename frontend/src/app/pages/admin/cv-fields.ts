@@ -24,7 +24,7 @@ export const PERFIL_FIELDS: Field[] = [
   { key: 'titular', label: 'Titular' },
   { key: 'ubicacion', label: 'Ubicación' },
   { key: 'email', label: 'Email' },
-  { key: 'telefono', label: 'Teléfono (sale en Contacto, con WhatsApp)' },
+  { key: 'telefono', label: 'Teléfono (sale en Contacto y en el CV)' },
   { key: 'resumen', label: 'Resumen (portada y CV)', type: 'textarea' },
 ];
 

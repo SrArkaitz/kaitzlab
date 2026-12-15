@@ -53,6 +53,8 @@
 /* Con una ventana abierta, la página de detrás no se mueve. */
 html {
   scrollbar-gutter: stable;
+  /* Los saltos a un apartado no quedan debajo de la cabecera. */
+  scroll-padding-top: 6rem;
 }
 html:has(dialog[open]) {
   overflow: hidden;

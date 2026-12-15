@@ -49,19 +49,39 @@ import { ThemeToggleComponent } from './layout/theme-toggle.component';
       flex-direction: column;
       min-height: 100dvh;
     }
-    header,
     main,
     footer {
       width: min(60rem, 100% - 2rem);
       margin-inline: auto;
     }
+    /* Ocupa todo el ancho para tapar lo que pasa por debajo al bajar la página. */
     header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
       display: flex;
       flex-wrap: wrap;
       gap: 0.75rem;
       justify-content: space-between;
       align-items: center;
-      padding-block: 1.25rem;
+      padding: 1rem max(1rem, (100% - 60rem) / 2);
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+      animation: edge linear both;
+      animation-timeline: scroll();
+      animation-range: 0 3rem;
+    }
+    /* Arriba del todo no hay línea; aparece al bajar. */
+    @keyframes edge {
+      from {
+        border-color: transparent;
+      }
+    }
+    /* Con el móvil tumbado quitaría demasiado sitio. */
+    @media (max-height: 26rem) {
+      header {
+        position: static;
+      }
     }
     .brand {
       font: 600 1.5rem var(--display);
@@ -78,6 +98,10 @@ import { ThemeToggleComponent } from './layout/theme-toggle.component';
     }
     /* En el móvil, el menú pasa a su propia línea y el botón de tema se queda junto al nombre. */
     @media (max-width: 34rem) {
+      header {
+        row-gap: 0.25rem;
+        padding-block: 0.6rem;
+      }
       nav {
         order: 1;
         width: 100%;

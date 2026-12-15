@@ -5,6 +5,7 @@ import { catchError, of } from 'rxjs';
 import { CvService } from '../../core/cv.service';
 import { period } from '../../core/dates';
 import { lines } from '../../core/lines';
+import { phone } from '../../core/phone';
 import { AvatarComponent } from '../../layout/avatar.component';
 import { CvButtonComponent } from '../../layout/cv-button.component';
 
@@ -19,6 +20,7 @@ export class CvComponent {
   readonly jobs = computed(() => this.cv()?.experiencias.filter((e) => !e.otra) ?? []);
   readonly otherJobs = computed(() => this.cv()?.experiencias.filter((e) => e.otra) ?? []);
   readonly skills = computed(() => groupSkills(this.cv() ?? null));
+  readonly tel = computed(() => phone(this.cv()?.perfil.telefono));
   readonly period = period;
   readonly lines = lines;
 }

@@ -5,6 +5,9 @@
       <p class="role">{{ data.perfil.titular }}</p>
       <p class="muted">
         {{ data.perfil.ubicacion }} · <a href="mailto:{{ data.perfil.email }}">{{ data.perfil.email }}</a>
+        @if (tel(); as phone) {
+          · <a href="tel:{{ phone.link }}">{{ phone.text }}</a>
+        }
       </p>
       <p class="summary">{{ data.perfil.resumen }}</p>
       <ul class="links">
