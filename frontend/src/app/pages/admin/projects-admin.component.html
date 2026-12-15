@@ -80,9 +80,11 @@
           </ul>
           <div class="row">
             <button type="button" (click)="edit(project)">Editar</button>
-            <button type="button" [disabled]="first || busy()" (click)="move(i, -1)">Antes</button>
-            <button type="button" [disabled]="last || busy()" (click)="move(i, 1)">Después</button>
             <button type="button" [disabled]="busy()" (click)="remove(project)">Borrar</button>
+          </div>
+          <div class="row">
+            <button type="button" [disabled]="first || busy()" (click)="move(i, -1)" aria-label="Mover antes" title="Mover antes">←</button>
+            <button type="button" [disabled]="last || busy()" (click)="move(i, 1)" aria-label="Mover después" title="Mover después">→</button>
           </div>
         </div>
       } @empty {

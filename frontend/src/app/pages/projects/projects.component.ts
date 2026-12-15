@@ -39,10 +39,6 @@ import { ProjectCardComponent } from './project-card.component';
     h2 {
       margin-top: 1.5rem;
     }
-    /* De dos en dos: son pocos y las capturas se ven mejor en grande. */
-    .cards {
-      grid-template-columns: repeat(auto-fill, minmax(min(22rem, 100%), 1fr));
-    }
   `,
 })
 export class ProjectsComponent {
