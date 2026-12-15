@@ -4,6 +4,7 @@ import type { Cv } from '@kaitzlab/shared';
 import { catchError, of } from 'rxjs';
 import { CvService } from '../../core/cv.service';
 import { period } from '../../core/dates';
+import { lines } from '../../core/lines';
 import { AvatarComponent } from '../../layout/avatar.component';
 import { CvButtonComponent } from '../../layout/cv-button.component';
 
@@ -19,10 +20,7 @@ export class CvComponent {
   readonly otherJobs = computed(() => this.cv()?.experiencias.filter((e) => e.otra) ?? []);
   readonly skills = computed(() => groupSkills(this.cv() ?? null));
   readonly period = period;
-
-  lines(text: string): string[] {
-    return text.split('\n').map((l) => l.trim()).filter(Boolean);
-  }
+  readonly lines = lines;
 }
 
 function groupSkills(cv: Cv | null): { category: string; names: string[] }[] {

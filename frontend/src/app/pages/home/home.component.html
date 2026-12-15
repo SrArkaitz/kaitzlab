@@ -34,11 +34,39 @@
 @if (jobs().length) {
   <section aria-labelledby="h-jobs">
     <h2 id="h-jobs">Experiencia</h2>
-    <div class="cards">
+    <div class="cards jobs">
       @for (job of jobs(); track $index) {
-        <article class="card">
-          <h3>{{ job.empresa }}</h3>
-          <p class="muted">{{ period(job.inicio, job.fin) }}</p>
+        @let open = openJob() === $index;
+        <article class="card job" [class.open]="open">
+          <h3>
+            <button type="button" [attr.aria-expanded]="open" [attr.aria-controls]="'job-' + $index" (click)="toggle($index)">
+              <span>
+                @if (open) {
+                  {{ job.puesto }} ·
+                }
+                {{ job.empresa }}
+              </span>
+              <span class="mark" aria-hidden="true">{{ open ? "−" : "+" }}</span>
+            </button>
+          </h3>
+          <p class="muted">
+            {{ period(job.inicio, job.fin) }}
+            @if (open && job.ubicacion) {
+              · {{ job.ubicacion }}
+            }
+          </p>
+          <div class="more" [id]="'job-' + $index" [hidden]="!open">
+            <ul class="lines">
+              @for (line of lines(job.descripcion); track $index) {
+                <li>{{ line }}</li>
+              }
+            </ul>
+            <ul class="tags">
+              @for (tag of job.tecnologias; track $index) {
+                <li>{{ tag }}</li>
+              }
+            </ul>
+          </div>
         </article>
       }
     </div>

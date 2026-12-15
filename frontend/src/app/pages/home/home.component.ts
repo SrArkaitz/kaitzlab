@@ -1,9 +1,10 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { catchError, of } from 'rxjs';
 import { CvService } from '../../core/cv.service';
 import { period } from '../../core/dates';
+import { lines } from '../../core/lines';
 import { PostsService } from '../../core/posts.service';
 import { ProjectsService } from '../../core/projects.service';
 import { AvatarComponent } from '../../layout/avatar.component';
@@ -35,7 +36,15 @@ export class HomeComponent {
     return (marked.length ? marked : all).slice(0, 3);
   });
   readonly posts = computed(() => this.page()?.posts.slice(0, 3) ?? []);
-  /** Los dos puestos más recientes. */
-  readonly jobs = computed(() => this.cv()?.experiencias.filter((e) => !e.otra).slice(0, 2) ?? []);
+  /** Los tres puestos más recientes. */
+  readonly jobs = computed(() => this.cv()?.experiencias.filter((e) => !e.otra).slice(0, 3) ?? []);
   readonly period = period;
+  readonly lines = lines;
+
+  /** El puesto desplegado; solo uno a la vez. */
+  readonly openJob = signal<number | null>(null);
+
+  toggle(index: number): void {
+    this.openJob.update((open) => (open === index ? null : index));
+  }
 }
