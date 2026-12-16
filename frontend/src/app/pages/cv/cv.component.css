@@ -74,6 +74,10 @@ ul {
   section {
     gap: 2mm;
   }
+  /* Salvo Experiencia, que es larga, ningún apartado se parte entre dos hojas. */
+  section:not(:has(article)) {
+    break-inside: avoid;
+  }
   app-avatar,
   app-cv-button {
     display: none;
