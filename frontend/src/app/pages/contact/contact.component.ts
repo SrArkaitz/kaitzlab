@@ -45,6 +45,7 @@ export class ContactComponent {
           const turnstile = await loadTurnstile(this.document);
           const id = turnstile.render(element, {
             sitekey: turnstileSiteKey,
+            theme: this.document.documentElement.dataset['theme'] === 'light' ? 'light' : 'dark',
             language: 'es',
             callback: (token: string) => (this.token = token),
             'expired-callback': () => (this.token = ''),

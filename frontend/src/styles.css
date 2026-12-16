@@ -2,41 +2,8 @@
 @import '@fontsource/nunito-sans/400.css';
 @import '@fontsource/nunito-sans/700.css';
 
-/* Paleta "Naranja": naranja y azul marino. Claro por defecto; oscuro por sistema o por elección. */
+/* Paleta "Naranja": naranja y azul marino. Oscuro por defecto; claro si la persona lo elige. */
 :root {
-  --bg: #fff8f2;
-  --surface: #ffffff;
-  --ink: #0f1f45;
-  --muted: #55607d;
-  --accent: #b9500a;
-  --on-accent: #ffffff;
-  --second: #ff8a1f;
-  --soft: #ffe4cc;
-  --line: #f0dcc9;
-  --danger: #b3261e;
-  --radius: 26px;
-  --display: 'Fredoka', system-ui, sans-serif;
-  --body: 'Nunito Sans', system-ui, sans-serif;
-  color-scheme: light;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    --bg: #0c1630;
-    --surface: #142247;
-    --ink: #f4f1ee;
-    --muted: #a8b2d1;
-    --accent: #ff9a3d;
-    --on-accent: #0c1630;
-    --second: #ffc078;
-    --soft: #263766;
-    --line: #2a3a66;
-    --danger: #ffb4ab;
-    color-scheme: dark;
-  }
-}
-
-:root[data-theme='dark'] {
   --bg: #0c1630;
   --surface: #142247;
   --ink: #f4f1ee;
@@ -47,7 +14,24 @@
   --soft: #263766;
   --line: #2a3a66;
   --danger: #ffb4ab;
+  --radius: 26px;
+  --display: 'Fredoka', system-ui, sans-serif;
+  --body: 'Nunito Sans', system-ui, sans-serif;
   color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  --bg: #fff8f2;
+  --surface: #ffffff;
+  --ink: #0f1f45;
+  --muted: #55607d;
+  --accent: #b9500a;
+  --on-accent: #ffffff;
+  --second: #ff8a1f;
+  --soft: #ffe4cc;
+  --line: #f0dcc9;
+  --danger: #b3261e;
+  color-scheme: light;
 }
 
 /* Con una ventana abierta, la página de detrás no se mueve. */

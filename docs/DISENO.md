@@ -18,7 +18,7 @@
 | Idioma | Solo español por ahora |
 | Estructura | Portada (landing) + secciones propias |
 | Estilo | Inspirado en el *tono* de joshwcomeau.com: color, personalidad, microinteracciones. Inspiración, no copia |
-| Modo oscuro | Sí, con transición cuidada y recordando la preferencia |
+| Modo oscuro | Por defecto; se puede cambiar a claro y se recuerda la preferencia |
 | Blog | Posts en base de datos, escritos en Markdown desde el panel de admin |
 | Contacto | Formulario real con antispam (Cloudflare Turnstile) y aviso por correo |
 | CV | Página web + PDF descargable generado a partir de los mismos datos |
