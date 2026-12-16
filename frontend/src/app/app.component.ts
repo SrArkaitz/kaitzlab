@@ -27,7 +27,7 @@ import { ThemeToggleComponent } from './layout/theme-toggle.component';
           <p class="question">¿Tienes un proyecto en mente o quieres saber más de los míos?</p>
           <p class="links">
             <a routerLink="/contacto" routerLinkActive="current">Contacto</a>
-            <a href="https://www.linkedin.com/in/arkaitz-galisteo-145383160/" target="_blank" rel="me noopener">LinkedIn</a>
+            <a href="https://www.linkedin.com/in/arkaitz-galisteo/" target="_blank" rel="me noopener">LinkedIn</a>
             <a href="https://github.com/SrArkaitz" target="_blank" rel="me noopener">GitHub</a>
             @if (hasPosts()) {
               <a href="/rss.xml">RSS</a>
