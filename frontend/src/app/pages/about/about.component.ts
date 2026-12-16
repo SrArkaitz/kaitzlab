@@ -12,7 +12,7 @@ import { AvatarComponent } from '../../layout/avatar.component';
   template: `
     <div class="title">
       <h1>Sobre mí</h1>
-      <app-avatar />
+      <app-avatar photo="monte" />
     </div>
     @if (cv(); as data) {
       <div class="markdown" [innerHTML]="text().intro | markdown"></div>
@@ -58,7 +58,7 @@ import { AvatarComponent } from '../../layout/avatar.component';
       gap: 1rem;
     }
     app-avatar {
-      width: min(160px, 40vw);
+      width: min(180px, 40vw);
     }
     h1 {
       font-size: clamp(2.2rem, 6vw, 3.2rem);

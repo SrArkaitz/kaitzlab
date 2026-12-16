@@ -1,15 +1,23 @@
-import { Component } from '@angular/core';
+import { Component, computed, input } from '@angular/core';
+
+/** r es el radio del círculo; lo que el alto pasa del diámetro es lo que sobresale la cabeza. */
+const PHOTOS = {
+  /** Si cambia, hay que rehacer también og.png. */
+  principal: { src: '/arkaitz.webp', r: 258, height: 584 },
+  monte: { src: '/arkaitz-monte.webp', r: 330, height: 740 },
+};
 
 /**
  * Foto sin fondo sobre un círculo que cambia con el modo claro y oscuro; la cabeza sobresale por arriba.
- * public/arkaitz.webp ya viene recortada a la forma del círculo. Si cambia, hay que rehacer también og.png.
+ * Las imágenes de public/ ya vienen recortadas a la forma del círculo.
  */
 @Component({
   selector: 'app-avatar',
   template: `
-    <svg viewBox="0 0 516 584" role="img" aria-label="Arkaitz Galisteo">
-      <circle cx="258" cy="326" r="258" fill="var(--soft)" />
-      <image href="/arkaitz.webp" width="516" height="584" />
+    @let p = data();
+    <svg [attr.viewBox]="'0 0 ' + 2 * p.r + ' ' + p.height" role="img" aria-label="Arkaitz Galisteo">
+      <circle [attr.cx]="p.r" [attr.cy]="p.height - p.r" [attr.r]="p.r" fill="var(--soft)" />
+      <image [attr.href]="p.src" [attr.width]="2 * p.r" [attr.height]="p.height" />
     </svg>
   `,
   styles: `
@@ -24,4 +32,7 @@ import { Component } from '@angular/core';
     }
   `,
 })
-export class AvatarComponent {}
+export class AvatarComponent {
+  readonly photo = input<keyof typeof PHOTOS>('principal');
+  readonly data = computed(() => PHOTOS[this.photo()]);
+}
