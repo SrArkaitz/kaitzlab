@@ -4,6 +4,8 @@ import { Meta, Title } from '@angular/platform-browser';
 import { ActivatedRouteSnapshot, RouterStateSnapshot, TitleStrategy } from '@angular/router';
 
 const SITE = 'https://kaitzlab.com';
+/** Al cambiar la imagen hay que subir el número: WhatsApp y LinkedIn guardan la anterior por su dirección. */
+const IMAGE = { url: `${SITE}/og.png?v=2`, width: '1200', height: '630', alt: 'Arkaitz Galisteo, desarrollador de software' };
 const DESCRIPTION = 'Web personal de Arkaitz Galisteo, desarrollador de software. Aquí puedes ver sus proyectos y su experiencia, y conocerle un poco mejor.';
 
 export interface PageMeta {
@@ -24,7 +26,7 @@ export class Seo {
 
   set({ title, description = DESCRIPTION, path, image, type = 'website' }: PageMeta) {
     const url = SITE + path;
-    const picture = image && /\.(jpg|png)$/.test(image) ? `${SITE}/api/imagenes/${image}` : `${SITE}/og.png`;
+    const own = !!image && /\.(jpg|png)$/.test(image);
     this.title.setTitle(title);
     this.meta.updateTag({ name: 'description', content: description });
     this.meta.updateTag({ name: 'twitter:card', content: 'summary_large_image' });
@@ -32,12 +34,19 @@ export class Seo {
       'og:title': title,
       'og:description': description,
       'og:url': url,
-      'og:image': picture,
+      'og:image': own ? `${SITE}/api/imagenes/${image}` : IMAGE.url,
+      'og:image:alt': own ? title : IMAGE.alt,
       'og:type': type,
       'og:site_name': 'kaitzlab',
       'og:locale': 'es_ES',
     })) {
       this.meta.updateTag({ property, content }, `property="${property}"`);
+    }
+    // De las imágenes subidas no se sabe el tamaño.
+    for (const side of ['width', 'height'] as const) {
+      const property = `og:image:${side}`;
+      if (own) this.meta.removeTag(`property="${property}"`);
+      else this.meta.updateTag({ property, content: IMAGE[side] }, `property="${property}"`);
     }
     let canonical = this.document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (!canonical) {

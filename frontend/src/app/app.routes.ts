@@ -12,11 +12,11 @@ export const routes: Routes = [
     path: 'sobre-mi',
     // Se carga aparte porque pinta Markdown.
     loadComponent: () => import('./pages/about/about.component').then((m) => m.AboutComponent),
-    title: 'Sobre mí · kaitzlab',
-    data: { description: 'Quién es Arkaitz Galisteo: aficiones, el servidor casero donde despliega sus proyectos y qué está buscando.' },
+    title: 'Sobre Arkaitz Galisteo · kaitzlab',
+    data: { description: 'Quién es Arkaitz Galisteo: sus aficiones y en qué anda ahora mismo.' },
   },
-  { path: 'cv', component: CvComponent, title: 'CV · kaitzlab', data: { description: 'Currículum de Arkaitz Galisteo, desarrollador frontend: experiencia, tecnologías, formación e idiomas.' } },
-  { path: 'proyectos', component: ProjectsComponent, title: 'Proyectos · kaitzlab', data: { description: 'Proyectos de Arkaitz Galisteo: aplicaciones web hechas con Angular, NestJS y otras tecnologías, con su código y demo.' } },
+  { path: 'cv', component: CvComponent, title: 'CV de Arkaitz Galisteo · kaitzlab', data: { description: 'Currículum de Arkaitz Galisteo, desarrollador de software: experiencia, tecnologías, formación e idiomas.' } },
+  { path: 'proyectos', component: ProjectsComponent, title: 'Proyectos de Arkaitz Galisteo · kaitzlab', data: { description: 'Proyectos de Arkaitz Galisteo: aplicaciones web hechas con Angular, NestJS y otras tecnologías, con su código y demo.' } },
   {
     path: 'proyectos/:slug',
     loadComponent: () => import('./pages/projects/project.component').then((m) => m.ProjectComponent),
@@ -25,7 +25,7 @@ export const routes: Routes = [
   },
   { path: 'blog', component: BlogComponent, title: 'Blog · kaitzlab', data: { description: 'Blog de Arkaitz Galisteo sobre desarrollo web: Angular, TypeScript, NestJS y lo que aprende montando sus proyectos.' } },
   { path: 'blog/:slug', loadComponent: () => import('./pages/blog/post.component').then((m) => m.PostComponent), data: { dynamic: true } },
-  { path: 'contacto', component: ContactComponent, title: 'Contacto · kaitzlab', data: { description: 'Escribe a Arkaitz Galisteo, desarrollador frontend, para hacerle una propuesta, una pregunta o simplemente saludar.' } },
+  { path: 'contacto', component: ContactComponent, title: 'Contacto · Arkaitz Galisteo', data: { description: 'Escribe a Arkaitz Galisteo, desarrollador de software, para hacerle una propuesta, una pregunta o simplemente saludar.' } },
   {
     path: 'privacidad',
     loadComponent: () => import('./pages/privacy/privacy.component').then((m) => m.PrivacyComponent),
