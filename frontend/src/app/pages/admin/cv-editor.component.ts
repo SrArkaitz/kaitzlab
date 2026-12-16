@@ -6,10 +6,11 @@ import { Draft, fromDraft, toDraft } from './cv-draft';
 import { PERFIL_FIELDS, SECTIONS } from './cv-fields';
 import { errorText } from './error-text';
 import { ItemListComponent, Notice } from './item-list.component';
+import { SkillsEditorComponent } from './skills-editor.component';
 
 @Component({
   selector: 'app-cv-editor',
-  imports: [FormsModule, ItemListComponent],
+  imports: [FormsModule, ItemListComponent, SkillsEditorComponent],
   templateUrl: './cv-editor.component.html',
   styleUrl: './editor.css',
 })

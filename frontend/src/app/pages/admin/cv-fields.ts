@@ -63,10 +63,8 @@ export const SECTIONS: Section[] = [
     key: 'habilidades',
     title: 'Habilidades',
     add: 'Añadir habilidad',
-    fields: [
-      { key: 'categoria', label: 'Categoría' },
-      { key: 'nombre', label: 'Nombre' },
-    ],
+    // Se editan por tarjetas, con skills-editor.component.ts.
+    fields: [],
     empty: { categoria: '', nombre: '' },
     name: (h) => h['nombre'],
   },

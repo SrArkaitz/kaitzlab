@@ -30,7 +30,11 @@
     </fieldset>
 
     @for (section of sections; track section.key) {
-      <app-item-list [list]="section" [items]="data.lists[section.key]" (notice)="show($event)" />
+      @if (section.key === "habilidades") {
+        <app-skills-editor [items]="data.lists.habilidades" />
+      } @else {
+        <app-item-list [list]="section" [items]="data.lists[section.key]" (notice)="show($event)" />
+      }
     }
 
     <div class="save">
