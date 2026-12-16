@@ -84,87 +84,9 @@ ul {
   align-content: start;
 }
 
-/* El PDF: A4, compacto y sin adornos de pantalla. */
+/* Al imprimir solo sale la versión para papel. */
 @media print {
-  :host {
-    gap: 5mm;
-  }
-  section {
-    gap: 2mm;
-  }
-  /* Salvo Experiencia, que es larga, ningún apartado se parte entre dos hojas. */
-  section:not(:has(article)) {
-    break-inside: avoid;
-  }
-  app-avatar,
-  app-cv-button {
+  :host:has(app-cv-print) > :not(app-cv-print) {
     display: none;
-  }
-  .intro > div {
-    gap: 1.5mm;
-  }
-  h1 {
-    font-size: 22pt;
-  }
-  h2 {
-    font-size: 13pt;
-    border-bottom: 1px solid var(--line);
-    padding-bottom: 1mm;
-    break-after: avoid;
-  }
-  h3 {
-    font-size: 11pt;
-  }
-  .role {
-    font-size: 11.5pt;
-  }
-  .summary {
-    max-width: none;
-  }
-  .links {
-    flex-direction: column;
-    gap: 0;
-  }
-  .actions {
-    margin: 0;
-  }
-  .links a {
-    display: inline;
-  }
-  .links svg {
-    display: none;
-  }
-  /* En papel no se puede pulsar: se escribe la dirección. */
-  .links a::after {
-    content: ': ' attr(href);
-  }
-  article,
-  article.card,
-  .grid .card {
-    display: grid;
-    gap: 1mm;
-    padding: 0;
-    border: 0;
-    break-inside: avoid;
-  }
-  .grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 3mm 6mm;
-  }
-  .tags {
-    gap: 0;
-  }
-  .tags li {
-    background: none;
-    padding: 0;
-    color: var(--muted);
-    font-size: 9pt;
-  }
-  .tags li:not(:last-child)::after {
-    content: '·';
-    margin-inline: 1.5mm;
-  }
-  p {
-    break-inside: avoid;
   }
 }

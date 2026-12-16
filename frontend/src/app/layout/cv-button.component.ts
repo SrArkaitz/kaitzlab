@@ -3,7 +3,7 @@ import { Component, inject, input } from '@angular/core';
 
 /**
  * El PDF lo hace el navegador: se abre su diálogo de impresión y ahí se elige "Guardar como PDF".
- * La versión para papel está en los estilos de impresión de la página CV.
+ * La versión para papel está en pages/cv/cv-print.component.ts.
  */
 @Component({
   selector: 'app-cv-button',

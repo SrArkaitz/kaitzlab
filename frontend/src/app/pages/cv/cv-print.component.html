@@ -1,0 +1,158 @@
+<div class="band">
+  <div>
+    <h1>{{ cv().perfil.nombre }}</h1>
+    <p class="role">{{ cv().perfil.titular }}</p>
+  </div>
+  <div class="contact">
+    <a class="web" href="https://kaitzlab.com">kaitzlab.com</a>
+    <a href="mailto:{{ cv().perfil.email }}">{{ cv().perfil.email }}</a>
+    <p>
+      @if (tel(); as phone) {
+        <a href="tel:{{ phone.link }}">{{ phone.text }}</a> ·
+      }
+      {{ cv().perfil.ubicacion }}
+    </p>
+    @for (link of cv().perfil.enlaces; track $index) {
+      <a [href]="link.url">{{ address(link.url) }}</a>
+    }
+  </div>
+</div>
+
+<div class="content">
+  <div class="summary">
+    @for (line of summary(); track $index) {
+      <p>{{ line }}</p>
+    }
+  </div>
+
+  @if (jobs().length) {
+    <section class="long">
+      <h2>Experiencia</h2>
+      @for (job of jobs(); track $index) {
+        <article>
+          <div class="top">
+            <h3>{{ job.puesto }} · {{ job.empresa }}</h3>
+            <span class="date">{{ period(job.inicio, job.fin) }}</span>
+          </div>
+          @if (job.ubicacion) {
+            <p class="muted">{{ job.ubicacion }}</p>
+          }
+          <ul class="dots">
+            @for (line of lines(job.descripcion); track $index) {
+              <li>{{ line }}</li>
+            }
+          </ul>
+          @if (job.tecnologias.length) {
+            <ul class="tags">
+              @for (tag of job.tecnologias; track $index) {
+                <li>{{ tag }}</li>
+              }
+            </ul>
+          }
+        </article>
+      }
+    </section>
+  }
+
+  @if (projects().length) {
+    <section>
+      <h2>Proyectos propios</h2>
+      <div class="two">
+        @for (project of projects(); track project.slug) {
+          <article>
+            <h3>{{ project.titulo }}</h3>
+            <p>{{ project.resumen }}</p>
+            <!-- Sin enlace propio, su ficha en la web. -->
+            @let url = project.urlDemo || "https://kaitzlab.com/proyectos/" + project.slug;
+            <a class="date" [href]="url">{{ address(url) }}</a>
+            <ul class="tags">
+              @for (tag of project.tecnologias; track $index) {
+                <li>{{ tag }}</li>
+              }
+            </ul>
+          </article>
+        }
+      </div>
+    </section>
+  }
+
+  @if (skills().length) {
+    <section>
+      <h2>Habilidades</h2>
+      <div class="two">
+        @for (group of skills(); track group.category) {
+          <article>
+            <h3>{{ group.category }}</h3>
+            <ul class="tags">
+              @for (name of group.names; track $index) {
+                <li>{{ name }}</li>
+              }
+            </ul>
+          </article>
+        }
+      </div>
+    </section>
+  }
+
+  @if (cv().formacion.length) {
+    <section>
+      <h2>Formación</h2>
+      @for (item of cv().formacion; track $index) {
+        <div>
+          <div class="top">
+            <strong>{{ item.titulo }}</strong>
+            <span class="date">{{ item.inicio }} – {{ item.fin ?? "Actualidad" }}</span>
+          </div>
+          <p class="muted">{{ item.centro }}</p>
+        </div>
+      }
+    </section>
+  }
+
+  <div class="two">
+    @if (cv().certificaciones.length) {
+      <section>
+        <h2>Certificaciones</h2>
+        <ul class="dots">
+          @for (item of cv().certificaciones; track $index) {
+            <li>
+              {{ item.nombre }}
+              <span class="muted">
+                @if (item.centro) {
+                  · {{ item.centro }}
+                }
+                @if (item.anio) {
+                  · {{ item.anio }}
+                }
+              </span>
+            </li>
+          }
+        </ul>
+      </section>
+    }
+    @if (cv().idiomas.length) {
+      <section>
+        <h2>Idiomas</h2>
+        <ul class="dots">
+          @for (item of cv().idiomas; track $index) {
+            <li><strong>{{ item.nombre }}</strong>: {{ item.nivel }}</li>
+          }
+        </ul>
+      </section>
+    }
+  </div>
+
+  @if (otherJobs().length) {
+    <section>
+      <h2>Otras experiencias</h2>
+      <ul class="dots">
+        @for (job of otherJobs(); track $index) {
+          <li class="top">
+            <span><strong>{{ job.puesto }}</strong> · {{ job.empresa }}</span>
+            <span class="date">{{ period(job.inicio, job.fin) }}</span>
+          </li>
+        }
+      </ul>
+    </section>
+  }
+</div>

@@ -1,4 +1,5 @@
 @if (cv(); as data) {
+  <app-cv-print [cv]="data" />
   <section class="intro">
     <div>
       <h1>{{ data.perfil.nombre }}</h1>
@@ -19,7 +20,7 @@
                 @if (icon(link.url); as path) {
                   <svg viewBox="0 0 16 16" aria-hidden="true"><path [attr.d]="path" /></svg>
                 }
-                <span>{{ link.nombre }}</span></a>
+                {{ link.nombre }}</a>
             </li>
           }
         </ul>
