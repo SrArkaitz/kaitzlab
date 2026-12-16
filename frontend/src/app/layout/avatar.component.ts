@@ -4,12 +4,13 @@ import { Component, computed, input } from '@angular/core';
 const PHOTOS = {
   /** Si cambia, hay que rehacer también og.png. */
   principal: { src: '/arkaitz.webp', r: 258, height: 584 },
-  monte: { src: '/arkaitz-monte.webp', r: 330, height: 740 },
+  monte: { src: '/arkaitz-monte.webp?v=2', r: 330, height: 740 },
 };
 
 /**
  * Foto sin fondo sobre un círculo que cambia con el modo claro y oscuro; la cabeza sobresale por arriba.
  * Las imágenes de public/ ya vienen recortadas a la forma del círculo.
+ * Si se cambia una, subir su ?v= para que no salga la anterior guardada en caché.
  */
 @Component({
   selector: 'app-avatar',
