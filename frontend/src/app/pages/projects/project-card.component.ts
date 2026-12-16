@@ -34,6 +34,7 @@ import type { ProyectoResumen } from '@kaitzlab/shared';
       width: 100%;
       aspect-ratio: 16 / 10;
       object-fit: cover;
+      box-shadow: 0 0 0 1px var(--photo-line);
       border-radius: 16px;
     }
     h3 {

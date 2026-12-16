@@ -2,17 +2,24 @@
 @import '@fontsource/nunito-sans/400.css';
 @import '@fontsource/nunito-sans/700.css';
 
-/* Paleta "Naranja": naranja y azul marino. Oscuro por defecto; claro si la persona lo elige. */
+/*
+ * Paleta "Naranja": naranja y azul marino. Oscuro por defecto; claro si la persona lo elige.
+ * --accent: enlaces y títulos. --fill: fondo de los botones (con --on-fill encima).
+ * --field: borde de las casillas. --photo-line: borde de las fotos de las tarjetas, solo en claro.
+ */
 :root {
   --bg: #0c1630;
   --surface: #142247;
   --ink: #f4f1ee;
   --muted: #a8b2d1;
   --accent: #ff9a3d;
-  --on-accent: #0c1630;
+  --fill: #ff9a3d;
+  --on-fill: #0c1630;
   --second: #ffc078;
   --soft: #263766;
   --line: #2a3a66;
+  --field: #2a3a66;
+  --photo-line: transparent;
   --danger: #ffb4ab;
   --radius: 26px;
   --display: 'Fredoka', system-ui, sans-serif;
@@ -26,10 +33,13 @@
   --ink: #0f1f45;
   --muted: #55607d;
   --accent: #b9500a;
-  --on-accent: #ffffff;
+  --fill: #ff8a1f;
+  --on-fill: #0f1f45;
   --second: #ff8a1f;
   --soft: #ffe4cc;
   --line: #f0dcc9;
+  --field: #9c8571;
+  --photo-line: #e3c9b0;
   --danger: #b3261e;
   color-scheme: light;
 }
@@ -115,8 +125,9 @@ a {
 }
 
 .btn-main {
-  background: var(--accent);
-  color: var(--on-accent);
+  background: var(--fill);
+  border-color: var(--fill);
+  color: var(--on-fill);
 }
 
 .card {

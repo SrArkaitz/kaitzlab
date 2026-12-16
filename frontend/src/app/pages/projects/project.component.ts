@@ -141,8 +141,8 @@ import { ProjectsService } from '../../core/projects.service';
         color 0.2s;
     }
     .close:hover {
-      background: var(--accent);
-      color: var(--on-accent);
+      background: var(--fill);
+      color: var(--on-fill);
       transform: rotate(90deg) scale(1.15);
     }
     .close:active {

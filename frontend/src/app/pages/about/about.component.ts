@@ -77,6 +77,7 @@ import { AvatarComponent } from '../../layout/avatar.component';
       width: 100%;
       aspect-ratio: 16 / 10;
       object-fit: cover;
+      box-shadow: 0 0 0 1px var(--photo-line);
       border-radius: 16px;
     }
     article h3 {

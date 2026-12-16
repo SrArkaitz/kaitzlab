@@ -60,9 +60,9 @@ h2.eyebrow {
   transform: translateY(-3px);
 }
 .way.main {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--on-accent);
+  background: var(--fill);
+  border-color: var(--fill);
+  color: var(--on-fill);
 }
 .way.main .eyebrow {
   color: inherit;
@@ -112,7 +112,7 @@ textarea {
   width: 100%;
   padding: 0.6rem 0.8rem;
   border-radius: 14px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--field);
   background: var(--bg);
   color: var(--ink);
 }

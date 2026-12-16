@@ -93,8 +93,8 @@ import { PostCardComponent } from './post-card.component';
       padding: 0.2rem 0.9rem;
     }
     .chip.on {
-      background: var(--accent);
-      color: var(--on-accent);
+      background: var(--fill);
+      color: var(--on-fill);
     }
   `,
 })

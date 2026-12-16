@@ -38,6 +38,7 @@ import { longDate } from '../../core/dates';
       min-width: 0;
       aspect-ratio: 16 / 10;
       object-fit: cover;
+      box-shadow: 0 0 0 1px var(--photo-line);
       border-radius: 16px;
       align-self: start;
     }
