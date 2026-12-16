@@ -69,6 +69,7 @@
         </div>
         <div #turnstile></div>
         <button class="btn btn-main" [disabled]="busy() || !ready()">{{ busy() ? "Enviando…" : "Enviar mensaje" }}</button>
+        <p class="note">Usaré tus datos solo para responderte. <a routerLink="/privacidad">Privacidad</a></p>
         <p class="error" role="alert">{{ error() }}</p>
       </form>
     }

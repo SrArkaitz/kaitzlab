@@ -142,7 +142,7 @@ Prisma no admite campos de lista en SQLite: `tecnologías[]` e `imágenes[]` se 
 - Antispam: **Cloudflare Turnstile** (verificado en el backend) + límite de envíos por IP.
 - El mensaje se guarda en la base de datos y se envía un correo de aviso a Arkaitz por SMTP (cualquier proveedor, se configura con variables de entorno).
 - Sin claves de Turnstile o sin SMTP el formulario sigue funcionando. Además del límite por IP (5 por hora) hay un campo trampa contra bots y un tope total.
-- En el panel los mensajes se pueden marcar como leídos y borrar.
+- En el panel los mensajes se pueden marcar como leídos y borrar. Al cumplir un año se borran solos.
 
 ### Blog
 - Markdown renderizado en el servidor (SSR) con resaltado de sintaxis para el código.

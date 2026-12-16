@@ -3,6 +3,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { afterNextRender, Component, computed, DestroyRef, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule, NgForm } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 import { catchError, firstValueFrom, of } from 'rxjs';
 import { ContactService } from '../../core/contact.service';
 import { CvService } from '../../core/cv.service';
@@ -11,7 +12,7 @@ import { loadTurnstile } from './turnstile';
 
 @Component({
   selector: 'app-contact',
-  imports: [FormsModule],
+  imports: [FormsModule, RouterLink],
   templateUrl: './contact.component.html',
   styleUrl: './contact.component.css',
 })

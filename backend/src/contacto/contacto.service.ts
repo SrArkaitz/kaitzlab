@@ -1,4 +1,5 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { Injectable, Logger, NotFoundException, OnApplicationBootstrap } from '@nestjs/common';
+import { Cron } from '@nestjs/schedule';
 import type { Mensaje } from '@kaitzlab/shared';
 import { RateLimiter } from '../common/rate-limiter';
 import { asObject, emailField, requiredText } from '../common/validation';
@@ -9,7 +10,8 @@ import { TurnstileService } from './turnstile.service';
 const HOUR = 60 * 60_000;
 
 @Injectable()
-export class ContactoService {
+export class ContactoService implements OnApplicationBootstrap {
+  private readonly logger = new Logger(ContactoService.name);
   private readonly byIp = new RateLimiter(5, HOUR);
   /** Tope total, por si el spam llega desde muchas IP. */
   private readonly overall = new RateLimiter(60, HOUR);
@@ -19,6 +21,23 @@ export class ContactoService {
     private readonly turnstile: TurnstileService,
     private readonly mail: MailService,
   ) {}
+
+  async onApplicationBootstrap() {
+    await this.removeOld();
+  }
+
+  /** La página de privacidad promete que los mensajes se guardan un año como máximo. Va antes de la copia de las 03:30. */
+  @Cron('0 0 3 * * *', { timeZone: process.env.TZ || 'Europe/Madrid' })
+  async removeOld(): Promise<void> {
+    const limit = new Date();
+    limit.setFullYear(limit.getFullYear() - 1);
+    try {
+      const { count } = await this.prisma.mensaje.deleteMany({ where: { recibidoEn: { lt: limit } } });
+      if (count) this.logger.log(`Mensajes de más de un año borrados: ${count}`);
+    } catch (err) {
+      this.logger.error(`No se pudieron borrar los mensajes antiguos: ${(err as Error).message}`);
+    }
+  }
 
   async send(body: unknown, ip: string): Promise<void> {
     const b = asObject(body);

@@ -31,8 +31,16 @@ export class RateLimiter {
 
   hit(key: string): void {
     const entry = this.current(key);
-    if (entry) entry.count++;
-    else this.entries.set(key, { count: 1, resetAt: Date.now() + this.windowMs });
+    if (entry) {
+      entry.count++;
+      return;
+    }
+    const created = { count: 1, resetAt: Date.now() + this.windowMs };
+    this.entries.set(key, created);
+    // La clave suele ser una IP: no se recuerda más de lo necesario (lo dice la página de privacidad).
+    setTimeout(() => {
+      if (this.entries.get(key) === created) this.entries.delete(key);
+    }, this.windowMs).unref();
   }
 
   reset(key: string): void {

@@ -129,6 +129,10 @@ button {
   position: absolute;
   left: -9999px;
 }
+.note {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
 .error {
   color: var(--danger);
 }
