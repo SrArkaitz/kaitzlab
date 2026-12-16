@@ -59,6 +59,18 @@ import { AvatarComponent } from '../../layout/avatar.component';
     }
     app-avatar {
       width: min(180px, 40vw);
+      transition: transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1);
+    }
+    /* Igual que en la portada. */
+    app-avatar:hover {
+      transform: rotate(6deg) scale(1.05);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      app-avatar,
+      app-avatar:hover {
+        transition: none;
+        transform: none;
+      }
     }
     h1 {
       font-size: clamp(2.2rem, 6vw, 3.2rem);
