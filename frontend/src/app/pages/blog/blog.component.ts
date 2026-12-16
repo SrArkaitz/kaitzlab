@@ -2,13 +2,12 @@ import { Component, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { catchError, forkJoin, map, of, switchMap } from 'rxjs';
-import { BuildingComponent } from '../../layout/building.component';
 import { PostsService } from '../../core/posts.service';
 import { PostCardComponent } from './post-card.component';
 
 @Component({
   selector: 'app-blog',
-  imports: [RouterLink, PostCardComponent, BuildingComponent],
+  imports: [RouterLink, PostCardComponent],
   template: `
     @if (view(); as data) {
       @let empty = !data.tag && data.page.pagina === 1 && !data.page.posts.length;
@@ -30,11 +29,8 @@ import { PostCardComponent } from './post-card.component';
         <app-post-card [post]="post" />
       } @empty {
         @if (empty) {
-          <div class="building">
-            <app-building />
-            <p><strong>En construcción</strong></p>
-            <p>Estoy preparando las primeras entradas. Vuelve pronto.</p>
-          </div>
+          <p>Todavía no hay entradas.</p>
+          <p><a class="btn" routerLink="/proyectos">Ver mis proyectos</a></p>
         } @else {
           <p>{{ data.tag ? "No hay entradas con esa etiqueta." : "No hay entradas en esta página." }}</p>
         }
@@ -74,16 +70,6 @@ import { PostCardComponent } from './post-card.component';
     }
     .pages {
       align-items: center;
-    }
-    .building {
-      display: grid;
-      justify-items: center;
-      gap: 0.5rem;
-      padding-block: 2rem;
-      text-align: center;
-    }
-    .building strong {
-      font: 600 1.6rem var(--display);
     }
     .chip {
       background: var(--soft);

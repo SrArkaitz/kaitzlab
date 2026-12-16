@@ -15,7 +15,9 @@ import { ThemeToggleComponent } from './layout/theme-toggle.component';
         <a routerLink="/sobre-mi" routerLinkActive="active" ariaCurrentWhenActive="page">Sobre mí</a>
         <a routerLink="/cv" routerLinkActive="active" ariaCurrentWhenActive="page">CV</a>
         <a routerLink="/proyectos" routerLinkActive="active" ariaCurrentWhenActive="page">Proyectos</a>
-        <a routerLink="/blog" routerLinkActive="active" ariaCurrentWhenActive="page">Blog</a>
+        @if (hasPosts()) {
+          <a routerLink="/blog" routerLinkActive="active" ariaCurrentWhenActive="page">Blog</a>
+        }
         <a routerLink="/contacto" routerLinkActive="active" ariaCurrentWhenActive="page">Contacto</a>
       </nav>
       <app-theme-toggle />
@@ -225,7 +227,7 @@ import { ThemeToggleComponent } from './layout/theme-toggle.component';
   `,
 })
 export class AppComponent {
-  /** El RSS es del blog: sin entradas no se enlaza. */
+  /** Mientras no haya entradas publicadas no se enlazan ni el blog ni su RSS. */
   readonly hasPosts = toSignal(
     inject(PostsService)
       .list('', 1)
