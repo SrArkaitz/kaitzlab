@@ -186,4 +186,4 @@ Prisma no admite campos de lista en SQLite: `tecnologías[]` e `imágenes[]` se 
 - [ ] **Proveedor de correo:** el código admite cualquier SMTP; falta elegir uno y configurarlo al desplegar.
 - [ ] **Librería para el PDF:** plantilla HTML renderizada con un navegador sin cabeza (más bonita, más pesada en Docker) o librería de PDF por código (más ligera).
 - [x] **Raíz de kaitzlab.com:** libre.
-- [x] **Foto:** de momento un avatar ilustrado; más adelante, foto.
+- [x] **Foto:** foto real sin fondo, sobre un círculo de color.

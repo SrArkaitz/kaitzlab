@@ -5,7 +5,7 @@ import { ActivatedRouteSnapshot, RouterStateSnapshot, TitleStrategy } from '@ang
 
 const SITE = 'https://kaitzlab.com';
 /** Al cambiar la imagen hay que subir el número: WhatsApp y LinkedIn guardan la anterior por su dirección. */
-const IMAGE = { url: `${SITE}/og.png?v=2`, width: '1200', height: '630', alt: 'Arkaitz Galisteo, desarrollador de software' };
+const IMAGE = { url: `${SITE}/og.png?v=3`, width: '1200', height: '630', alt: 'Arkaitz Galisteo, desarrollador de software' };
 const DESCRIPTION = 'Web personal de Arkaitz Galisteo, desarrollador de software. Aquí puedes ver sus proyectos y su experiencia, y conocerle un poco mejor.';
 
 export interface PageMeta {
