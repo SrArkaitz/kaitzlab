@@ -2,6 +2,7 @@ import { Component, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { catchError, map, of } from 'rxjs';
+import { LeisureService } from './core/leisure.service';
 import { PostsService } from './core/posts.service';
 import { ThemeToggleComponent } from './layout/theme-toggle.component';
 
@@ -17,6 +18,9 @@ import { ThemeToggleComponent } from './layout/theme-toggle.component';
         <a routerLink="/proyectos" routerLinkActive="active" ariaCurrentWhenActive="page">Proyectos</a>
         @if (hasPosts()) {
           <a routerLink="/blog" routerLinkActive="active" ariaCurrentWhenActive="page">Blog</a>
+        }
+        @if (hasLeisure()) {
+          <a routerLink="/ocio" routerLinkActive="active" ariaCurrentWhenActive="page">Ocio</a>
         }
         <a routerLink="/contacto" routerLinkActive="active" ariaCurrentWhenActive="page">Contacto</a>
       </nav>
@@ -235,6 +239,14 @@ export class AppComponent {
         map((page) => page.posts.length > 0),
         catchError(() => of(false)),
       ),
+    { initialValue: false },
+  );
+
+  /** Igual con Ocio: sale al publicar la primera tarjeta. */
+  readonly hasLeisure = toSignal(
+    inject(LeisureService)
+      .any()
+      .pipe(catchError(() => of(false))),
     { initialValue: false },
   );
 

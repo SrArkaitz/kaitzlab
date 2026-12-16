@@ -1,0 +1,106 @@
+@if (draft(); as item) {
+  <form (ngSubmit)="save()">
+    <button type="button" (click)="close()">← Volver a la lista</button>
+
+    <fieldset class="card">
+      <legend>{{ item.id === null ? "Tarjeta nueva" : "Editar tarjeta" }}</legend>
+      <label>Título <input name="titulo" [(ngModel)]="item.titulo" /></label>
+      <label>
+        Dirección (/ocio/…)
+        <input name="slug" [(ngModel)]="item.slug" placeholder="Se crea a partir del título" />
+      </label>
+      <label>
+        Tipo
+        <select name="tipo" [(ngModel)]="item.tipo">
+          @for (type of types; track type[0]) {
+            <option [ngValue]="type[0]">{{ type[1] }}</option>
+          }
+        </select>
+      </label>
+      <label>
+        Opinión
+        <select name="opinion" [(ngModel)]="item.opinion">
+          <option ngValue="">Sin opinión</option>
+          @for (opinion of opinions; track opinion[0]) {
+            <option [ngValue]="opinion[0]">{{ opinion[1] }}</option>
+          }
+        </select>
+      </label>
+      <label class="wide">Dato corto (opcional) <input name="dato" [(ngModel)]="item.dato" placeholder="Jugando ahora, 6 km · 400 m de subida, En Netflix…" /></label>
+      <label class="wide">Resumen (una o dos frases) <textarea rows="2" name="resumen" [(ngModel)]="item.resumen"></textarea></label>
+
+      <div class="wide">
+        <label>
+          Texto largo (opcional, en Markdown). Si lo rellenas, la tarjeta se abre en su propia página
+          <textarea rows="14" name="contenido" [(ngModel)]="item.contenido" [hidden]="preview()"></textarea>
+        </label>
+        @if (preview()) {
+          <div class="markdown" [innerHTML]="item.contenido | markdown"></div>
+        }
+        <div class="row">
+          <button type="button" (click)="preview.set(!preview())">{{ preview() ? "Seguir escribiendo" : "Vista previa" }}</button>
+        </div>
+      </div>
+
+      <label><span><input type="checkbox" name="publicado" [(ngModel)]="item.publicado" /> Publicado</span></label>
+    </fieldset>
+
+    <fieldset class="card">
+      <legend>Fotos</legend>
+      <p class="wide">Sin fotos sale un dibujo según el tipo. Con más de una, la tarjeta se abre en su propia página.</p>
+      @for (image of item.imagenes; track image.archivo; let i = $index, first = $first) {
+        <div>
+          <img class="thumb" [src]="'/api/imagenes/' + image.archivo" alt="" />
+          <label>
+            {{ first ? "Portada. Descripción" : "Descripción" }}
+            <input [name]="'alt-' + image.archivo" [(ngModel)]="image.alt" />
+          </label>
+          <div class="row">
+            <button type="button" [disabled]="first" (click)="makeCover(item.imagenes, i)">Usar de portada</button>
+            <button type="button" (click)="removeImage(item.imagenes, i)">Quitar</button>
+          </div>
+        </div>
+      }
+      <label class="wide">
+        Añadir fotos
+        <input type="file" accept="image/*" multiple #files (change)="upload(files)" />
+      </label>
+    </fieldset>
+
+    <div class="save">
+      <button class="btn btn-main" [disabled]="busy()">Guardar tarjeta</button>
+      <p role="status" [class.error]="failed()" [class.done]="done()" (animationend)="message.set('')">{{ message() }}</p>
+    </div>
+  </form>
+} @else {
+  <div class="list">
+    <button type="button" class="btn btn-main" (click)="create()">Nueva tarjeta</button>
+    <div class="cards">
+      @for (item of items(); track item.id; let i = $index, first = $first, last = $last) {
+        <div class="card">
+          @if (item.imagenes[0]; as cover) {
+            <img class="thumb" [src]="'/api/imagenes/' + cover.archivo" alt="" loading="lazy" />
+          }
+          <strong>{{ item.titulo }}</strong>
+          <ul class="tags">
+            <li>{{ item.publicado ? "Publicado" : "Borrador" }}</li>
+            <li>{{ names[item.tipo] }}</li>
+          </ul>
+          <div class="row">
+            <button type="button" (click)="edit(item)">Editar</button>
+            <button type="button" [disabled]="busy()" (click)="remove(item)">Borrar</button>
+          </div>
+          <div class="row">
+            <button type="button" [disabled]="first || busy()" (click)="move(i, -1)" aria-label="Mover antes" title="Mover antes">←</button>
+            <button type="button" [disabled]="last || busy()" (click)="move(i, 1)" aria-label="Mover después" title="Mover después">→</button>
+          </div>
+        </div>
+      } @empty {
+        @if (items()) {
+          <p>Todavía no hay ninguna tarjeta.</p>
+        }
+      }
+    </div>
+    <p role="status" [class.error]="failed()">{{ message() }}</p>
+  </div>
+}

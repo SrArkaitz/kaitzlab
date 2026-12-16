@@ -1,15 +1,16 @@
-import { Component, ElementRef, inject, RESPONSE_INIT, signal, viewChild } from '@angular/core';
+import { Component, inject, RESPONSE_INIT } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Seo } from '../../core/seo';
-import type { ImagenProyecto, Proyecto } from '@kaitzlab/shared';
+import type { Proyecto } from '@kaitzlab/shared';
 import { catchError, map, of, switchMap, tap } from 'rxjs';
 import { MarkdownPipe } from '../../core/markdown';
 import { ProjectsService } from '../../core/projects.service';
+import { PhotosComponent } from '../../layout/photos.component';
 
 @Component({
   selector: 'app-project',
-  imports: [RouterLink, MarkdownPipe],
+  imports: [RouterLink, MarkdownPipe, PhotosComponent],
   template: `
     <a routerLink="/proyectos">← Proyectos</a>
     @if (project(); as item) {
@@ -33,26 +34,13 @@ import { ProjectsService } from '../../core/projects.service';
           <div class="markdown" [innerHTML]="item.contenido | markdown"></div>
         }
         @if (item.imagenes.length) {
-          <div class="photos">
-            @for (image of item.imagenes; track image.archivo) {
-              <button type="button" [attr.aria-label]="'Ampliar la imagen' + (image.alt ? ': ' + image.alt : '')" (click)="enlarge(image)">
-                <img [src]="'/api/imagenes/' + image.archivo" [alt]="image.alt" loading="lazy" />
-              </button>
-            }
-          </div>
+          <app-photos [images]="item.imagenes" />
         }
       </div>
     } @else if (project() === null) {
       <h1>Proyecto no encontrado</h1>
       <p>No existe o ya no está publicado.</p>
     }
-    <!-- Se cierra con Escape, con el botón o pulsando en cualquier sitio. -->
-    <dialog #viewer aria-label="Imagen ampliada" (click)="viewer.close()" (close)="large.set(null)">
-      @if (large(); as image) {
-        <img [src]="'/api/imagenes/' + image.archivo" [alt]="image.alt" />
-      }
-      <button type="button" class="close" aria-label="Cerrar">×</button>
-    </dialog>
   `,
   styles: `
     :host {
@@ -79,82 +67,10 @@ import { ProjectsService } from '../../core/projects.service';
       width: 100%;
       min-width: 0;
     }
-    .photos {
-      display: grid;
-      gap: 1.25rem;
-      align-content: start;
-      justify-items: start;
-      min-width: 0;
-    }
-    .photos button {
-      padding: 0;
-      border: 0;
-      background: none;
-      border-radius: var(--radius);
-      cursor: zoom-in;
-    }
-    .photos img {
-      display: block;
-      max-width: 100%;
-      height: auto;
-      border-radius: var(--radius);
-      border: 1px solid var(--line);
-    }
     @media (min-width: 48rem) {
       .columns {
         grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
         margin-top: 1rem;
-      }
-    }
-    dialog {
-      max-width: none;
-      max-height: none;
-      padding: 0;
-      border: 0;
-      background: none;
-      cursor: zoom-out;
-    }
-    dialog::backdrop {
-      background: rgb(0 0 0 / 0.8);
-    }
-    dialog img {
-      display: block;
-      max-width: calc(100vw - 2rem);
-      max-height: calc(100dvh - 2rem);
-      border-radius: 16px;
-    }
-    .close {
-      position: absolute;
-      top: 0.75rem;
-      right: 0.75rem;
-      width: 2.75rem;
-      height: 2.75rem;
-      border: 0;
-      border-radius: 50%;
-      background: rgb(0 0 0 / 0.7);
-      color: #fff;
-      font: 700 1.5rem/1 var(--body);
-      cursor: pointer;
-      transition:
-        transform 0.2s,
-        background-color 0.2s,
-        color 0.2s;
-    }
-    .close:hover {
-      background: var(--fill);
-      color: var(--on-fill);
-      transform: rotate(90deg) scale(1.15);
-    }
-    .close:active {
-      transform: rotate(90deg) scale(0.95);
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .close {
-        transition: none;
-      }
-      .close:hover,
-      .close:active {
-        transform: none;
       }
     }
   `,
@@ -173,15 +89,6 @@ export class ProjectComponent {
       tap((project) => this.describe(project)),
     ),
   );
-
-  /** La imagen que se está viendo en grande. */
-  readonly large = signal<ImagenProyecto | null>(null);
-  private readonly viewer = viewChild.required<ElementRef<HTMLDialogElement>>('viewer');
-
-  enlarge(image: ImagenProyecto) {
-    this.large.set(image);
-    this.viewer().nativeElement.showModal();
-  }
 
   private describe(project: Proyecto | null) {
     if (!project) {

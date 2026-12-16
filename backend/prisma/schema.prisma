@@ -148,6 +148,30 @@ model Etiqueta {
   posts  Post[]
 }
 
+// ---------- Ocio ----------
+
+/// Videojuegos, viajes, montes, series y películas
+model Ocio {
+  id            Int      @id @default(autoincrement())
+  slug          String   @unique
+  /// juego, viaje, monte, serie o peli
+  tipo          String
+  titulo        String
+  resumen       String
+  /// Dato corto junto al tipo: "Jugando ahora", "6 km · 400 m de subida"…
+  dato          String?
+  /// muy-bueno, bueno, regular o aburrido
+  opinion       String?
+  /// Markdown
+  contenido     String
+  /// [{ archivo, alt }]; la primera es la portada
+  imagenes      Json
+  publicado     Boolean  @default(false)
+  orden         Int
+  creadoEn      DateTime @default(now())
+  actualizadoEn DateTime @updatedAt
+}
+
 // ---------- Contacto ----------
 
 model Mensaje {

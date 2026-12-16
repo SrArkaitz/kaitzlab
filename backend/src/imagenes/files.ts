@@ -2,6 +2,8 @@ import { BadRequestException } from '@nestjs/common';
 import { randomBytes } from 'crypto';
 import { unlink } from 'fs/promises';
 import { dirname, join, resolve } from 'path';
+import type { ImagenProyecto } from '@kaitzlab/shared';
+import { asList, asObject, optionalText, requiredText } from '../common/validation';
 import { databaseFile } from '../prisma/prisma.service';
 
 /** Carpeta de las imágenes: IMAGES_DIR o, por defecto, "images" junto a la base de datos (mismo volumen). */
@@ -21,6 +23,15 @@ export function imageExtension(data: Buffer): 'jpg' | 'png' | 'webp' {
   if (data.length > 12 && data.toString('ascii', 0, 4) === 'RIFF' && data.toString('ascii', 8, 12) === 'WEBP') return 'webp';
   throw new BadRequestException('La imagen tiene que ser JPG, PNG o WebP');
 }
+
+/** Lista de imágenes ya subidas, con su descripción. */
+export const readImages = (value: unknown): ImagenProyecto[] =>
+  asList(value, 'Imágenes', 20).map((item, i) => {
+    const img = asObject(item, `Imagen ${i + 1}`);
+    const archivo = requiredText(img['archivo'], `Imagen ${i + 1}`, 40);
+    if (!IMAGE_FILE_RE.test(archivo)) throw new BadRequestException(`Imagen ${i + 1}: archivo no válido`);
+    return { archivo, alt: optionalText(img['alt'], `Imagen ${i + 1}: descripción`, 200) ?? '' };
+  });
 
 /** Imágenes subidas que aparecen en un texto en Markdown. */
 export const imageNames = (text: string): string[] =>

@@ -141,6 +141,42 @@ export interface Proyecto extends ProyectoInput {
   id: number;
 }
 
+export type TipoOcio = 'juego' | 'viaje' | 'monte' | 'serie' | 'peli';
+
+export type Opinion = 'muy-bueno' | 'bueno' | 'regular' | 'aburrido';
+
+/** Tarjeta de la página "Ocio". */
+export interface OcioResumen {
+  slug: string;
+  tipo: TipoOcio;
+  titulo: string;
+  resumen: string;
+  /** Dato corto junto al tipo: "Jugando ahora", "6 km · 400 m de subida"… */
+  dato: string | null;
+  opinion: Opinion | null;
+  /** La primera imagen. Sin ella se muestra un dibujo según el tipo. */
+  portada: ImagenProyecto | null;
+  /** Tiene texto largo o más fotos, así que se abre en su propia página. */
+  conPagina: boolean;
+}
+
+export interface OcioInput {
+  slug: string;
+  tipo: TipoOcio;
+  titulo: string;
+  resumen: string;
+  dato: string | null;
+  opinion: Opinion | null;
+  /** Markdown */
+  contenido: string;
+  imagenes: ImagenProyecto[];
+  publicado: boolean;
+}
+
+export interface Ocio extends OcioInput {
+  id: number;
+}
+
 export interface Etiqueta {
   nombre: string;
   slug: string;

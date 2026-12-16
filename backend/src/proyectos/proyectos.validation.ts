@@ -1,7 +1,7 @@
 import { BadRequestException } from '@nestjs/common';
 import type { ProyectoInput } from '@kaitzlab/shared';
 import { asList, asObject, optionalText, requiredText, SLUG_RE, slugify, webUrl } from '../common/validation';
-import { IMAGE_FILE_RE } from '../imagenes/files';
+import { readImages } from '../imagenes/files';
 
 export function readProyecto(body: unknown): ProyectoInput {
   const b = asObject(body);
@@ -17,12 +17,7 @@ export function readProyecto(body: unknown): ProyectoInput {
     urlRepo: b['urlRepo'] ? webUrl(b['urlRepo'], 'Repositorio') : null,
     urlDemo: b['urlDemo'] ? webUrl(b['urlDemo'], 'Demo') : null,
     urlTexto: optionalText(b['urlTexto'], 'Texto del enlace', 40),
-    imagenes: asList(b['imagenes'], 'Imágenes', 20).map((item, i) => {
-      const img = asObject(item, `Imagen ${i + 1}`);
-      const archivo = requiredText(img['archivo'], `Imagen ${i + 1}`, 40);
-      if (!IMAGE_FILE_RE.test(archivo)) throw new BadRequestException(`Imagen ${i + 1}: archivo no válido`);
-      return { archivo, alt: optionalText(img['alt'], `Imagen ${i + 1}: descripción`, 200) ?? '' };
-    }),
+    imagenes: readImages(b['imagenes']),
     destacado: b['destacado'] === true,
     juego: b['juego'] === true,
     publicado: b['publicado'] === true,

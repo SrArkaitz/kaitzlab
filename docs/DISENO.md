@@ -69,6 +69,8 @@ kaitzlab/              # npm workspaces, un único package-lock.json (como gesti
 | `/proyectos/:slug` | Detalle: descripción, capturas, tecnologías, enlaces a GitHub y demo |
 | `/blog` | Listado de posts, filtrable por etiqueta |
 | `/blog/:slug` | Post completo |
+| `/ocio` | Videojuegos, viajes, montes, series y pelis (tarjetas con filtros) |
+| `/ocio/:slug` | Detalle, solo si la tarjeta tiene texto largo o más de una foto |
 | `/contacto` | Formulario de contacto (también accesible desde la portada) |
 | `/privacidad` | Qué datos se recogen y para qué (enlazada en el pie) |
 | `/cv.pdf` | PDF del CV generado |
@@ -78,6 +80,7 @@ kaitzlab/              # npm workspaces, un único package-lock.json (como gesti
 
 - **Posts:** crear, editar, publicar/despublicar, borrar. Editor Markdown con vista previa. Etiquetas e imagen de portada.
 - **Proyectos:** crear, editar, ordenar, marcar como destacado o como juego, subir capturas.
+- **Ocio:** crear, editar, ordenar, dar una opinión (muy bueno, bueno, regular, aburrido) y subir fotos. La pestaña del menú sale al publicar la primera tarjeta.
 - **CV:** editar perfil, experiencias, formación y habilidades. Regenerar el PDF.
 - **Sobre mí:** editar el texto y las tarjetas de aficiones. Se guarda aparte del CV.
 - **Mensajes:** ver los mensajes recibidos por el formulario y marcarlos como leídos.
@@ -92,6 +95,9 @@ Habilidad      nombre, categoría (frontend, backend, devops…), orden
 
 Proyecto       slug, titulo, resumen, contenido (Markdown), tecnologías[], urlRepo, urlDemo,
                imágenes[], destacado, juego, orden, publicado, creadoEn, actualizadoEn
+
+Ocio           slug, tipo (juego, viaje, monte, serie, peli), titulo, resumen, dato, opinion,
+               contenido (Markdown), imágenes[], orden, publicado, creadoEn, actualizadoEn
 
 Post           slug, titulo, resumen, contenido (Markdown), imagenPortada, etiquetas[],
                estado (borrador | publicado), publicadoEn, creadoEn, actualizadoEn
@@ -111,6 +117,7 @@ Prisma no admite campos de lista en SQLite: `tecnologías[]` e `imágenes[]` se 
 **Pública**
 - `GET /api/cv` (todo el CV agrupado, con el perfil)
 - `GET /api/proyectos`, `GET /api/proyectos/:slug`
+- `GET /api/ocio`, `GET /api/ocio/:slug`
 - `GET /api/posts?etiqueta=&pagina=`, `GET /api/posts/:slug`, `GET /api/etiquetas`
 - `POST /api/contacto`
 - `GET /cv.pdf` (fuera de `/api`: es el enlace público)
@@ -120,8 +127,8 @@ Prisma no admite campos de lista en SQLite: `tecnologías[]` e `imágenes[]` se 
 - `POST /api/auth/login`, `POST /api/auth/logout`, `GET /api/auth/me`
 - `PUT /api/admin/cv` (guarda el CV entero en una transacción)
 - `PUT /api/admin/sobre-mi` (texto y aficiones de "Sobre mí")
-- CRUD de `/api/admin/posts`, `/api/admin/proyectos`
-- `POST /api/admin/imagenes` (subida), `PUT /api/admin/proyectos/orden`
+- CRUD de `/api/admin/posts`, `/api/admin/proyectos`, `/api/admin/ocio`
+- `POST /api/admin/imagenes` (subida), `PUT /api/admin/proyectos/orden`, `PUT /api/admin/ocio/orden`
 - `GET /api/admin/mensajes`, `PATCH` y `DELETE /api/admin/mensajes/:id`
 - `POST /api/admin/cv/regenerar-pdf`
 

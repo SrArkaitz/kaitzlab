@@ -25,6 +25,18 @@ export const routes: Routes = [
   },
   { path: 'blog', component: BlogComponent, title: 'Blog · kaitzlab', data: { description: 'Blog de Arkaitz Galisteo sobre desarrollo web: Angular, TypeScript, NestJS y lo que aprende montando sus proyectos.' } },
   { path: 'blog/:slug', loadComponent: () => import('./pages/blog/post.component').then((m) => m.PostComponent), data: { dynamic: true } },
+  {
+    path: 'ocio',
+    loadComponent: () => import('./pages/leisure/leisure.component').then((m) => m.LeisureComponent),
+    title: 'Ocio · Arkaitz Galisteo',
+    data: { description: 'Lo que hace Arkaitz Galisteo cuando no está programando: videojuegos, viajes, montes, series y películas.' },
+  },
+  {
+    path: 'ocio/:slug',
+    loadComponent: () => import('./pages/leisure/leisure-item.component').then((m) => m.LeisureItemComponent),
+    title: 'Ocio · kaitzlab',
+    data: { dynamic: true },
+  },
   { path: 'contacto', component: ContactComponent, title: 'Contacto · Arkaitz Galisteo', data: { description: 'Escribe a Arkaitz Galisteo, desarrollador de software, para hacerle una propuesta, una pregunta o simplemente saludar.' } },
   {
     path: 'privacidad',

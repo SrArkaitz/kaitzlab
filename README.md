@@ -1,6 +1,6 @@
 # kaitzlab
 
-Web personal de Arkaitz Galisteo en [kaitzlab.com](https://kaitzlab.com): portada, CV, proyectos, blog y contacto.
+Web personal de Arkaitz Galisteo en [kaitzlab.com](https://kaitzlab.com): portada, CV, proyectos, blog, ocio y contacto.
 
 ## Stack
 

@@ -5,6 +5,7 @@ import { Meta } from '@angular/platform-browser';
 import { AboutEditorComponent } from './about-editor.component';
 import { CvEditorComponent } from './cv-editor.component';
 import { errorText } from './error-text';
+import { LeisureAdminComponent } from './leisure-admin.component';
 import { MessagesAdminComponent } from './messages-admin.component';
 import { PostsAdminComponent } from './posts-admin.component';
 import { ProjectsAdminComponent } from './projects-admin.component';
@@ -14,13 +15,14 @@ const SECCIONES = [
   { key: 'sobre-mi', name: 'Sobre mí', about: 'El texto de la página y las tarjetas de aficiones' },
   { key: 'proyectos', name: 'Proyectos', about: 'Añadir, ordenar y destacar en la portada' },
   { key: 'blog', name: 'Blog', about: 'Escribir y publicar entradas' },
+  { key: 'ocio', name: 'Ocio', about: 'Videojuegos, viajes, montes, series y pelis' },
   { key: 'mensajes', name: 'Mensajes', about: 'Lo que llega por el formulario de contacto' },
 ] as const;
 
 /** Panel de administración. Solo se renderiza en el navegador. */
 @Component({
   selector: 'app-admin',
-  imports: [FormsModule, AboutEditorComponent, CvEditorComponent, ProjectsAdminComponent, PostsAdminComponent, MessagesAdminComponent],
+  imports: [FormsModule, AboutEditorComponent, CvEditorComponent, ProjectsAdminComponent, PostsAdminComponent, LeisureAdminComponent, MessagesAdminComponent],
   template: `
     @switch (state()) {
       @case ('in') {
@@ -51,6 +53,7 @@ const SECCIONES = [
         <div [hidden]="tab() !== 'sobre-mi'"><app-about-editor (expired)="state.set('out')" /></div>
         <div [hidden]="tab() !== 'proyectos'"><app-projects-admin (expired)="state.set('out')" /></div>
         <div [hidden]="tab() !== 'blog'"><app-posts-admin (expired)="state.set('out')" /></div>
+        <div [hidden]="tab() !== 'ocio'"><app-leisure-admin (expired)="state.set('out')" /></div>
         <div [hidden]="tab() !== 'mensajes'"><app-messages-admin #inbox (expired)="state.set('out')" /></div>
       }
       @case ('out') {
