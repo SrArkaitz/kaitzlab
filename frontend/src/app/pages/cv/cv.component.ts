@@ -8,6 +8,7 @@ import { lines } from '../../core/lines';
 import { phone } from '../../core/phone';
 import { AvatarComponent } from '../../layout/avatar.component';
 import { CvButtonComponent } from '../../layout/cv-button.component';
+import { linkIcon } from './link-icon';
 
 @Component({
   selector: 'app-cv',
@@ -21,6 +22,7 @@ export class CvComponent {
   readonly otherJobs = computed(() => this.cv()?.experiencias.filter((e) => e.otra) ?? []);
   readonly skills = computed(() => groupSkills(this.cv() ?? null));
   readonly tel = computed(() => phone(this.cv()?.perfil.telefono));
+  readonly icon = linkIcon;
   readonly period = period;
   readonly lines = lines;
 }
