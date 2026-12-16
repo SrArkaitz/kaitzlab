@@ -5,10 +5,13 @@
       <h1>{{ data.perfil.nombre }}</h1>
       <p class="role">{{ data.perfil.titular }}</p>
       <p class="muted">
-        {{ data.perfil.ubicacion }} · <a href="mailto:{{ data.perfil.email }}">{{ data.perfil.email }}</a>
-        @if (tel(); as phone) {
-          · <a href="tel:{{ phone.link }}">{{ phone.text }}</a>
-        }
+        <span class="place">{{ data.perfil.ubicacion }}</span><span class="dot"> · </span>
+        <span class="ways">
+          <a href="mailto:{{ data.perfil.email }}">{{ data.perfil.email }}</a>
+          @if (tel(); as phone) {
+            · <a href="tel:{{ phone.link }}">{{ phone.text }}</a>
+          }
+        </span>
       </p>
       <p class="summary">{{ data.perfil.resumen }}</p>
       <div class="actions">

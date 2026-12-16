@@ -25,7 +25,9 @@ section {
 h1 {
   font-size: clamp(2.5rem, 8vw, 4rem);
 }
+/* Centrada cuando pasa a su propia línea (móvil); al lado del texto no sobra sitio y no cambia. */
 app-avatar {
+  margin-inline: auto;
   transition: transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1);
 }
 app-avatar:hover {

@@ -66,9 +66,6 @@ import { Component } from '@angular/core';
       Puedes pedirme ver, corregir o borrar tus datos, recibir una copia, limitar su uso u oponerte a que los use. Si crees
       que no los trato bien, puedes reclamar ante la <a href="https://www.aepd.es" target="_blank" rel="noopener">Agencia Española de Protección de Datos</a>.
     </p>
-
-    <h2>Cambios</h2>
-    <p>Si algo de esto cambia, lo publicaré en esta página.</p>
   `,
   styles: `
     :host {

@@ -20,6 +20,10 @@ section {
   gap: 0.75rem;
   justify-items: start;
 }
+/* Centrada cuando pasa a su propia línea (móvil); al lado del texto no sobra sitio y no cambia. */
+app-avatar {
+  margin-inline: auto;
+}
 h1 {
   font-size: clamp(2.2rem, 6vw, 3.2rem);
 }
@@ -32,6 +36,19 @@ h3 {
 }
 .muted {
   color: var(--muted);
+}
+/* En el móvil, la ubicación en una línea y el correo y el teléfono juntos en la siguiente. */
+@media (max-width: 34rem) {
+  .place {
+    display: block;
+  }
+  .place + .dot {
+    display: none;
+  }
+  .ways {
+    font-size: min(1em, 4.4vw);
+    white-space: nowrap;
+  }
 }
 .summary {
   max-width: 65ch;
@@ -77,6 +94,10 @@ ul {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
   gap: 1rem;
+}
+/* Certificaciones e Idiomas: una debajo de otra se separan como los demás apartados. */
+.grid:has(> section) {
+  row-gap: 3rem;
 }
 .grid .card {
   display: grid;
