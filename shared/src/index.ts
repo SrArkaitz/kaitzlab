@@ -143,7 +143,7 @@ export interface Proyecto extends ProyectoInput {
 
 export type TipoOcio = 'juego' | 'viaje' | 'monte' | 'serie' | 'peli';
 
-export type Opinion = 'muy-bueno' | 'bueno' | 'regular' | 'aburrido';
+export type Opinion = 'excelente' | 'muy-bueno' | 'bueno' | 'regular' | 'aburrido';
 
 /** Tarjeta de la página "Ocio". */
 export interface OcioResumen {

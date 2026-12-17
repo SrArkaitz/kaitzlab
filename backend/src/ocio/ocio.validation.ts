@@ -4,7 +4,7 @@ import { asObject, optionalText, requiredText, SLUG_RE, slugify } from '../commo
 import { readImages } from '../imagenes/files';
 
 const TIPOS: readonly TipoOcio[] = ['juego', 'viaje', 'monte', 'serie', 'peli'];
-const OPINIONES: readonly Opinion[] = ['muy-bueno', 'bueno', 'regular', 'aburrido'];
+const OPINIONES: readonly Opinion[] = ['excelente', 'muy-bueno', 'bueno', 'regular', 'aburrido'];
 
 export function readOcio(body: unknown): OcioInput {
   const b = asObject(body);

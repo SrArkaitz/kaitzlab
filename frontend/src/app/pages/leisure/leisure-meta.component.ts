@@ -11,7 +11,7 @@ import { opinionText, TYPES } from './labels';
       <span>{{ item().dato }}</span>
     }
     @if (opinion(); as text) {
-      <span class="opinion" [class.top]="item().opinion === 'muy-bueno'">{{ text }}</span>
+      <span class="opinion" [class.top]="item().opinion === 'excelente'" [class.good]="item().opinion === 'muy-bueno'">{{ text }}</span>
     }
   `,
   styles: `
@@ -32,6 +32,9 @@ import { opinionText, TYPES } from './labels';
       background: var(--soft);
       color: var(--ink);
       font-weight: 700;
+    }
+    .good {
+      box-shadow: inset 0 0 0 2px var(--fill);
     }
     .top {
       background: var(--fill);

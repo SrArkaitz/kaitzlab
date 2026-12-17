@@ -9,6 +9,7 @@ export const TYPES: Record<TipoOcio, string> = {
 };
 
 export const OPINIONS: Record<Opinion, string> = {
+  excelente: 'Excelente',
   'muy-bueno': 'Muy bueno',
   bueno: 'Bueno',
   regular: 'Regular',

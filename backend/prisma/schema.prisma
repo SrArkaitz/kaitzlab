@@ -160,7 +160,7 @@ model Ocio {
   resumen       String
   /// Dato corto junto al tipo: "Jugando ahora", "6 km · 400 m de subida"…
   dato          String?
-  /// muy-bueno, bueno, regular o aburrido
+  /// excelente, muy-bueno, bueno, regular o aburrido
   opinion       String?
   /// Markdown
   contenido     String
