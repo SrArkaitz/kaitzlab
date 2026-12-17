@@ -59,7 +59,7 @@ export interface Idioma {
   nivel: string;
 }
 
-/** Tarjeta de "Fuera del trabajo", en "Sobre mí". */
+/** Tarjeta de "Fuera del trabajo", en "Sobre mí". El enlace puede ser a otra página de la web ("/ocio?ver=montes"). */
 export interface Aficion {
   titulo: string;
   texto: string;
@@ -143,30 +143,39 @@ export interface Proyecto extends ProyectoInput {
 
 export type TipoOcio = 'juego' | 'viaje' | 'monte' | 'serie' | 'peli';
 
-export type Opinion = 'excelente' | 'muy-bueno' | 'bueno' | 'regular' | 'aburrido';
+export type Dificultad = 'facil' | 'moderado' | 'dificil';
 
-/** Tarjeta de la página "Ocio". */
-export interface OcioResumen {
+/** Lo común a la tarjeta y a la edición de "Ocio". */
+interface OcioDatos {
   slug: string;
   tipo: TipoOcio;
   titulo: string;
+  /** Solo se ve en la tarjeta. */
   resumen: string;
-  /** Dato corto junto al tipo: "Jugando ahora", "6 km · 400 m de subida"… */
+  /** Dato corto junto al tipo: "Jugando ahora", "A pie"… */
   dato: string | null;
-  opinion: Opinion | null;
+  /** De aquí a `tiempo`, solo en los montes. */
+  dificultad: Dificultad | null;
+  km: number | null;
+  /** Metros de subida. */
+  desnivel: number | null;
+  /** "3 h 30 min" */
+  tiempo: string | null;
+  /** Ruta en Wikiloc, ficha del juego, dónde ver la serie… */
+  url: string | null;
+  /** Texto del enlace. Sin él se pone uno según el tipo. */
+  urlTexto: string | null;
+}
+
+/** Tarjeta de la página "Ocio". */
+export interface OcioResumen extends OcioDatos {
   /** La primera imagen. Sin ella se muestra un dibujo según el tipo. */
   portada: ImagenProyecto | null;
   /** Tiene texto largo o más fotos, así que se abre en su propia página. */
   conPagina: boolean;
 }
 
-export interface OcioInput {
-  slug: string;
-  tipo: TipoOcio;
-  titulo: string;
-  resumen: string;
-  dato: string | null;
-  opinion: Opinion | null;
+export interface OcioInput extends OcioDatos {
   /** Markdown */
   contenido: string;
   imagenes: ImagenProyecto[];

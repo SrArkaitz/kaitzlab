@@ -1,10 +1,10 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import type { OcioResumen } from '@kaitzlab/shared';
-import { catchError, map, of } from 'rxjs';
+import type { Dificultad, OcioResumen } from '@kaitzlab/shared';
+import { catchError, of } from 'rxjs';
 import { LeisureService } from '../../core/leisure.service';
-import { FILTERS, opinionText, TYPES } from './labels';
+import { DIFFICULTIES, FILTERS, TYPES } from './labels';
 import { LeisureCardComponent } from './leisure-card.component';
 
 /** Sin tildes ni mayúsculas, para que "monjardin" encuentre "Monjardín". */
@@ -15,8 +15,8 @@ const plain = (text: string) =>
     .toLowerCase();
 
 /** Todo lo que se puede buscar de una tarjeta. */
-const searchable = ({ tipo, titulo, resumen, dato, opinion }: OcioResumen) =>
-  plain([titulo, resumen, dato, TYPES[tipo], opinion && opinionText(opinion, tipo)].join(' '));
+const searchable = ({ tipo, titulo, resumen, dato, dificultad }: OcioResumen) =>
+  plain([titulo, resumen, dato, TYPES[tipo], dificultad && DIFFICULTIES[dificultad]].join(' '));
 
 @Component({
   selector: 'app-leisure',
@@ -40,6 +40,14 @@ const searchable = ({ tipo, titulo, resumen, dato, opinion }: OcioResumen) =>
         <a routerLink="/ocio" [class.on]="!filter()" [attr.aria-current]="filter() ? null : 'true'">Todo</a>
         @for (item of filters(); track item.key) {
           <a routerLink="/ocio" [queryParams]="{ ver: item.key }" [class.on]="filter() === item" [attr.aria-current]="filter() === item ? 'true' : null">{{ item.name }}</a>
+        }
+      </nav>
+    }
+    @if (levels().length > 1) {
+      <nav class="levels" aria-label="Dificultad">
+        <a routerLink="/ocio" [queryParams]="{ ver: 'montes' }" [class.on]="!level()" [attr.aria-current]="level() ? null : 'true'">Cualquiera</a>
+        @for (item of levels(); track item) {
+          <a routerLink="/ocio" [queryParams]="{ ver: 'montes', dificultad: item }" [class.on]="level() === item" [attr.aria-current]="level() === item ? 'true' : null">{{ difficulties[item] }}</a>
         }
       </nav>
     }
@@ -80,6 +88,14 @@ const searchable = ({ tipo, titulo, resumen, dato, opinion }: OcioResumen) =>
     }
     nav a:hover {
       border-color: var(--accent);
+    }
+    /* Segunda fila, más pequeña y pegada a la primera. */
+    .levels {
+      margin-top: -0.9rem;
+    }
+    .levels a {
+      padding: 0.25rem 0.9rem;
+      font-size: 0.95rem;
     }
     nav .on {
       border-color: var(--fill);
@@ -122,15 +138,22 @@ export class LeisureComponent {
   readonly items = toSignal(inject(LeisureService).list().pipe(catchError(() => of([]))));
   readonly total = computed(() => this.items()?.length ?? 0);
   readonly filters = computed(() => FILTERS.filter((f) => this.items()?.some((item) => f.types.includes(item.tipo))));
-  /** El filtro va en la dirección (?ver=montes) para poder enlazarlo y para que "atrás" lo conserve. */
-  private readonly key = toSignal(inject(ActivatedRoute).queryParamMap.pipe(map((params) => params.get('ver'))));
-  readonly filter = computed(() => this.filters().find((f) => f.key === this.key()));
+  /** Los filtros van en la dirección (?ver=montes&dificultad=facil) para poder enlazarlos y para que "atrás" los conserve. */
+  private readonly params = toSignal(inject(ActivatedRoute).queryParamMap);
+  readonly filter = computed(() => this.filters().find((f) => f.key === this.params()?.get('ver')));
+  readonly difficulties = DIFFICULTIES;
+  /** Solo en Montes, y solo las que tengan alguno. */
+  readonly levels = computed(() =>
+    this.filter()?.key === 'montes' ? (Object.keys(DIFFICULTIES) as Dificultad[]).filter((d) => this.items()?.some((item) => item.dificultad === d)) : [],
+  );
+  readonly level = computed(() => this.levels().find((d) => d === this.params()?.get('dificultad')));
   private readonly words = signal<string[]>([]);
   /** Lo que cumple el filtro y contiene todas las palabras buscadas. */
   readonly shown = computed(() => {
     const types = this.filter()?.types;
+    const level = this.level();
     const words = this.words();
-    return this.items()?.filter((item) => (!types || types.includes(item.tipo)) && words.every((word) => searchable(item).includes(word))) ?? [];
+    return this.items()?.filter((item) => (!types || types.includes(item.tipo)) && (!level || item.dificultad === level) && words.every((word) => searchable(item).includes(word))) ?? [];
   });
 
   /** Sin la "s" final, para que "películas" encuentre "Película". */

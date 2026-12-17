@@ -35,6 +35,15 @@ export function webUrl(value: unknown, label: string): string {
   return text;
 }
 
+/** Número opcional; admite coma decimal. */
+export function optionalNumber(value: unknown, label: string, max: number): number | null {
+  if (value === null || value === undefined || value === '') return null;
+  const number = typeof value === 'string' ? Number(value.trim().replace(',', '.')) : value;
+  if (typeof number !== 'number' || !Number.isFinite(number) || number < 0) throw new BadRequestException(`${label}: tiene que ser un número`);
+  if (number > max) throw new BadRequestException(`${label} no puede pasar de ${max}`);
+  return number;
+}
+
 export const SLUG_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
 /** "Gestión del hogar" → "gestion-del-hogar". */

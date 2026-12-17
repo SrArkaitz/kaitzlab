@@ -30,7 +30,7 @@ export class LeisureService {
     return this.http.get<Ocio[]>('/api/admin/ocio');
   }
 
-  save(id: number | null, input: OcioInput): Observable<Ocio> {
+  save(id: number | null, input: object): Observable<Ocio> {
     return id === null
       ? this.http.post<Ocio>('/api/admin/ocio', input)
       : this.http.put<Ocio>(`/api/admin/ocio/${id}`, input);

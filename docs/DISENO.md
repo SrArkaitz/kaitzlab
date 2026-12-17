@@ -80,7 +80,7 @@ kaitzlab/              # npm workspaces, un único package-lock.json (como gesti
 
 - **Posts:** crear, editar, publicar/despublicar, borrar. Editor Markdown con vista previa. Etiquetas e imagen de portada.
 - **Proyectos:** crear, editar, ordenar, marcar como destacado o como juego, subir capturas.
-- **Ocio:** crear, editar, ordenar, dar una opinión (excelente, muy bueno, bueno, regular, aburrido) y subir fotos. La pestaña del menú sale al publicar la primera tarjeta.
+- **Ocio:** crear, editar, ordenar, poner un enlace, la dificultad y los datos de la ruta en los montes, subir y encuadrar fotos. La pestaña del menú sale al publicar la primera tarjeta.
 - **CV:** editar perfil, experiencias, formación y habilidades. Regenerar el PDF.
 - **Sobre mí:** editar el texto y las tarjetas de aficiones. Se guarda aparte del CV.
 - **Mensajes:** ver los mensajes recibidos por el formulario y marcarlos como leídos.
@@ -96,7 +96,7 @@ Habilidad      nombre, categoría (frontend, backend, devops…), orden
 Proyecto       slug, titulo, resumen, contenido (Markdown), tecnologías[], urlRepo, urlDemo,
                imágenes[], destacado, juego, orden, publicado, creadoEn, actualizadoEn
 
-Ocio           slug, tipo (juego, viaje, monte, serie, peli), titulo, resumen, dato, opinion,
+Ocio           slug, tipo (juego, viaje, monte, serie, peli), titulo, resumen, dato, dificultad, km, desnivel, tiempo, url, urlTexto,
                contenido (Markdown), imágenes[], orden, publicado, creadoEn, actualizadoEn
 
 Post           slug, titulo, resumen, contenido (Markdown), imagenPortada, etiquetas[],

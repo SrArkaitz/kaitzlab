@@ -17,16 +17,23 @@
           }
         </select>
       </label>
-      <label>
-        Opinión
-        <select name="opinion" [(ngModel)]="item.opinion">
-          <option ngValue="">Sin opinión</option>
-          @for (opinion of opinions; track opinion[0]) {
-            <option [ngValue]="opinion[0]">{{ opinion[1] }}</option>
-          }
-        </select>
-      </label>
-      <label class="wide">Dato corto (opcional) <input name="dato" [(ngModel)]="item.dato" placeholder="Jugando ahora, 6 km · 400 m de subida, En Netflix…" /></label>
+      <label class="wide">Dato corto (opcional) <input name="dato" [(ngModel)]="item.dato" placeholder="Jugando ahora, A pie, En Netflix…" /></label>
+      @if (item.tipo === "monte") {
+        <label>
+          Dificultad
+          <select name="dificultad" [(ngModel)]="item.dificultad">
+            <option ngValue="">Sin indicar</option>
+            @for (level of difficulties; track level[0]) {
+              <option [ngValue]="level[0]">{{ level[1] }}</option>
+            }
+          </select>
+        </label>
+        <label>Kilómetros <input name="km" inputmode="decimal" [(ngModel)]="item.km" placeholder="8,5" /></label>
+        <label>Metros de subida <input name="desnivel" inputmode="numeric" [(ngModel)]="item.desnivel" placeholder="450" /></label>
+        <label>Tiempo <input name="tiempo" [(ngModel)]="item.tiempo" placeholder="3 h 30 min" /></label>
+      }
+      <label>Enlace (opcional) <input name="url" [(ngModel)]="item.url" placeholder="https://…" /></label>
+      <label>Texto del enlace <input name="urlTexto" [(ngModel)]="item.urlTexto" [placeholder]="links[item.tipo]" /></label>
       <label class="wide">Resumen (una o dos frases) <textarea rows="2" name="resumen" [(ngModel)]="item.resumen"></textarea></label>
 
       <div class="wide">

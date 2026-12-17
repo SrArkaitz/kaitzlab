@@ -1,20 +1,27 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, output, signal, viewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import type { ImagenProyecto, Ocio, OcioInput, Opinion, TipoOcio } from '@kaitzlab/shared';
+import type { Dificultad, ImagenProyecto, Ocio, OcioInput, TipoOcio } from '@kaitzlab/shared';
 import { firstValueFrom } from 'rxjs';
 import { LeisureService } from '../../core/leisure.service';
 import { MarkdownPipe } from '../../core/markdown';
 import { ProjectsService } from '../../core/projects.service';
-import { OPINIONS, TYPES } from '../leisure/labels';
+import { DIFFICULTIES, LINKS, TYPES } from '../leisure/labels';
 import { errorText } from './error-text';
 import { PhotoCropperComponent } from './photo-cropper.component';
 
-/** La tarjeta mientras se edita: los datos opcionales van como texto. */
-interface Draft extends Omit<OcioInput, 'dato' | 'opinion'> {
+type Optional = 'dato' | 'dificultad' | 'km' | 'desnivel' | 'tiempo' | 'url' | 'urlTexto';
+
+/** La tarjeta mientras se edita: lo opcional va como texto. El servidor lo convierte y descarta la ruta si no es un monte. */
+interface Draft extends Omit<OcioInput, Optional> {
   id: number | null;
   dato: string;
-  opinion: Opinion | '';
+  dificultad: Dificultad | '';
+  km: string;
+  desnivel: string;
+  tiempo: string;
+  url: string;
+  urlTexto: string;
 }
 
 const EMPTY: Omit<Draft, 'imagenes'> = {
@@ -24,7 +31,12 @@ const EMPTY: Omit<Draft, 'imagenes'> = {
   titulo: '',
   resumen: '',
   dato: '',
-  opinion: '',
+  dificultad: '',
+  km: '',
+  desnivel: '',
+  tiempo: '',
+  url: '',
+  urlTexto: '',
   contenido: '',
   publicado: false,
 };
@@ -43,8 +55,9 @@ export class LeisureAdminComponent {
   readonly expired = output<void>();
 
   readonly types = Object.entries(TYPES) as [TipoOcio, string][];
-  readonly opinions = Object.entries(OPINIONS) as [Opinion, string][];
+  readonly difficulties = Object.entries(DIFFICULTIES) as [Dificultad, string][];
   readonly names = TYPES;
+  readonly links = LINKS;
 
   readonly items = signal<Ocio[] | null>(null);
   readonly draft = signal<Draft | null>(null);
@@ -64,7 +77,17 @@ export class LeisureAdminComponent {
   }
 
   edit(item: Ocio) {
-    this.open({ ...item, dato: item.dato ?? '', opinion: item.opinion ?? '', imagenes: item.imagenes.map((i) => ({ ...i })) });
+    this.open({
+      ...item,
+      dato: item.dato ?? '',
+      dificultad: item.dificultad ?? '',
+      km: item.km === null ? '' : String(item.km).replace('.', ','),
+      desnivel: String(item.desnivel ?? ''),
+      tiempo: item.tiempo ?? '',
+      url: item.url ?? '',
+      urlTexto: item.urlTexto ?? '',
+      imagenes: item.imagenes.map((i) => ({ ...i })),
+    });
   }
 
   close() {
@@ -77,7 +100,7 @@ export class LeisureAdminComponent {
     if (!draft) return;
     const { id, ...rest } = draft;
     await this.run(async () => {
-      const saved = await firstValueFrom(this.service.save(id, { ...rest, opinion: rest.opinion || null }));
+      const saved = await firstValueFrom(this.service.save(id, rest));
       await this.load();
       this.edit(saved);
       this.show(saved.publicado ? 'Guardado y publicado.' : 'Guardado como borrador: aún no se ve en la web.', false, true);

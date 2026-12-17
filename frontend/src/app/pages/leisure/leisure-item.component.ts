@@ -7,6 +7,7 @@ import { LeisureService } from '../../core/leisure.service';
 import { MarkdownPipe } from '../../core/markdown';
 import { Seo } from '../../core/seo';
 import { PhotosComponent } from '../../layout/photos.component';
+import { LINKS } from './labels';
 import { LeisureMetaComponent } from './leisure-meta.component';
 
 @Component({
@@ -17,6 +18,9 @@ import { LeisureMetaComponent } from './leisure-meta.component';
     @if (item(); as data) {
       <h1>{{ data.titulo }}</h1>
       <app-leisure-meta [item]="data" />
+      @if (data.url) {
+        <a class="btn btn-main" [href]="data.url" target="_blank" rel="noopener">{{ data.urlTexto || links[data.tipo] }} ↗</a>
+      }
       <!-- El resumen es solo para la tarjeta. -->
       <div class="body" [class.columns]="data.contenido && data.imagenes.length">
         @if (data.contenido) {
@@ -37,7 +41,8 @@ import { LeisureMetaComponent } from './leisure-meta.component';
       grid-template-columns: minmax(0, 1fr);
       gap: 1.25rem;
     }
-    .back {
+    .back,
+    .btn {
       justify-self: start;
     }
     h1 {
@@ -64,6 +69,7 @@ import { LeisureMetaComponent } from './leisure-meta.component';
 export class LeisureItemComponent {
   private readonly service = inject(LeisureService);
   private readonly seo = inject(Seo);
+  readonly links = LINKS;
   /** Solo existe al renderizar en el servidor. */
   private readonly response = inject(RESPONSE_INIT, { optional: true });
 

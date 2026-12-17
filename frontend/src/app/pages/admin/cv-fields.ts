@@ -102,7 +102,7 @@ export const AFICIONES: ItemList = {
     { key: 'imagen', label: 'Foto', type: 'image' },
     { key: 'alt', label: 'Qué se ve en la foto' },
     { key: 'texto', label: 'Texto (una o dos frases)', type: 'textarea' },
-    { key: 'url', label: 'Enlace (opcional)', placeholder: 'https://…' },
+    { key: 'url', label: 'Enlace (opcional)', placeholder: 'https://… o /ocio?ver=montes' },
     { key: 'urlTexto', label: 'Texto del enlace' },
   ],
   empty: { titulo: '', imagen: null, alt: '', texto: '', url: '', urlTexto: '' },

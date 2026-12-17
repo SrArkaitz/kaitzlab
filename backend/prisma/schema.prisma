@@ -158,10 +158,16 @@ model Ocio {
   tipo          String
   titulo        String
   resumen       String
-  /// Dato corto junto al tipo: "Jugando ahora", "6 km · 400 m de subida"…
+  /// Dato corto junto al tipo: "Jugando ahora", "A pie"…
   dato          String?
-  /// excelente, muy-bueno, bueno, regular o aburrido
-  opinion       String?
+  /// Solo montes: facil, moderado o dificil
+  dificultad    String?
+  km            Float?
+  /// Metros de subida
+  desnivel      Int?
+  tiempo        String?
+  url           String?
+  urlTexto      String?
   /// Markdown
   contenido     String
   /// [{ archivo, alt }]; la primera es la portada

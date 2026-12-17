@@ -1,4 +1,4 @@
-import type { Opinion, TipoOcio } from '@kaitzlab/shared';
+import type { Dificultad, TipoOcio } from '@kaitzlab/shared';
 
 export const TYPES: Record<TipoOcio, string> = {
   juego: 'Videojuego',
@@ -8,19 +8,20 @@ export const TYPES: Record<TipoOcio, string> = {
   peli: 'Película',
 };
 
-export const OPINIONS: Record<Opinion, string> = {
-  excelente: 'Excelente',
-  'muy-bueno': 'Muy bueno',
-  bueno: 'Bueno',
-  regular: 'Regular',
-  aburrido: 'Aburrido',
+export const DIFFICULTIES: Record<Dificultad, string> = {
+  facil: 'Fácil',
+  moderado: 'Moderado',
+  dificil: 'Difícil',
 };
 
-/** Una serie o una película es "muy buena" o "aburrida". */
-export function opinionText(opinion: Opinion, type: TipoOcio): string {
-  const text = OPINIONS[opinion];
-  return type === 'serie' || type === 'peli' ? text.replace(/o$/, 'a') : text;
-}
+/** Texto del enlace cuando no se ha escrito uno. */
+export const LINKS: Record<TipoOcio, string> = {
+  juego: 'Ver el juego',
+  viaje: 'Más información',
+  monte: 'Ver la ruta',
+  serie: 'Dónde verla',
+  peli: 'Dónde verla',
+};
 
 /** Filtros de la página. Los que no tienen nada publicado no salen. */
 export const FILTERS: readonly { key: string; name: string; types: readonly TipoOcio[] }[] = [

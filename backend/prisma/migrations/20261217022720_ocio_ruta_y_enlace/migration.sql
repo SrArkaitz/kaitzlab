@@ -1,0 +1,7 @@
+-- AlterTable
+ALTER TABLE "Ocio" ADD COLUMN "desnivel" INTEGER;
+ALTER TABLE "Ocio" ADD COLUMN "dificultad" TEXT;
+ALTER TABLE "Ocio" ADD COLUMN "km" REAL;
+ALTER TABLE "Ocio" ADD COLUMN "tiempo" TEXT;
+ALTER TABLE "Ocio" ADD COLUMN "url" TEXT;
+ALTER TABLE "Ocio" ADD COLUMN "urlTexto" TEXT;

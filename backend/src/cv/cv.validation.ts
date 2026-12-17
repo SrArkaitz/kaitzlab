@@ -82,8 +82,14 @@ export function readSobreMi(body: unknown): SobreMiInput {
       texto: optionalText(a['texto'], `${at}: texto`, 500) ?? '',
       imagen: image(a['imagen'], `${at}: foto`),
       alt: optionalText(a['alt'], `${at}: descripción de la foto`, 200) ?? '',
-      url: a['url'] ? webUrl(a['url'], `${at}: enlace`) : null,
+      url: hobbyUrl(a['url'], `${at}: enlace`),
       urlTexto: optionalText(a['urlTexto'], `${at}: texto del enlace`, 60),
     })),
   };
+}
+
+/** Otra web o una página de esta ("/ocio?ver=montes"). */
+function hobbyUrl(value: unknown, label: string): string | null {
+  const text = optionalText(value, label, 300);
+  return !text || /^\/(?![/\\])/.test(text) ? text : webUrl(text, label);
 }

@@ -1,5 +1,5 @@
 import { BadRequestException, ConflictException, Injectable, NotFoundException } from '@nestjs/common';
-import type { ImagenProyecto, Ocio, OcioInput, OcioResumen, Opinion, TipoOcio } from '@kaitzlab/shared';
+import type { Dificultad, ImagenProyecto, Ocio, OcioInput, OcioResumen, TipoOcio } from '@kaitzlab/shared';
 import { asList, asObject } from '../common/validation';
 import type { Ocio as Row } from '../generated/prisma/client';
 import { imageNames } from '../imagenes/files';
@@ -16,16 +16,10 @@ export class OcioService {
 
   async listPublished(): Promise<OcioResumen[]> {
     const rows = await this.prisma.ocio.findMany({ where: { publicado: true }, orderBy: { orden: 'asc' } });
-    return rows.map(toOcio).map((item) => ({
-      slug: item.slug,
-      tipo: item.tipo,
-      titulo: item.titulo,
-      resumen: item.resumen,
-      dato: item.dato,
-      opinion: item.opinion,
-      portada: item.imagenes[0] ?? null,
-      conPagina: hasPage(item),
-    }));
+    return rows.map(toOcio).map((item) => {
+      const { id, contenido, imagenes, publicado, ...rest } = item;
+      return { ...rest, portada: imagenes[0] ?? null, conPagina: hasPage(item) };
+    });
   }
 
   async getPublished(slug: string): Promise<Ocio> {
@@ -86,6 +80,6 @@ const namesOf = (item: Ocio) => [...item.imagenes.map((i) => i.archivo), ...imag
 /** Con solo una foto y el resumen, la tarjeta ya lo dice todo. */
 export const hasPage = (item: OcioInput) => !!item.contenido || item.imagenes.length > 1;
 
-export function toOcio({ orden, creadoEn, actualizadoEn, tipo, opinion, imagenes, ...rest }: Row): Ocio {
-  return { ...rest, tipo: tipo as TipoOcio, opinion: opinion as Opinion | null, imagenes: imagenes as unknown as ImagenProyecto[] };
+export function toOcio({ orden, creadoEn, actualizadoEn, tipo, dificultad, imagenes, ...rest }: Row): Ocio {
+  return { ...rest, tipo: tipo as TipoOcio, dificultad: dificultad as Dificultad | null, imagenes: imagenes as unknown as ImagenProyecto[] };
 }

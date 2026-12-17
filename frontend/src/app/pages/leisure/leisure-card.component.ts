@@ -1,6 +1,7 @@
 import { Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import type { OcioResumen, TipoOcio } from '@kaitzlab/shared';
+import { LINKS } from './labels';
 import { LeisureMetaComponent } from './leisure-meta.component';
 
 /** Dibujo de las tarjetas sin foto. */
@@ -34,6 +35,9 @@ const ICONS: Record<TipoOcio, string> = {
     <p>{{ item().resumen }}</p>
     @if (item().conPagina) {
       <span class="more" aria-hidden="true">Ver más →</span>
+    } @else if (item().url; as url) {
+      @let text = item().urlTexto || links[item().tipo];
+      <a class="more" [href]="url" target="_blank" rel="noopener" [attr.aria-label]="text + ': ' + item().titulo">{{ text }} ↗</a>
     }
   `,
   styles: `
@@ -95,6 +99,7 @@ const ICONS: Record<TipoOcio, string> = {
     }
     /* Abajo del todo, a la misma altura en toda la fila. */
     .more {
+      align-self: start;
       margin-top: auto;
       color: var(--accent);
       font-weight: 700;
@@ -111,4 +116,5 @@ const ICONS: Record<TipoOcio, string> = {
 export class LeisureCardComponent {
   readonly item = input.required<OcioResumen>();
   readonly icons = ICONS;
+  readonly links = LINKS;
 }

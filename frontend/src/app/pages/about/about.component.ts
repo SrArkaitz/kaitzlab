@@ -1,5 +1,6 @@
 import { Component, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
+import { Router, RouterLink } from '@angular/router';
 import { catchError, of } from 'rxjs';
 import { CvService } from '../../core/cv.service';
 import { MarkdownPipe } from '../../core/markdown';
@@ -8,7 +9,7 @@ import { AvatarComponent } from '../../layout/avatar.component';
 /** La parte personal. La trayectoria completa está en /cv. */
 @Component({
   selector: 'app-about',
-  imports: [AvatarComponent, MarkdownPipe],
+  imports: [RouterLink, AvatarComponent, MarkdownPipe],
   template: `
     <div class="title">
       <h1>Sobre mí</h1>
@@ -29,7 +30,9 @@ import { AvatarComponent } from '../../layout/avatar.component';
                 @if (item.texto) {
                   <p>{{ item.texto }}</p>
                 }
-                @if (item.url) {
+                @if (inside(item.url); as page) {
+                  <a [routerLink]="page">{{ item.urlTexto || "Ver más" }} →</a>
+                } @else if (item.url) {
                   <a [href]="item.url" target="_blank" rel="noopener">{{ item.urlTexto || "Ver más" }} ↗</a>
                 }
               </article>
@@ -104,7 +107,14 @@ import { AvatarComponent } from '../../layout/avatar.component';
   `,
 })
 export class AboutComponent {
+  private readonly router = inject(Router);
   readonly cv = toSignal(inject(CvService).get().pipe(catchError(() => of(null))));
+
+  /** La página de esta web a la que lleva el enlace, o null si es de otra. */
+  inside(url: string | null) {
+    const path = url?.replace(/^https?:\/\/(www\.)?kaitzlab\.com(?=\/)/i, '');
+    return path?.startsWith('/') ? this.router.parseUrl(path) : null;
+  }
 
   /** Las aficiones van entre la entradilla y el primer apartado (##) del texto. */
   readonly text = computed(() => {
