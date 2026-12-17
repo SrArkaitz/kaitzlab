@@ -1,10 +1,10 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import type { Dificultad, OcioResumen } from '@kaitzlab/shared';
+import type { Dificultad } from '@kaitzlab/shared';
 import { catchError, of } from 'rxjs';
 import { LeisureService } from '../../core/leisure.service';
-import { DIFFICULTIES, FILTERS, TYPES } from './labels';
+import { DIFFICULTIES, FILTERS } from './labels';
 import { LeisureCardComponent } from './leisure-card.component';
 
 /** Sin tildes ni mayúsculas, para que "monjardin" encuentre "Monjardín". */
@@ -15,8 +15,6 @@ const plain = (text: string) =>
     .toLowerCase();
 
 /** Todo lo que se puede buscar de una tarjeta. */
-const searchable = ({ tipo, titulo, resumen, dato, dificultad }: OcioResumen) =>
-  plain([titulo, resumen, dato, TYPES[tipo], dificultad && DIFFICULTIES[dificultad]].join(' '));
 
 @Component({
   selector: 'app-leisure',
@@ -50,7 +48,7 @@ const searchable = ({ tipo, titulo, resumen, dato, dificultad }: OcioResumen) =>
     }
     @if (total() > 1) {
       <div class="search">
-        <input type="search" aria-label="Buscar en Ocio" placeholder="Buscar un juego, un viaje, un monte…" autocomplete="off" (input)="search($event)" />
+        <input type="search" aria-label="Buscar por título" placeholder="Buscar por título…" autocomplete="off" (input)="search($event)" />
         <p role="status">{{ shown().length ? "Mostrando " + shown().length + " de " + total() : "No hay nada que coincida." }}</p>
       </div>
     }
@@ -150,7 +148,7 @@ export class LeisureComponent {
     const types = this.filter()?.types;
     const level = this.level();
     const words = this.words();
-    return this.items()?.filter((item) => (!types || types.includes(item.tipo)) && (!level || item.dificultad === level) && words.every((word) => searchable(item).includes(word))) ?? [];
+    return this.items()?.filter((item) => (!types || types.includes(item.tipo)) && (!level || item.dificultad === level) && words.every((word) => plain(item.titulo).includes(word))) ?? [];
   });
 
   /** Sin la "s" final, para que "películas" encuentre "Película". */
