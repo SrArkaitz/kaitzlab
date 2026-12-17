@@ -154,5 +154,6 @@ function toAdmin(row: Row): AdminPost {
     etiquetas: row.etiquetas.map((t) => t.nombre),
     publicado: row.publicado,
     publicadoEn: row.publicadoEn?.toISOString() ?? null,
+    actualizadoEn: row.actualizadoEn.toISOString(),
   };
 }

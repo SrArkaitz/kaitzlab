@@ -3,7 +3,7 @@ import { Component, inject, output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import type { AdminPost, PostInput } from '@kaitzlab/shared';
 import { firstValueFrom } from 'rxjs';
-import { longDate } from '../../core/dates';
+import { longDate, moment } from '../../core/dates';
 import { MarkdownPipe } from '../../core/markdown';
 import { PostsService } from '../../core/posts.service';
 import { ProjectsService } from '../../core/projects.service';
@@ -38,6 +38,7 @@ export class PostsAdminComponent {
   /** Ya está guardado: el aviso se desvanece solo. */
   readonly done = signal(false);
   readonly date = longDate;
+  readonly moment = moment;
   /** El borrador tal como se abrió o guardó, para saber si hay cambios. */
   private saved = '';
 
@@ -58,7 +59,7 @@ export class PostsAdminComponent {
     this.open({ id: null, slug: '', titulo: '', resumen: '', contenido: '', portada: null, etiquetas: '', publicado: false });
   }
 
-  edit({ publicadoEn, etiquetas, portada, ...post }: AdminPost) {
+  edit({ publicadoEn, actualizadoEn, etiquetas, portada, ...post }: AdminPost) {
     this.open({ ...post, portada: portada && { ...portada }, etiquetas: etiquetas.join(', ') });
   }
 

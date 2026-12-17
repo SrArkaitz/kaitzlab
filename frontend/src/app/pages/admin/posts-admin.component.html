@@ -58,6 +58,7 @@
         <ul class="tags">
           <li>{{ post.publicado && post.publicadoEn ? "Publicada el " + date(post.publicadoEn) : "Borrador" }}</li>
         </ul>
+        <small>Última actualización: {{ moment(post.actualizadoEn) }}</small>
         <div class="row">
           <button type="button" (click)="edit(post)">Editar</button>
           <button type="button" [disabled]="busy()" (click)="remove(post)">Borrar</button>

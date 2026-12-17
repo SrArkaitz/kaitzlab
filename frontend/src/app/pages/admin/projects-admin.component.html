@@ -84,6 +84,7 @@
               <li>Juego</li>
             }
           </ul>
+          <small>Última actualización: {{ moment(project.actualizadoEn) }}</small>
           <div class="row">
             <button type="button" (click)="edit(project)">Editar</button>
             <button type="button" [disabled]="busy()" (click)="remove(project)">Borrar</button>

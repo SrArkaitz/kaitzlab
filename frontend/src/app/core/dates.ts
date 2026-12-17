@@ -13,6 +13,13 @@ export function period(inicio: string, fin: string | null): string {
 
 const LONG = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeZone: 'Europe/Madrid' });
 
+const MOMENT = new Intl.DateTimeFormat('es-ES', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/Madrid' });
+
+/** "2026-12-14T10:00:00Z" → "14 dic 2026, 11:00". */
+export function moment(iso: string): string {
+  return MOMENT.format(new Date(iso));
+}
+
 /** "2026-12-14T10:00:00Z" → "14 de diciembre de 2026". */
 export function longDate(iso: string): string {
   return LONG.format(new Date(iso));

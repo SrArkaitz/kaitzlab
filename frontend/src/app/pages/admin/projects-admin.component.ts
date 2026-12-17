@@ -1,8 +1,9 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import type { ImagenProyecto, Proyecto, ProyectoInput } from '@kaitzlab/shared';
+import type { Editable, ImagenProyecto, Proyecto, ProyectoInput } from '@kaitzlab/shared';
 import { firstValueFrom } from 'rxjs';
+import { moment } from '../../core/dates';
 import { MarkdownPipe } from '../../core/markdown';
 import { ProjectsService } from '../../core/projects.service';
 import { resizeImage } from '../../core/resize-image';
@@ -43,8 +44,9 @@ export class ProjectsAdminComponent {
   /** La sesión ha caducado. */
   readonly expired = output<void>();
 
-  readonly projects = signal<Proyecto[] | null>(null);
+  readonly projects = signal<Editable<Proyecto>[] | null>(null);
   readonly draft = signal<Draft | null>(null);
+  readonly moment = moment;
   readonly busy = signal(false);
   readonly preview = signal(false);
   readonly message = signal('');

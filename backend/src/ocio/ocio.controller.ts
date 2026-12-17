@@ -1,5 +1,5 @@
 import { Body, Controller, Delete, Get, HttpCode, Param, ParseIntPipe, Post, Put } from '@nestjs/common';
-import type { Ocio, OcioResumen } from '@kaitzlab/shared';
+import type { Editable, Ocio, OcioResumen } from '@kaitzlab/shared';
 import { Public } from '../auth/auth.guard';
 import { OcioService } from './ocio.service';
 
@@ -20,12 +20,12 @@ export class OcioController {
   }
 
   @Get('admin/ocio')
-  listAll(): Promise<Ocio[]> {
+  listAll(): Promise<Editable<Ocio>[]> {
     return this.ocio.listAll();
   }
 
   @Post('admin/ocio')
-  create(@Body() body: unknown): Promise<Ocio> {
+  create(@Body() body: unknown): Promise<Editable<Ocio>> {
     return this.ocio.create(body);
   }
 
@@ -36,7 +36,7 @@ export class OcioController {
   }
 
   @Put('admin/ocio/:id')
-  update(@Param('id', ParseIntPipe) id: number, @Body() body: unknown): Promise<Ocio> {
+  update(@Param('id', ParseIntPipe) id: number, @Body() body: unknown): Promise<Editable<Ocio>> {
     return this.ocio.update(id, body);
   }
 

@@ -26,9 +26,6 @@ const searchable = ({ tipo, titulo, resumen, dato, dificultad }: OcioResumen) =>
       <h1>Ocio</h1>
       <p>
         Juegos, viajes, montes, series y pelis que le recomendaría a un amigo.
-        @if (total() > 1) {
-          Ya van {{ total() }}.
-        }
       </p>
     </div>
     @if (items()?.length === 0) {

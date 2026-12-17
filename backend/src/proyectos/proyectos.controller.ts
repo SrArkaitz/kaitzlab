@@ -1,5 +1,5 @@
 import { Body, Controller, Delete, Get, HttpCode, Param, ParseIntPipe, Post, Put } from '@nestjs/common';
-import type { Proyecto, ProyectoResumen } from '@kaitzlab/shared';
+import type { Editable, Proyecto, ProyectoResumen } from '@kaitzlab/shared';
 import { Public } from '../auth/auth.guard';
 import { ProyectosService } from './proyectos.service';
 
@@ -20,12 +20,12 @@ export class ProyectosController {
   }
 
   @Get('admin/proyectos')
-  listAll(): Promise<Proyecto[]> {
+  listAll(): Promise<Editable<Proyecto>[]> {
     return this.proyectos.listAll();
   }
 
   @Post('admin/proyectos')
-  create(@Body() body: unknown): Promise<Proyecto> {
+  create(@Body() body: unknown): Promise<Editable<Proyecto>> {
     return this.proyectos.create(body);
   }
 
@@ -36,7 +36,7 @@ export class ProyectosController {
   }
 
   @Put('admin/proyectos/:id')
-  update(@Param('id', ParseIntPipe) id: number, @Body() body: unknown): Promise<Proyecto> {
+  update(@Param('id', ParseIntPipe) id: number, @Body() body: unknown): Promise<Editable<Proyecto>> {
     return this.proyectos.update(id, body);
   }
 

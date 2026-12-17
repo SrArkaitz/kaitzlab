@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import type { Proyecto, ProyectoInput, ProyectoResumen } from '@kaitzlab/shared';
+import type { Editable, Proyecto, ProyectoInput, ProyectoResumen } from '@kaitzlab/shared';
 import { Observable } from 'rxjs';
 import { API_BASE } from './api-base';
 import { transferred } from './transferred';
@@ -21,14 +21,14 @@ export class ProjectsService {
 
   // ---------- Panel ----------
 
-  listAll(): Observable<Proyecto[]> {
-    return this.http.get<Proyecto[]>('/api/admin/proyectos');
+  listAll(): Observable<Editable<Proyecto>[]> {
+    return this.http.get<Editable<Proyecto>[]>('/api/admin/proyectos');
   }
 
-  save(id: number | null, input: ProyectoInput): Observable<Proyecto> {
+  save(id: number | null, input: ProyectoInput): Observable<Editable<Proyecto>> {
     return id === null
-      ? this.http.post<Proyecto>('/api/admin/proyectos', input)
-      : this.http.put<Proyecto>(`/api/admin/proyectos/${id}`, input);
+      ? this.http.post<Editable<Proyecto>>('/api/admin/proyectos', input)
+      : this.http.put<Editable<Proyecto>>(`/api/admin/proyectos/${id}`, input);
   }
 
   remove(id: number): Observable<void> {

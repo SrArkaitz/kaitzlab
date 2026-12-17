@@ -1,5 +1,5 @@
 import { BadRequestException, ConflictException, Injectable, NotFoundException } from '@nestjs/common';
-import type { ImagenProyecto, Proyecto, ProyectoInput, ProyectoResumen } from '@kaitzlab/shared';
+import type { Editable, ImagenProyecto, Proyecto, ProyectoInput, ProyectoResumen } from '@kaitzlab/shared';
 import { asList, asObject } from '../common/validation';
 import type { Proyecto as Row } from '../generated/prisma/client';
 import { imageNames } from '../imagenes/files';
@@ -35,22 +35,22 @@ export class ProyectosService {
     return toProyecto(row);
   }
 
-  async listAll(): Promise<Proyecto[]> {
-    return (await this.prisma.proyecto.findMany({ orderBy: { orden: 'asc' } })).map(toProyecto);
+  async listAll(): Promise<Editable<Proyecto>[]> {
+    return (await this.prisma.proyecto.findMany({ orderBy: { orden: 'asc' } })).map(toEditable);
   }
 
-  async create(body: unknown): Promise<Proyecto> {
+  async create(body: unknown): Promise<Editable<Proyecto>> {
     const data = await this.read(body);
     const { _max } = await this.prisma.proyecto.aggregate({ _max: { orden: true } });
-    return toProyecto(await this.prisma.proyecto.create({ data: { ...data, orden: (_max.orden ?? -1) + 1 } }));
+    return toEditable(await this.prisma.proyecto.create({ data: { ...data, orden: (_max.orden ?? -1) + 1 } }));
   }
 
-  async update(id: number, body: unknown): Promise<Proyecto> {
+  async update(id: number, body: unknown): Promise<Editable<Proyecto>> {
     const before = await this.find(id);
     const data = await this.read(body, id);
     const row = await this.prisma.proyecto.update({ where: { id }, data });
     await this.images.clean(namesOf(before));
-    return toProyecto(row);
+    return toEditable(row);
   }
 
   async remove(id: number): Promise<void> {
@@ -59,11 +59,11 @@ export class ProyectosService {
     await this.images.clean(namesOf(before));
   }
 
-  /** { ids } en el orden en que se quieren ver. */
+  /** { ids } en el orden en que se quieren ver. En SQL, para no cambiar la fecha de las fichas. */
   async reorder(body: unknown): Promise<void> {
     const ids = asList(asObject(body)['ids'], 'Orden', 500);
     if (!ids.every((id): id is number => Number.isInteger(id))) throw new BadRequestException('Orden: valor no válido');
-    await this.prisma.$transaction(ids.map((id, orden) => this.prisma.proyecto.updateMany({ where: { id }, data: { orden } })));
+    await this.prisma.$transaction(ids.map((id, orden) => this.prisma.$executeRaw`UPDATE "Proyecto" SET "orden" = ${orden} WHERE "id" = ${id}`));
   }
 
   private async read(body: unknown, id?: number) {
@@ -85,3 +85,5 @@ const namesOf = (p: Proyecto) => [...p.imagenes.map((i) => i.archivo), ...imageN
 function toProyecto({ orden, creadoEn, actualizadoEn, tecnologias, imagenes, ...rest }: Row): Proyecto {
   return { ...rest, tecnologias: tecnologias as string[], imagenes: imagenes as unknown as ImagenProyecto[] };
 }
+
+const toEditable = (row: Row): Editable<Proyecto> => ({ ...toProyecto(row), actualizadoEn: row.actualizadoEn.toISOString() });

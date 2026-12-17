@@ -1,8 +1,9 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, output, signal, viewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import type { Dificultad, ImagenProyecto, Ocio, OcioInput, TipoOcio } from '@kaitzlab/shared';
+import type { Dificultad, Editable, ImagenProyecto, Ocio, OcioInput, TipoOcio } from '@kaitzlab/shared';
 import { firstValueFrom } from 'rxjs';
+import { moment } from '../../core/dates';
 import { LeisureService } from '../../core/leisure.service';
 import { MarkdownPipe } from '../../core/markdown';
 import { ProjectsService } from '../../core/projects.service';
@@ -58,8 +59,9 @@ export class LeisureAdminComponent {
   readonly difficulties = Object.entries(DIFFICULTIES) as [Dificultad, string][];
   readonly names = TYPES;
   readonly links = LINKS;
+  readonly moment = moment;
 
-  readonly items = signal<Ocio[] | null>(null);
+  readonly items = signal<Editable<Ocio>[] | null>(null);
   readonly draft = signal<Draft | null>(null);
   readonly busy = signal(false);
   readonly preview = signal(false);

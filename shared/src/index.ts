@@ -92,6 +92,18 @@ export interface SobreMiInput {
 /** Lo que se edita en el panel, en "CV": todo menos lo de "Sobre mí". */
 export type CvInput = Omit<Cv, 'perfil' | 'aficiones'> & { perfil: Omit<Perfil, 'sobreMi'> };
 
+/** Apartados del panel de los que se apunta la fecha del último cambio. */
+export type Apartado = 'cv' | 'sobre-mi' | 'proyectos' | 'blog' | 'ocio';
+
+/** ISO 8601. Falta el apartado que aún no se haya cambiado. */
+export type Cambios = Partial<Record<Apartado, string>>;
+
+/** Una ficha tal como la ve el panel. */
+export type Editable<T> = T & {
+  /** ISO 8601 */
+  actualizadoEn: string;
+};
+
 export interface LoginInput {
   usuario: string;
   password: string;
@@ -228,6 +240,8 @@ export interface PostInput {
 export interface AdminPost extends PostInput {
   id: number;
   publicadoEn: string | null;
+  /** ISO 8601 */
+  actualizadoEn: string;
 }
 
 export interface ContactoConfig {

@@ -20,6 +20,13 @@ model Session {
   createdAt DateTime @default(now())
 }
 
+/// Última vez que se cambió cada apartado del panel
+model Cambio {
+  /// cv, sobre-mi, proyectos, blog u ocio
+  apartado String   @id
+  fecha    DateTime
+}
+
 // ---------- CV ----------
 
 /// Una sola fila (id = 1).

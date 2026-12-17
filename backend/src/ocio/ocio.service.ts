@@ -1,5 +1,5 @@
 import { BadRequestException, ConflictException, Injectable, NotFoundException } from '@nestjs/common';
-import type { Dificultad, ImagenProyecto, Ocio, OcioInput, OcioResumen, TipoOcio } from '@kaitzlab/shared';
+import type { Dificultad, Editable, ImagenProyecto, Ocio, OcioInput, OcioResumen, TipoOcio } from '@kaitzlab/shared';
 import { asList, asObject } from '../common/validation';
 import type { Ocio as Row } from '../generated/prisma/client';
 import { imageNames } from '../imagenes/files';
@@ -29,23 +29,23 @@ export class OcioService {
     return item;
   }
 
-  async listAll(): Promise<Ocio[]> {
-    return (await this.prisma.ocio.findMany({ orderBy: { orden: 'asc' } })).map(toOcio);
+  async listAll(): Promise<Editable<Ocio>[]> {
+    return (await this.prisma.ocio.findMany({ orderBy: { orden: 'asc' } })).map(toEditable);
   }
 
   /** Lo nuevo sale primero. */
-  async create(body: unknown): Promise<Ocio> {
+  async create(body: unknown): Promise<Editable<Ocio>> {
     const data = await this.read(body);
     const { _min } = await this.prisma.ocio.aggregate({ _min: { orden: true } });
-    return toOcio(await this.prisma.ocio.create({ data: { ...data, orden: (_min.orden ?? 1) - 1 } }));
+    return toEditable(await this.prisma.ocio.create({ data: { ...data, orden: (_min.orden ?? 1) - 1 } }));
   }
 
-  async update(id: number, body: unknown): Promise<Ocio> {
+  async update(id: number, body: unknown): Promise<Editable<Ocio>> {
     const before = await this.find(id);
     const data = await this.read(body, id);
     const row = await this.prisma.ocio.update({ where: { id }, data });
     await this.images.clean(namesOf(before));
-    return toOcio(row);
+    return toEditable(row);
   }
 
   async remove(id: number): Promise<void> {
@@ -54,11 +54,11 @@ export class OcioService {
     await this.images.clean(namesOf(before));
   }
 
-  /** { ids } en el orden en que se quieren ver. */
+  /** { ids } en el orden en que se quieren ver. En SQL, para no cambiar la fecha de las fichas. */
   async reorder(body: unknown): Promise<void> {
     const ids = asList(asObject(body)['ids'], 'Orden', 500);
     if (!ids.every((id): id is number => Number.isInteger(id))) throw new BadRequestException('Orden: valor no válido');
-    await this.prisma.$transaction(ids.map((id, orden) => this.prisma.ocio.updateMany({ where: { id }, data: { orden } })));
+    await this.prisma.$transaction(ids.map((id, orden) => this.prisma.$executeRaw`UPDATE "Ocio" SET "orden" = ${orden} WHERE "id" = ${id}`));
   }
 
   private async read(body: unknown, id?: number) {
@@ -83,3 +83,5 @@ export const hasPage = (item: OcioInput) => !!item.contenido || item.imagenes.le
 export function toOcio({ orden, creadoEn, actualizadoEn, tipo, dificultad, imagenes, ...rest }: Row): Ocio {
   return { ...rest, tipo: tipo as TipoOcio, dificultad: dificultad as Dificultad | null, imagenes: imagenes as unknown as ImagenProyecto[] };
 }
+
+const toEditable = (row: Row): Editable<Ocio> => ({ ...toOcio(row), actualizadoEn: row.actualizadoEn.toISOString() });

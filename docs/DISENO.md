@@ -130,6 +130,7 @@ Prisma no admite campos de lista en SQLite: `tecnologías[]` e `imágenes[]` se 
 - CRUD de `/api/admin/posts`, `/api/admin/proyectos`, `/api/admin/ocio`
 - `POST /api/admin/imagenes` (subida), `PUT /api/admin/proyectos/orden`, `PUT /api/admin/ocio/orden`
 - `GET /api/admin/mensajes`, `PATCH` y `DELETE /api/admin/mensajes/:id`
+- `GET /api/admin/cambios` (última vez que se cambió cada apartado del panel)
 - `POST /api/admin/cv/regenerar-pdf`
 
 ## 7. Detalles técnicos

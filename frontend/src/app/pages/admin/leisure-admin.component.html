@@ -94,6 +94,7 @@
             <li>{{ item.publicado ? "Publicado" : "Borrador" }}</li>
             <li>{{ names[item.tipo] }}</li>
           </ul>
+          <small>Última actualización: {{ moment(item.actualizadoEn) }}</small>
           <div class="row">
             <button type="button" (click)="edit(item)">Editar</button>
             <button type="button" [disabled]="busy()" (click)="remove(item)">Borrar</button>

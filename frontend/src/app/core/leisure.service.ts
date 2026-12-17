@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import type { Ocio, OcioInput, OcioResumen } from '@kaitzlab/shared';
+import type { Editable, Ocio, OcioInput, OcioResumen } from '@kaitzlab/shared';
 import { map, Observable } from 'rxjs';
 import { API_BASE } from './api-base';
 import { transferred } from './transferred';
@@ -26,14 +26,14 @@ export class LeisureService {
 
   // ---------- Panel ----------
 
-  listAll(): Observable<Ocio[]> {
-    return this.http.get<Ocio[]>('/api/admin/ocio');
+  listAll(): Observable<Editable<Ocio>[]> {
+    return this.http.get<Editable<Ocio>[]>('/api/admin/ocio');
   }
 
-  save(id: number | null, input: object): Observable<Ocio> {
+  save(id: number | null, input: object): Observable<Editable<Ocio>> {
     return id === null
-      ? this.http.post<Ocio>('/api/admin/ocio', input)
-      : this.http.put<Ocio>(`/api/admin/ocio/${id}`, input);
+      ? this.http.post<Editable<Ocio>>('/api/admin/ocio', input)
+      : this.http.put<Editable<Ocio>>(`/api/admin/ocio/${id}`, input);
   }
 
   remove(id: number): Observable<void> {

@@ -1,7 +1,9 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Component, computed, inject, signal, viewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import type { Apartado, Cambios } from '@kaitzlab/shared';
 import { Meta } from '@angular/platform-browser';
+import { moment } from '../../core/dates';
 import { AboutEditorComponent } from './about-editor.component';
 import { CvEditorComponent } from './cv-editor.component';
 import { errorText } from './error-text';
@@ -36,12 +38,15 @@ const SECCIONES = [
               <button type="button" class="card" (click)="tab.set(item.key)">
                 <strong>{{ item.name }} @if (item.key === 'mensajes' && unread()) { ({{ unread() }}) }</strong>
                 <span>{{ item.about }}</span>
+                @if (changed(item.key); as date) {
+                  <small>Última actualización: {{ date }}</small>
+                }
               </button>
             }
           </div>
         } @else {
           <div class="tabs">
-            <button type="button" class="btn" (click)="tab.set('inicio')">Inicio</button>
+            <button type="button" class="btn" (click)="home()">Inicio</button>
             @for (item of sections; track item.key) {
               <button type="button" class="btn" [class.btn-main]="tab() === item.key" (click)="tab.set(item.key)">
                 {{ item.name }} @if (item.key === 'mensajes' && unread()) { ({{ unread() }}) }
@@ -92,6 +97,9 @@ const SECCIONES = [
     button.card strong {
       font: 600 1.35rem var(--display);
     }
+    small {
+      color: var(--muted);
+    }
     .bar {
       display: flex;
       justify-content: space-between;
@@ -131,6 +139,7 @@ export class AdminComponent {
   readonly state = signal<'loading' | 'in' | 'out'>('loading');
   readonly tab = signal<'inicio' | (typeof SECCIONES)[number]['key']>('inicio');
   readonly sections = SECCIONES;
+  private readonly changes = signal<Cambios>({});
   readonly busy = signal(false);
   readonly error = signal('');
   usuario = '';
@@ -139,7 +148,7 @@ export class AdminComponent {
   constructor() {
     inject(Meta).updateTag({ name: 'robots', content: 'noindex' });
     this.http.get('/api/auth/me').subscribe({
-      next: () => this.state.set('in'),
+      next: () => this.enter(),
       error: () => this.state.set('out'),
     });
   }
@@ -149,6 +158,27 @@ export class AdminComponent {
     return !this.blog()?.dirty() || confirm('Hay una entrada sin guardar. ¿Salir y perderla?');
   }
 
+  home() {
+    this.tab.set('inicio');
+    this.loadChanges();
+  }
+
+  /** Cuándo se cambió por última vez un apartado. */
+  changed(key: string): string | undefined {
+    const date = this.changes()[key as Apartado];
+    return date && moment(date);
+  }
+
+  private enter() {
+    this.state.set('in');
+    this.loadChanges();
+  }
+
+  /** Si falla, se quedan las fechas que había. */
+  private loadChanges() {
+    this.http.get<Cambios>('/api/admin/cambios').subscribe({ next: (changes) => this.changes.set(changes), error: () => {} });
+  }
+
   login() {
     this.busy.set(true);
     this.error.set('');
@@ -156,7 +186,7 @@ export class AdminComponent {
       next: () => {
         this.password = '';
         this.busy.set(false);
-        this.state.set('in');
+        this.enter();
       },
       error: (err: HttpErrorResponse) => {
         this.busy.set(false);
