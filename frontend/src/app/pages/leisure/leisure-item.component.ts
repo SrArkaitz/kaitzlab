@@ -1,4 +1,4 @@
-import { Component, computed, inject, RESPONSE_INIT } from '@angular/core';
+import { Component, inject, RESPONSE_INIT } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import type { Ocio } from '@kaitzlab/shared';
@@ -17,17 +17,15 @@ import { LeisureMetaComponent } from './leisure-meta.component';
     @if (item(); as data) {
       <h1>{{ data.titulo }}</h1>
       <app-leisure-meta [item]="data" />
-      <p class="summary">{{ data.resumen }}</p>
-      @if (cover().length) {
-        <app-photos class="cropped cover" [images]="cover()" />
-      }
-      @if (data.contenido) {
-        <div class="markdown" [innerHTML]="data.contenido | markdown"></div>
-      }
-      @if (more().length) {
-        <h2>Más fotos</h2>
-        <app-photos class="cropped more" [images]="more()" />
-      }
+      <!-- El resumen es solo para la tarjeta. -->
+      <div class="body" [class.columns]="data.contenido && data.imagenes.length">
+        @if (data.contenido) {
+          <div class="markdown" [innerHTML]="data.contenido | markdown"></div>
+        }
+        @if (data.imagenes.length) {
+          <app-photos class="cropped" [class.grid]="!data.contenido" [images]="data.imagenes" />
+        }
+      </div>
     } @else if (item() === null) {
       <h1>Página no encontrada</h1>
       <p>No existe o ya no está publicada.</p>
@@ -45,15 +43,21 @@ import { LeisureMetaComponent } from './leisure-meta.component';
     h1 {
       font-size: clamp(2.2rem, 6vw, 3.2rem);
     }
-    .summary {
-      font-size: 1.25rem;
-      max-width: 60ch;
+    .body {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.25rem 2rem;
     }
-    .cover {
-      width: min(46rem, 100%);
+    /* Sin texto, las fotos ocupan todo el ancho. */
+    .grid {
+      grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr));
     }
-    .more {
-      grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr));
+    /* El texto a la izquierda y las fotos a la derecha, como en los proyectos. */
+    @media (min-width: 48rem) {
+      .columns {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+        margin-top: 1rem;
+      }
     }
   `,
 })
@@ -71,8 +75,6 @@ export class LeisureItemComponent {
       tap((item) => this.describe(item)),
     ),
   );
-  readonly cover = computed(() => this.item()?.imagenes.slice(0, 1) ?? []);
-  readonly more = computed(() => this.item()?.imagenes.slice(1) ?? []);
 
   private describe(item: Ocio | null) {
     if (!item) {
