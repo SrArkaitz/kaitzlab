@@ -57,6 +57,7 @@
           </label>
           <div class="row">
             <button type="button" [disabled]="first" (click)="makeCover(item.imagenes, i)">Usar de portada</button>
+            <button type="button" [disabled]="busy()" (click)="adjust(image)">Ajustar</button>
             <button type="button" (click)="removeImage(item.imagenes, i)">Quitar</button>
           </div>
         </div>
@@ -104,3 +105,4 @@
     <p role="status" [class.error]="failed()">{{ message() }}</p>
   </div>
 }
+<app-photo-cropper />

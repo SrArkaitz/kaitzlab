@@ -98,10 +98,12 @@ export class PhotoCropperComponent {
   /** Centro del encuadre, en píxeles de la foto. */
   private x = 0;
   private y = 0;
+  private type = 'image/webp';
   private resolve?: (photo: Blob | null) => void;
 
-  /** Devuelve la foto recortada, o null si se cancela. */
-  async crop(file: File): Promise<Blob | null> {
+  /** Devuelve la foto recortada, o null si se cancela. En JPEG si puede salir en la vista previa al compartir (resizeImage). */
+  async crop(file: Blob, type: 'image/webp' | 'image/jpeg' = 'image/webp'): Promise<Blob | null> {
+    this.type = type;
     this.bitmap = await createImageBitmap(file);
     this.x = this.bitmap.width / 2;
     this.y = this.bitmap.height / 2;
@@ -135,8 +137,8 @@ export class PhotoCropperComponent {
     const canvas = document.createElement('canvas');
     canvas.width = Math.round(Math.min(MAX_WIDTH, this.visibleWidth()));
     canvas.height = Math.round(canvas.width / RATIO);
-    this.paint(canvas);
-    this.finish(await canvasToBlob(canvas, 'image/webp').catch(() => null));
+    this.paint(canvas, this.type === 'image/jpeg');
+    this.finish(await canvasToBlob(canvas, this.type).catch(() => null));
     this.dialog().nativeElement.close();
   }
 
@@ -168,12 +170,17 @@ export class PhotoCropperComponent {
     this.paint(this.view().nativeElement);
   }
 
-  private paint(canvas: HTMLCanvasElement) {
+  private paint(canvas: HTMLCanvasElement, opaque = false) {
     const width = this.visibleWidth();
     const height = width / RATIO;
     const context = canvas.getContext('2d')!;
     context.imageSmoothingQuality = 'high';
     context.clearRect(0, 0, canvas.width, canvas.height);
+    // JPEG no tiene transparencia: sin fondo saldría negro.
+    if (opaque) {
+      context.fillStyle = '#fff';
+      context.fillRect(0, 0, canvas.width, canvas.height);
+    }
     context.drawImage(this.bitmap!, this.x - width / 2, this.y - height / 2, width, height, 0, 0, canvas.width, canvas.height);
   }
 }

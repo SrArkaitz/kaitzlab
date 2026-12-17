@@ -1,14 +1,14 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, inject, output, signal } from '@angular/core';
+import { Component, inject, output, signal, viewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import type { ImagenProyecto, Ocio, OcioInput, Opinion, TipoOcio } from '@kaitzlab/shared';
 import { firstValueFrom } from 'rxjs';
 import { LeisureService } from '../../core/leisure.service';
 import { MarkdownPipe } from '../../core/markdown';
 import { ProjectsService } from '../../core/projects.service';
-import { resizeImage } from '../../core/resize-image';
 import { OPINIONS, TYPES } from '../leisure/labels';
 import { errorText } from './error-text';
+import { PhotoCropperComponent } from './photo-cropper.component';
 
 /** La tarjeta mientras se edita: los datos opcionales van como texto. */
 interface Draft extends Omit<OcioInput, 'dato' | 'opinion'> {
@@ -31,13 +31,14 @@ const EMPTY: Omit<Draft, 'imagenes'> = {
 
 @Component({
   selector: 'app-leisure-admin',
-  imports: [FormsModule, MarkdownPipe],
+  imports: [FormsModule, MarkdownPipe, PhotoCropperComponent],
   templateUrl: './leisure-admin.component.html',
   styleUrl: './editor.css',
 })
 export class LeisureAdminComponent {
   private readonly service = inject(LeisureService);
   private readonly images = inject(ProjectsService);
+  private readonly cropper = viewChild.required(PhotoCropperComponent);
   /** La sesión ha caducado. */
   readonly expired = output<void>();
 
@@ -107,12 +108,31 @@ export class LeisureAdminComponent {
     const draft = this.draft();
     if (!draft || !files.length) return;
     await this.run(async () => {
+      let added = 0;
+      // Una detrás de otra. Cancelar salta solo esa.
       for (const file of files) {
-        const { archivo } = await firstValueFrom(this.images.upload(await resizeImage(file, 'image/jpeg')));
+        const archivo = await this.cropAndUpload(file);
+        if (!archivo) continue;
         draft.imagenes.push({ archivo, alt: '' });
+        added++;
       }
-      this.show('Imágenes subidas. Pulsa "Guardar tarjeta" para conservarlas.');
+      if (added) this.show('Fotos subidas. Pulsa "Guardar tarjeta" para conservarlas.');
     });
+  }
+
+  /** Vuelve a encuadrar una foto ya subida. Parte de la que hay guardada, así que no recupera lo recortado. */
+  async adjust(image: ImagenProyecto) {
+    await this.run(async () => {
+      const archivo = await this.cropAndUpload(await (await fetch(`/api/imagenes/${image.archivo}`)).blob());
+      if (!archivo) return;
+      image.archivo = archivo;
+      this.show('Foto ajustada. Pulsa "Guardar tarjeta" para conservarla.');
+    });
+  }
+
+  private async cropAndUpload(photo: Blob): Promise<string | null> {
+    const cropped = await this.cropper().crop(photo, 'image/jpeg');
+    return cropped && (await firstValueFrom(this.images.upload(cropped))).archivo;
   }
 
   /** La primera imagen es la portada. */

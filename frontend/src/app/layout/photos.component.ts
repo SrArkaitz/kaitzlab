@@ -40,13 +40,13 @@ import type { ImagenProyecto } from '@kaitzlab/shared';
       border-radius: var(--radius);
       border: 1px solid var(--line);
     }
-    /* Todas del mismo tamaño, recortadas. --photo-ratio y las columnas los pone la página. */
+    /* Todas del mismo tamaño, recortadas. Las columnas las pone la página. */
     :host(.cropped) {
       justify-items: stretch;
     }
     :host(.cropped) button img {
       width: 100%;
-      aspect-ratio: var(--photo-ratio);
+      aspect-ratio: 16 / 10;
       object-fit: cover;
     }
     dialog {

@@ -50,16 +50,10 @@ import { LeisureMetaComponent } from './leisure-meta.component';
       max-width: 60ch;
     }
     .cover {
-      --photo-ratio: 20 / 9;
+      width: min(46rem, 100%);
     }
     .more {
-      --photo-ratio: 4 / 3;
       grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr));
-    }
-    @media (max-width: 34rem) {
-      .cover {
-        --photo-ratio: 4 / 3;
-      }
     }
   `,
 })
